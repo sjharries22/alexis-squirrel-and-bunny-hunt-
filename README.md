@@ -7,4 +7,5 @@ A seek-and-find game for phone and iPad, built with HTML and d3.js. Open `index.
 - Pinch to zoom, drag to look around, light bulb for a hint
 - A quiz question at the end of each habitat; stars are saved on the device
 - Animals wiggle now and then, each level hides two bonus surprises, and finds are collected in a sticker book
+- Goofy extras: toots, silly speech bubbles, a mystery poop with real poop facts, and a sun that pulls faces
 - Two levels: Little explorer (easier) and Big explorer (harder)

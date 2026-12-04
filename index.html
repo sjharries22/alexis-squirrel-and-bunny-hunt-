@@ -103,7 +103,9 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .alive{animation:peek 7s infinite}.dance{animation:dance .45s 5}
 @keyframes peek{0%,84%,96%,100%{transform:none}87%{transform:translateY(-8px) rotate(-5deg)}90%{transform:rotate(4deg)}93%{transform:translateY(-5px) rotate(-3deg)}}
 @keyframes dance{25%{transform:rotate(-12deg) translateY(-6px)}75%{transform:rotate(12deg) translateY(-6px)}}
-.t-Bonus{background:#d99400}
+.t-Bonus{background:#d99400}.t-Eww{background:#7a5a2a}
+.spin{transform-box:fill-box;transform-origin:50% 50%;animation:spin .9s}
+@keyframes spin{to{transform:rotate(720deg)}}
 #book{position:fixed;inset:0;background:rgba(10,30,15,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 #book.on{display:flex}#book .card{max-width:640px}
 #bookFact{position:sticky;top:0;z-index:1;box-shadow:0 0 0 6px var(--card);min-height:3.2em;background:var(--bg);border-radius:14px;padding:8px 12px;margin:10px 0 0;font-size:16px}
@@ -230,6 +232,28 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 <symbol id="s-hat" viewBox="0 0 100 100" overflow="visible"><use href="#s-turtle" width="100" height="100"/>
  <rect x="83" y="40" width="14" height="18" fill="#222"/><rect x="83" y="51" width="14" height="3.5" fill="#d9372b"/><rect x="79" y="57" width="22" height="4" rx="2" fill="#222"/>
 </symbol>
+<symbol id="s-stache" viewBox="0 0 100 100" overflow="visible"><use href="#s-cham" width="100" height="100"/>
+ <path d="M88 57 q-5 -6 -9 0 q-4 6 -10 1 q3 9 11 5 q4 -2 8 -6 q4 4 8 6 q8 4 11 -5 q-6 5 -10 -1 q-4 -6 -9 0z" fill="#3a2416"/>
+</symbol>
+<symbol id="s-undies" viewBox="0 0 100 100" overflow="visible"><use href="#s-bunny" width="100" height="100"/>
+ <path d="M15 60 Q34 53 54 60 L56 84 Q46 93 36 90 Q20 88 15 76Z" fill="#fff" stroke="#e2364b" stroke-width="2"/>
+ <path d="M15 60 Q34 53 54 60" stroke="#e2364b" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <circle cx="26" cy="72" r="3" fill="#e2364b"/><circle cx="38" cy="68" r="3" fill="#e2364b"/><circle cx="48" cy="76" r="3" fill="#e2364b"/><circle cx="34" cy="82" r="3" fill="#e2364b"/>
+ <circle cx="15" cy="66" r="7" fill="#fff"/>
+</symbol>
+<symbol id="s-tutu" viewBox="0 0 100 100" overflow="visible"><use href="#s-gator" width="100" height="100"/>
+ <path d="M32 70 l4 -9 l4 7 l4 -9 l4 7 l4 -9 l4 7 l4 -9 l4 9 L70 90 l-4 4 l-4 -3 l-4 4 l-4 -3 l-4 4 l-4 -3 l-4 4 l-4 -3 l-4 3 l-4 -4Z" fill="#ff8fc7" stroke="#e0569a" stroke-width="1.5" stroke-linejoin="round"/>
+ <path d="M80 60 l2 -7 l3 4 l3 -6 l3 6 l3 -4 l2 7z" fill="#ffd23f"/>
+</symbol>
+<symbol id="s-poop" viewBox="0 0 100 100" overflow="visible">
+ <ellipse cx="50" cy="94" rx="28" ry="4" class="sh"/>
+ <path d="M30 40 q-5 -8 0 -16 M50 30 q5 -8 0 -16 M70 40 q5 -8 0 -16" stroke="#8fb84a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <ellipse cx="50" cy="84" rx="27" ry="11" class="f"/><ellipse cx="50" cy="70" rx="20" ry="10" class="f"/><ellipse cx="50" cy="57" rx="13" ry="9" class="f"/>
+ <path d="M44 52 q10 -6 6 -14 q-3 7 -10 9z" class="f"/>
+ <path d="M34 80 q6 -6 14 -5" class="hl"/>
+ <circle cx="43" cy="69" r="5" fill="#fff"/><circle cx="57" cy="69" r="5" fill="#fff"/><circle cx="44" cy="70" r="2.2" class="ey"/><circle cx="58" cy="70" r="2.2" class="ey"/>
+ <path d="M42 81 q8 7 16 0" stroke="#3a2416" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</symbol>
 <symbol id="s-frog" viewBox="0 0 100 100" overflow="visible">
  <ellipse cx="50" cy="93" rx="32" ry="5" class="sh"/>
  <ellipse cx="50" cy="72" rx="30" ry="20" fill="#3fb56a"/>
@@ -325,6 +349,10 @@ const SP={
  cool:{n:'Cool bunny',s:'Cool bunny',g:'Bonus',bonus:1,spr:'cool',fur:'#a88a6c',belly:'#efe2cf',z:1,f:"A bunny in sunglasses! Real rabbits don't need them. Their eyes sit on the sides of their head so they can watch for danger all around."},
  party:{n:'Party squirrel',s:'Party squirrel',g:'Bonus',bonus:1,spr:'party',fur:'#8d8f93',belly:'#eeeae4',z:1,f:"A squirrel in a party hat! Real squirrels flick their fluffy tails to send messages to each other."},
  hat:{n:'Fancy turtle',s:'Fancy turtle',g:'Bonus',bonus:1,spr:'hat',fur:'#5e4326',fur2:'#e2b13c',belly:'#a98c5a',z:.9,f:"A turtle in a top hat! Turtles have been around since the time of the dinosaurs."},
+ stache:{n:'Mustache chameleon',s:'Mustache chameleon',g:'Bonus',bonus:1,spr:'stache',fur:'#4cbf5c',fur2:'#e9d34a',z:1,f:"A chameleon with a mustache! Real chameleons catch bugs with a sticky tongue that can be longer than their whole body."},
+ undies:{n:'Underpants hare',s:'Underpants hare',g:'Bonus',bonus:1,spr:'undies',fur:'#f7f7f4',fur2:'#d5dbe3',belly:'#ffffff',z:1,f:"A hare in underpants! Real hares don't wear any. Their thick winter fur keeps their bottoms warm."},
+ tutu:{n:'Ballerina gator',s:'Ballerina gator',g:'Bonus',bonus:1,spr:'tutu',fur:'#4a5a3a',fur2:'#2f3b25',belly:'#d9d2a6',z:1.25,f:"An alligator in a tutu! Real alligators can't dance, but they are great swimmers. They push through the water with their strong tail."},
+ poop:{n:'Mystery poop',s:'Poop',g:'Eww',spr:'poop',fur:'#7a4f2a',z:.5,f:"Poop tells a story! Scientists study animal poop to learn what animals eat."},
  gecko:{n:'Gecko',s:'Gecko',g:'Reptile',spr:'gecko',fur:'#8fd14f',fur2:'#e67a2e',z:.75,f:"Geckos can walk up walls and even upside down! Their toes are covered in tiny hairs that grip almost anything."}
 };
 const LV=[
@@ -341,7 +369,17 @@ const LV=[
  {n:'Lily Pond',sub:'Turtles and alligators love to sun themselves by the water.',sky:['#9fd8ff','#e8f7ff'],hill:'#6fb85a',gr:['#8cc96a','#5e9e48'],dec:'grass',rock:'#8f979c',bush:'#3a8f45',pond:1,frogs:3,hid:['reeds','reeds','lily','lily','rock','log','bush'],find:{gator:2,painted:3,snapper:1},
   q:{t:"An alligator's snout is shaped like…",a:['A wide letter U','A pointy letter V','A square'],c:0,why:'Alligators have a wide, U-shaped snout. Crocodiles have a narrower, pointier V-shaped one.'}}
 ];
-const SILLY=['cool','party','hat'];
+const SILLY=['cool','party','hat','stache','undies','tutu'];
+const POO=["Bunny poop! Rabbits make little round pellets. They even eat some of their own droppings to get more goodness from their food. Eww, but true!",
+ "Poop helps the forest! It feeds the soil so new plants can grow. It is nature's fertilizer.",
+ "Reptile poop has a white part. That is their pee! Lizards and snakes don't make watery pee like we do.",
+ "Lizard poop! The white tip is the lizard's pee. Reptiles save water by not making watery pee.",
+ "Hare poop! Hares and rabbits make little round pellets, and they eat some of them again to get more goodness from their food.",
+ "Fun poop fact: wombats in Australia make poop shaped like cubes. Really!"];
+const QUOTES=["Hey! I was hiding!","You saw nothing!","Do I smell snacks?","Five more minutes...","Who turned on the lights?","I'm not here. I'm a rock.","Was my bum sticking out?","Excuse you!","Aaah! A giant!","Tell no one.","I meant to do that.","Boop!"];
+const FACES=[['<circle cx="-10" cy="-6" r="3.5"/><circle cx="10" cy="-6" r="3.5"/><path d="M-13 5 Q0 18 13 5" fill="none" stroke="#3a2a00" stroke-width="2.5" stroke-linecap="round"/><path d="M-5 11 q5 14 10 0z" fill="#ff5a7a"/>','The sun stuck out its tongue!'],
+ ['<rect x="-20" y="-11" width="17" height="11" rx="4"/><rect x="3" y="-11" width="17" height="11" rx="4"/><path d="M-3 -7 h6" stroke="#3a2a00" stroke-width="2.5"/><path d="M-10 9 Q0 16 10 9" fill="none" stroke="#3a2a00" stroke-width="2.5" stroke-linecap="round"/>','The sun put on its shades. So cool!'],
+ ['<path d="M-15 -8 l9 4 l-9 4 M15 -8 l-9 4 l9 4" fill="none" stroke="#3a2a00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="11" rx="6" ry="8"/>','Tickle tickle! The sun is giggling!']];
 const NAMES={bush:'a bush',flower:'some flowers',rock:'a rock',tuft:'tall grass',tree:'a tree',leafpile:'a pile of leaves',stump:'a tree stump',mushroom:'mushrooms',log:'a log',cactus:'a cactus',dune:'a sand dune',bigleaf:'giant leaves',fern:'a fern',pine:'a pine tree',drift:'a snowdrift',reeds:'cattails',lily:'lily pads'};
 
 const $=s=>document.querySelector(s);
@@ -359,6 +397,9 @@ const save=()=>{try{localStorage.setItem('abr-hunt',JSON.stringify(store))}catch
 /* sound + voice */
 let ac;
 function tone(fs,dur=.13,type='triangle',vol=.18){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*dur*.8;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur*1.7)})}catch(e){}}
+function toot(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),t=ac.currentTime,d=R(.3,.65);
+ o.type='sawtooth';o.frequency.setValueAtTime(R(150,240),t);for(let i=1;i<=8;i++)o.frequency.linearRampToValueAtTime(R(90,210),t+d*i/8);f.type='lowpass';f.frequency.value=1100;
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.3,t+.03);g.gain.setValueAtTime(.3,t+d*.7);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
 function say(t){if(!store.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
 const spk=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>${on?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;
 function paintVoice(){$('#voiceHome').innerHTML=spk(store.voice)+(store.voice?'Read aloud: on':'Read aloud: off');$('#voiceGame').innerHTML=spk(store.voice);$('#voiceGame').setAttribute('aria-pressed',store.voice)}
@@ -430,9 +471,10 @@ function start(i){
  const pts=[],free=(x,y,d)=>pts.every(p=>Math.hypot(p.x-x,p.y-y)>=Math.max(d,p.d));
  const spot=(d,y0=top+95)=>{for(let t=0;t<600;t++){const x=R(60,W-60),y=R(y0,H-24);if(free(x,y,d)){pts.push({x,y,d});return{x,y}}}return null};
  const items=[];
- for(const[k,n]of[...Object.entries(L.find),['acorn',1],[SILLY[i%3],1]]){if(!SP[k].bonus)G.counts[k]=0;for(let j=0;j<n;j++){const p=spot(150*A);if(!p)continue;const sp=SP[k],s=A*sp.z*per(p.y),a={k,sp,x:p.x,y:p.y,s,flip:Math.random()<.5?-1:1};
+ for(const[k,n]of[...Object.entries(L.find),['acorn',1],[SILLY[i%SILLY.length],1]]){if(!SP[k].bonus)G.counts[k]=0;for(let j=0;j<n;j++){const p=spot(150*A);if(!p)continue;const sp=SP[k],s=A*sp.z*per(p.y),a={k,sp,x:p.x,y:p.y,s,flip:Math.random()<.5?-1:1};
   G.animals.push(a);SP[k].bonus?G.nb++:G.total++;items.push({...a,kind:'animal',a});
   const dir=Math.random()<.5?-1:1,ht=pick(L.hid);items.push({kind:'decoy',type:ht,x:p.x+dir*(1-cov)*(ht==='tree'||ht==='pine'?60:84)*s,y:p.y+5,s:s*R(1,1.2),flip:Math.random()<.5?-1:1})}}
+ {const p=spot(90);if(p)items.push({kind:'poop',x:p.x,y:p.y,s:.5*per(p.y),flip:1})}
  const nDec=Math.round(W*H/(big?13500:24000));
  for(let j=0;j<nDec;j++){const p=spot(78,top+40);if(!p)break;items.push({kind:'decoy',type:pick(L.hid),x:p.x,y:p.y,s:per(p.y)*R(.75,1.1),flip:Math.random()<.5?-1:1})}
  for(let j=0;j<(L.frogs||0);j++){const p=spot(90);if(p)items.push({kind:'frog',x:p.x,y:p.y,s:.7*A*per(p.y),flip:1})}
@@ -443,7 +485,6 @@ function start(i){
  w.append('defs').html(`<linearGradient id="${gid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky[0]}"/><stop offset="1" stop-color="${L.sky[1]}"/></linearGradient><linearGradient id="${gid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.gr[0]}"/><stop offset="1" stop-color="${L.gr[1]}"/></linearGradient>`);
  const bg=w.append('g').attr('pointer-events','none');
  bg.append('rect').attr('width',W).attr('height',top+40).attr('fill',`url(#${gid}s)`);
- bg.append('circle').attr('cx',W*.84).attr('cy',top*.42).attr('r',top*.26).attr('fill',L.snow?'#fff6d0':'#ffd84a');
  for(let c=0;c<3;c++){const cx=R(.05,.7)*W,cy=R(.2,.5)*top,r=top*.12;bg.append('g').attr('fill','#fff').attr('opacity',.85).html(`<circle cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx+r}" cy="${cy-r*.4}" r="${r*1.25}"/><circle cx="${cx+r*2.2}" cy="${cy}" r="${r*.9}"/>`)}
  const hp=d3.range(0,11).map(j=>[j*W/10,top+R(-28,6)]);
  bg.append('path').attr('d',d3.line().curve(d3.curveBasis)([[0,top+10],...hp,[W,top+10]])+`V${H}H0Z`).attr('fill',L.hill);
@@ -455,9 +496,13 @@ function start(i){
  if(L.pond){const cx=W/2,cy=top+(H-top)*.56,rx=W*.4,ry=(H-top)*.3;bg.append('ellipse').attr('cx',cx).attr('cy',cy+8).attr('rx',rx+10).attr('ry',ry+10).attr('fill','#b59a6a');bg.append('ellipse').attr('cx',cx).attr('cy',cy).attr('rx',rx).attr('ry',ry).attr('fill','#5fb0dc');
   bg.append('path').attr('d',d3.range(14).map(()=>{const x=cx+R(-.75,.75)*rx,y=cy+R(-.7,.7)*ry;return `M${x|0} ${y|0}q12 -6 24 0`}).join('')).attr('stroke','#bfe6f7').attr('stroke-width',3).attr('fill','none').attr('stroke-linecap','round')}
  if(L.dec==='leaf'){const lc=['#e0702a','#d9452b','#f0a52b'];bg.append('g').html(d3.range(Math.round(nT/4)).map(()=>{const x=R(0,W),y=R(top+30,H);return `<ellipse cx="${x|0}" cy="${y|0}" rx="6" ry="3" fill="${pick(lc)}" transform="rotate(${R(-60,60)|0} ${x|0} ${y|0})"/>`}).join(''))}
+ const sr=top*.26,sun=w.append('g').attr('class','decoy').attr('transform',`translate(${W*.84},${top*.42})`);sun.append('circle').attr('r',sr).attr('fill',L.snow?'#fff6d0':'#ffd84a');
+ sun.on('click',e=>{e.stopPropagation();const[f,m]=pick(FACES);sun.selectAll('.face').remove();sun.append('g').attr('class','face').attr('fill','#3a2a00').attr('transform',`scale(${sr/30})`).html(f);tone([880,660,990],.07,'square',.05);oops(m);
+  sun.select('circle').transition().duration(150).attr('r',sr*1.2).transition().duration(300).ease(d3.easeBounceOut).attr('r',sr)});
  const ig=w.append('g');
  for(const it of items){const g=ig.append('g').attr('transform',`translate(${it.x},${it.y}) scale(${it.flip*it.s},${it.s})`);
   if(it.kind==='animal'){g.html(`<g class="alive" style="animation-duration:${R(5,10).toFixed(1)}s;animation-delay:-${R(0,10).toFixed(1)}s">${useSp(it.sp,-50,-95)}</g>`);it.a.el=g}
+  else if(it.kind==='poop'){g.attr('class','decoy').html(useSp(SP.poop,-50,-95)).on('click',e=>{e.stopPropagation();poop(g,it)})}
   else if(it.kind==='frog'){g.attr('class','decoy').html(`<use href="#s-frog" x="-50" y="-95" width="100" height="100"/>`).on('click',e=>{e.stopPropagation();frog(g,it)})}
   else{g.attr('class','decoy').html(DRAW[it.type](L)).on('click',e=>{e.stopPropagation();miss(g,it)})}}
  G.marks=w.append('g').attr('pointer-events','none');
@@ -473,23 +518,30 @@ function count(){$('#count').textContent=`${G.found} of ${G.total}`;for(const[k,
  const b=$('#c-bonus');if(b){b.textContent=`${G.bonus}/${G.nb}`;b.parentNode.classList.toggle('done',G.bonus>=G.nb)}}
 
 function find(a){if(a.found)return;a.found=true;if(a.sp.bonus)G.bonus++;else{G.found++;G.counts[a.k]++}store.seen[a.k]=(store.seen[a.k]||0)+1;save();count();
- tone(a.sp.bonus?[784,988,1175,1568]:[660,880,1175],.11);a.el.select('.alive').attr('class','dance').attr('style',null);
+ tone(a.sp.bonus?[784,988,1175,1568]:[660,880,1175],.11);const goof=Math.random(),quote=a.k==='acorn'?'':goof<.3?'Oops, I tooted!':pick(QUOTES);a.el.select('.alive').attr('class',goof>.7?'spin':'dance').attr('style',null);
+ if(quote)setTimeout(()=>bubble(a,quote),350);if(quote&&goof<.3)setTimeout(()=>{toot();puff(a.x-a.flip*38*a.s,a.y-22*a.s,a.r)},450);
  a.el.raise();const tf=`translate(${a.x},${a.y}) scale(${a.flip*a.s},${a.s})`,up=`translate(${a.x},${a.y-30*a.s}) scale(${a.flip*a.s*1.15},${a.s*1.15})`;
  a.el.transition().duration(220).attr('transform',up).transition().duration(320).ease(d3.easeBounceOut).attr('transform',tf);
  G.marks.append('circle').attr('cx',a.hx).attr('cy',a.hy).attr('r',0).attr('fill','none').attr('stroke','#ffc21a').attr('stroke-width',6).transition().duration(400).attr('r',a.r);
  const sp=G.marks.append('g');d3.range(26).forEach(j=>{const ang=j/26*Math.PI*2,far=R(1.1,2.8),c=pick(['#ffc21a','#ff7a2f','#fff','#ff6fa3']);
   sp.append('circle').attr('cx',a.hx).attr('cy',a.hy).attr('r',6).attr('fill',c).transition().duration(650).ease(d3.easeCubicOut).attr('cx',a.hx+Math.cos(ang)*a.r*far).attr('cy',a.hy+Math.sin(ang)*a.r*far).attr('r',0)});
  setTimeout(()=>sp.remove(),700);
- showFact(a.sp,a.sp.g,a.sp.f,a.sp.bonus?'Bonus surprise!':`You found a ${a.sp.n}!`);
+ showFact(a.sp,a.sp.g,a.sp.f,(a.sp.bonus?'Bonus surprise!':`You found a ${a.sp.n}!`)+(quote?` It says: ${quote}`:''));
  if(G.found===G.total&&(!a.sp.bonus||G.bonus===G.nb))setTimeout(done,1600)}
 
 function showFact(sp,tag,text,lead){$('#factUse').setAttribute('href','#s-'+sp.spr);$('#factUse').setAttribute('style',vars(sp));
  $('#factName').innerHTML='';$('#factName').append(sp.n);const t=document.createElement('span');t.className='tag t-'+tag;t.textContent=tag;$('#factName').append(t);
  $('#factText').textContent=text;$('#fact').classList.add('on');clearTimeout(factT);factT=setTimeout(()=>$('#fact').classList.remove('on'),11000);say(lead+' '+text)}
 
+function puff(x,y,r){for(let j=0;j<6;j++)G.marks.append('circle').attr('cx',x).attr('cy',y).attr('r',r*.2).attr('fill',pick(['#b7d96a','#cfe58f','#9cc24f'])).attr('opacity',.85)
+ .transition().delay(j*50).duration(900).ease(d3.easeCubicOut).attr('cx',x+R(-1,1)*r).attr('cy',y-R(.3,1.4)*r).attr('r',r*R(.35,.6)).attr('opacity',0).remove()}
+function bubble(a,t){const fs=Math.max(22,W/34),w=t.length*fs*.56+fs*1.4,h=fs*1.9,x=Math.min(W-w/2-8,Math.max(w/2+8,a.hx)),y=Math.max(h+10,a.hy-a.r-h*.7),g=G.marks.append('g').attr('transform',`translate(${x},${y})`).attr('opacity',0);
+ g.html(`<path d="M-10 ${h/2-2} L0 ${h/2+fs*.6} L10 ${h/2-2}Z" fill="#fff" stroke="#1d3320" stroke-width="3"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#fff" stroke="#1d3320" stroke-width="3"/><text text-anchor="middle" dy=".35em" font-size="${fs}" font-weight="600" fill="#1d3320"></text>`);g.select('text').text(t);
+ g.transition().duration(200).attr('opacity',1).transition().delay(2800).duration(300).attr('opacity',0).remove()}
 function wobble(g,it){const b=`translate(${it.x},${it.y}) scale(${it.flip*it.s},${it.s})`;g.transition().duration(90).attr('transform',b+' rotate(5)').transition().duration(90).attr('transform',b+' rotate(-5)').transition().duration(90).attr('transform',b)}
 function oops(t){const o=$('#oops');o.textContent=t;o.classList.add('on');clearTimeout(oopsT);oopsT=setTimeout(()=>o.classList.remove('on'),1500)}
-function miss(g,it){G.miss++;wobble(g,it);tone([220,180],.09,'sine',.12);const nm=NAMES[it.type]||'something else';oops(pick([`That's ${nm}! Keep looking.`,`Just ${nm}. Try again!`,`Oops, ${nm}!`]))}
+function miss(g,it){G.miss++;wobble(g,it);const nm=NAMES[it.type]||'something else';if(Math.random()<.35){toot();puff(it.x,it.y-30*it.s,50*it.s);oops(pick([`Pffft! Did ${nm} just toot?`,`Pee-yew! Who tooted? Not ${nm}...`,`Toot! Was that ${nm}?`]));return}tone([220,180],.09,'sine',.12);oops(pick([`That's ${nm}! Keep looking.`,`Just ${nm}. Try again!`,`Oops, ${nm}!`]))}
+function poop(g,it){wobble(g,it);toot();puff(it.x,it.y-20*it.s,45*it.s);store.seen.poop=(store.seen.poop||0)+1;save();showFact(SP.poop,'Eww',POO[G.i],'Eww! You found poop!')}
 function frog(g,it){wobble(g,it);tone([400,300,500],.08,'square',.06);showFact({n:'Tree frog',spr:'frog',fur:'#3fb56a'},'Amphibian',"Frogs are not reptiles! They're amphibians, with smooth, wet skin. Keep looking for reptiles.",'Ribbit! That is a frog.')}
 
 function hint(){let left=G.animals.filter(a=>!a.found&&!a.sp.bonus);if(!left.length)left=G.animals.filter(a=>!a.found);if(!left.length)return;const a=pick(left);G.hints++;tone([523,659],.12,'sine',.12);

@@ -99,6 +99,18 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .tl{fill:none;stroke:var(--fur);stroke-width:7;stroke-linecap:round}
 .sb{fill:none;stroke:var(--fur);stroke-width:11;stroke-linecap:round}
 .sp{fill:none;stroke:var(--fur2);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--dash,none)}
+.alive,.dance{transform-box:fill-box;transform-origin:50% 100%}
+.alive{animation:peek 7s infinite}.dance{animation:dance .45s 5}
+@keyframes peek{0%,84%,96%,100%{transform:none}87%{transform:translateY(-8px) rotate(-5deg)}90%{transform:rotate(4deg)}93%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes dance{25%{transform:rotate(-12deg) translateY(-6px)}75%{transform:rotate(12deg) translateY(-6px)}}
+.t-Bonus{background:#d99400}
+#book{position:fixed;inset:0;background:rgba(10,30,15,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#book.on{display:flex}#book .card{max-width:640px}
+#bookFact{position:sticky;top:0;z-index:1;box-shadow:0 0 0 6px var(--card);min-height:3.2em;background:var(--bg);border-radius:14px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:12px 0}
+.stk button{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:6px 4px;font-size:13px;font-weight:600;line-height:1.15;min-height:96px}
+.stk svg{width:60px;height:60px;display:block;margin:0 auto 2px}
+.stk .un svg{filter:brightness(0);opacity:.18}
 .decoy{cursor:pointer}.hit{fill:transparent;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -203,6 +215,21 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
  <circle cx="84" cy="66" r="5" class="f"/><circle cx="85" cy="65.5" r="2.4" fill="#e9d34a"/><rect x="84.5" y="63.5" width="1" height="4" class="ey"/>
  <circle cx="108" cy="76.5" r="1.3" class="ey"/>
 </symbol>
+<symbol id="s-acorn" viewBox="0 0 100 100" overflow="visible">
+ <ellipse cx="50" cy="94" rx="22" ry="4" class="sh"/>
+ <ellipse cx="50" cy="68" rx="22" ry="26" fill="#ffc21a"/><ellipse cx="42" cy="66" rx="6" ry="12" fill="#fff" opacity=".45"/>
+ <path d="M22 56 a28 18 0 0 1 56 0z" fill="#c98a12"/><rect x="47" y="28" width="6" height="12" rx="3" fill="#8a5a10"/>
+ <path d="M76 34 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill="#fff"/>
+</symbol>
+<symbol id="s-cool" viewBox="0 0 100 100" overflow="visible"><use href="#s-bunny" width="100" height="100"/>
+ <path d="M70 44 L56 40" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><rect x="68" y="40" width="17" height="11" rx="4.5" fill="#111"/><path d="M72 44 h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+</symbol>
+<symbol id="s-party" viewBox="0 0 100 100" overflow="visible"><use href="#s-squirrel" width="100" height="100"/>
+ <path d="M58 34 L69 6 L79 33Z" fill="#ff4d8d"/><path d="M62 24 L75 22 M60 30 L77 28" stroke="#ffd23f" stroke-width="2.5"/><circle cx="69" cy="6" r="4.5" fill="#ffd23f"/>
+</symbol>
+<symbol id="s-hat" viewBox="0 0 100 100" overflow="visible"><use href="#s-turtle" width="100" height="100"/>
+ <rect x="83" y="40" width="14" height="18" fill="#222"/><rect x="83" y="51" width="14" height="3.5" fill="#d9372b"/><rect x="79" y="57" width="22" height="4" rx="2" fill="#222"/>
+</symbol>
 <symbol id="s-frog" viewBox="0 0 100 100" overflow="visible">
  <ellipse cx="50" cy="93" rx="32" ry="5" class="sh"/>
  <ellipse cx="50" cy="72" rx="30" ry="20" fill="#3fb56a"/>
@@ -227,6 +254,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
     <button id="dBig" aria-pressed="false">Big explorer</button>
    </div>
    <button class="pill" id="voiceHome"></button>
+   <button class="pill" id="bookBtn"></button>
   </div>
   <div class="levels" id="levels"></div>
   <p class="tip">How to play: look for the animals shown at the top. Tap one when you spot it. Pinch or scroll to zoom in, drag to look around. Stuck? Tap the light bulb for a hint.</p>
@@ -258,7 +286,16 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
   <div class="stars" id="doneStars"></div>
   <p class="stat" id="doneStat"></p>
   <div class="quiz"><h3 id="quizQ"></h3><div class="ans" id="quizA"></div><p id="quizF"></p></div>
-  <div class="go"><button class="sec" id="again">Play again</button><button class="pri" id="next">Next adventure</button></div>
+  <div class="go"><button class="sec" id="keep">Find the bonus surprises</button><button class="sec" id="again">Play again</button><button class="pri" id="next">Next adventure</button></div>
+ </div>
+</div>
+
+<div id="book" role="dialog" aria-modal="true" aria-labelledby="bookT">
+ <div class="card">
+  <h2 id="bookT">Sticker book</h2>
+  <p id="bookFact">Find animals to collect their stickers. Tap a sticker to hear about it.</p>
+  <div class="stk" id="stk"></div>
+  <div class="go"><button class="pri" id="bookX">Close</button></div>
  </div>
 </div>
 
@@ -284,6 +321,10 @@ const SP={
  gator:{n:'American alligator',s:'Alligator',g:'Reptile',spr:'gator',fur:'#4a5a3a',fur2:'#2f3b25',belly:'#d9d2a6',z:1.25,f:"Alligators have a wide, rounded snout. They lie still in the water with just their eyes and nose poking out."},
  painted:{n:'Painted turtle',s:'Painted turtle',g:'Reptile',spr:'turtle',fur:'#33402c',fur2:'#e0563a',belly:'#3f4a30',z:.8,f:"Painted turtles climb onto logs to bask in the sun and warm up. In winter they rest at the bottom of the pond."},
  snapper:{n:'Snapping turtle',s:'Snapping turtle',g:'Reptile',spr:'turtle',fur:'#5d5b3c',fur2:'#3a3926',belly:'#7d7752',z:1,f:"A snapping turtle can't hide all of itself inside its small shell, so it protects itself with a strong, snapping bite. Never touch one!"},
+ acorn:{n:'Golden acorn',s:'Golden acorn',g:'Bonus',bonus:1,spr:'acorn',fur:'#ffc21a',z:.5,f:"You found the golden acorn! Real acorns are the seeds of oak trees. One little acorn can grow into a giant oak."},
+ cool:{n:'Cool bunny',s:'Cool bunny',g:'Bonus',bonus:1,spr:'cool',fur:'#a88a6c',belly:'#efe2cf',z:1,f:"A bunny in sunglasses! Real rabbits don't need them. Their eyes sit on the sides of their head so they can watch for danger all around."},
+ party:{n:'Party squirrel',s:'Party squirrel',g:'Bonus',bonus:1,spr:'party',fur:'#8d8f93',belly:'#eeeae4',z:1,f:"A squirrel in a party hat! Real squirrels flick their fluffy tails to send messages to each other."},
+ hat:{n:'Fancy turtle',s:'Fancy turtle',g:'Bonus',bonus:1,spr:'hat',fur:'#5e4326',fur2:'#e2b13c',belly:'#a98c5a',z:.9,f:"A turtle in a top hat! Turtles have been around since the time of the dinosaurs."},
  gecko:{n:'Gecko',s:'Gecko',g:'Reptile',spr:'gecko',fur:'#8fd14f',fur2:'#e67a2e',z:.75,f:"Geckos can walk up walls and even upside down! Their toes are covered in tiny hairs that grip almost anything."}
 };
 const LV=[
@@ -300,6 +341,7 @@ const LV=[
  {n:'Lily Pond',sub:'Turtles and alligators love to sun themselves by the water.',sky:['#9fd8ff','#e8f7ff'],hill:'#6fb85a',gr:['#8cc96a','#5e9e48'],dec:'grass',rock:'#8f979c',bush:'#3a8f45',pond:1,frogs:3,hid:['reeds','reeds','lily','lily','rock','log','bush'],find:{gator:2,painted:3,snapper:1},
   q:{t:"An alligator's snout is shaped like…",a:['A wide letter U','A pointy letter V','A square'],c:0,why:'Alligators have a wide, U-shaped snout. Crocodiles have a narrower, pointier V-shaped one.'}}
 ];
+const SILLY=['cool','party','hat'];
 const NAMES={bush:'a bush',flower:'some flowers',rock:'a rock',tuft:'tall grass',tree:'a tree',leafpile:'a pile of leaves',stump:'a tree stump',mushroom:'mushrooms',log:'a log',cactus:'a cactus',dune:'a sand dune',bigleaf:'giant leaves',fern:'a fern',pine:'a pine tree',drift:'a snowdrift',reeds:'cattails',lily:'lily pads'};
 
 const $=s=>document.querySelector(s);
@@ -311,7 +353,7 @@ const useSp=(sp,x=0,y=0,w=100)=>`<use href="#s-${sp.spr}" x="${x}" y="${y}" widt
 const starIco=on=>`<svg viewBox="0 0 24 24"><use href="#i-star" fill="${on?'#ffc21a':'none'}" stroke="${on?'#d99400':'#b9ae8f'}"/></svg>`;
 
 let store={};try{store=JSON.parse(localStorage.getItem('abr-hunt'))||{}}catch(e){}
-store.stars=store.stars||{};store.diff=store.diff||'little';if(store.voice===undefined)store.voice=true;
+store.stars=store.stars||{};store.seen=store.seen||{};store.diff=store.diff||'little';if(store.voice===undefined)store.voice=true;
 const save=()=>{try{localStorage.setItem('abr-hunt',JSON.stringify(store))}catch(e){}};
 
 /* sound + voice */
@@ -362,9 +404,14 @@ function hero(){const L=LV[0],s=d3.select('#heroArt');
 
 /* home */
 function home(){$('#game').classList.remove('on');$('#done').classList.remove('on');$('#home').classList.add('on');try{speechSynthesis.cancel()}catch(e){}
- $('#dLittle').setAttribute('aria-pressed',store.diff==='little');$('#dBig').setAttribute('aria-pressed',store.diff==='big');paintVoice();
+ $('#dLittle').setAttribute('aria-pressed',store.diff==='little');$('#dBig').setAttribute('aria-pressed',store.diff==='big');paintVoice();{const ks=Object.keys(SP);$('#bookBtn').textContent=`Sticker book ${ks.filter(k=>store.seen[k]).length}/${ks.length}`}
  $('#levels').innerHTML=LV.map((L,i)=>{const st=store.stars[i]||0,ks=Object.keys(L.find);return `<button class="lv" data-i="${i}"><div class="sw" style="background:linear-gradient(${L.sky[0]},${L.sky[1]} 45%,${L.gr[0]} 46%,${L.gr[1]})">${ks.map((k,j)=>`<svg viewBox="0 0 100 100" style="left:${10+j*44}px">${useSp(SP[k])}</svg>`).join('')}</div><div class="tx"><h3>${i+1}. ${L.n}</h3><p>${L.sub}</p><div class="stars" aria-label="${st} of 3 stars">${[1,2,3].map(n=>starIco(n<=st)).join('')}</div></div></button>`}).join('')}
 
+function book(){const ks=Object.keys(SP);$('#bookFact').textContent=`You have ${ks.filter(k=>store.seen[k]).length} of ${ks.length} stickers. Tap a sticker to hear about it.`;
+ $('#stk').innerHTML=ks.map(k=>{const sp=SP[k],n=store.seen[k]||0;return `<button data-k="${k}" class="${n?'':'un'}"><svg viewBox="-10 0 125 100">${useSp(sp)}</svg>${n?sp.s+(n>1?' ×'+n:''):'???'}</button>`}).join('');$('#book').classList.add('on')}
+$('#stk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const sp=SP[b.dataset.k];
+ if(store.seen[b.dataset.k]){$('#bookFact').textContent=sp.n+': '+sp.f;say(sp.n+'. '+sp.f)}else{$('#bookFact').textContent='Not found yet. Keep exploring!';say('Not found yet. Keep exploring!')}});
+$('#bookBtn').onclick=book;$('#bookX').onclick=()=>{$('#book').classList.remove('on');try{speechSynthesis.cancel()}catch(e){};home()};
 /* game state */
 const svg=d3.select('#scene');let G=null,W=1000,H=800,factT,oopsT;
 const zoom=d3.zoom().scaleExtent([1,5]).on('zoom',e=>svg.select('.world').attr('transform',e.transform));
@@ -378,13 +425,13 @@ function start(i){
  svg.attr('viewBox',`0 0 ${W} ${H}`).attr('preserveAspectRatio','xMidYMid meet');
  zoom.translateExtent([[0,0],[W,H]]);svg.call(zoom.transform,d3.zoomIdentity);
  const top=Math.round(Math.min(H*.16,170)),A=big?.74:1,cov=big?.55:.32,per=y=>.78+.32*(y-top)/(H-top);
- G={i,L,top,found:0,total:0,hints:0,miss:0,t0:Date.now(),counts:{},animals:[]};
+ G={i,L,top,bonus:0,nb:0,found:0,total:0,hints:0,miss:0,t0:Date.now(),counts:{},animals:[]};
  /* place animals, then hiders and decoys */
  const pts=[],free=(x,y,d)=>pts.every(p=>Math.hypot(p.x-x,p.y-y)>=Math.max(d,p.d));
  const spot=(d,y0=top+95)=>{for(let t=0;t<600;t++){const x=R(60,W-60),y=R(y0,H-24);if(free(x,y,d)){pts.push({x,y,d});return{x,y}}}return null};
  const items=[];
- for(const[k,n]of Object.entries(L.find)){G.counts[k]=0;for(let j=0;j<n;j++){const p=spot(150*A);if(!p)continue;const sp=SP[k],s=A*sp.z*per(p.y),a={k,sp,x:p.x,y:p.y,s,flip:Math.random()<.5?-1:1};
-  G.animals.push(a);G.total++;items.push({...a,kind:'animal',a});
+ for(const[k,n]of[...Object.entries(L.find),['acorn',1],[SILLY[i%3],1]]){if(!SP[k].bonus)G.counts[k]=0;for(let j=0;j<n;j++){const p=spot(150*A);if(!p)continue;const sp=SP[k],s=A*sp.z*per(p.y),a={k,sp,x:p.x,y:p.y,s,flip:Math.random()<.5?-1:1};
+  G.animals.push(a);SP[k].bonus?G.nb++:G.total++;items.push({...a,kind:'animal',a});
   const dir=Math.random()<.5?-1:1,ht=pick(L.hid);items.push({kind:'decoy',type:ht,x:p.x+dir*(1-cov)*(ht==='tree'||ht==='pine'?60:84)*s,y:p.y+5,s:s*R(1,1.2),flip:Math.random()<.5?-1:1})}}
  const nDec=Math.round(W*H/(big?13500:24000));
  for(let j=0;j<nDec;j++){const p=spot(78,top+40);if(!p)break;items.push({kind:'decoy',type:pick(L.hid),x:p.x,y:p.y,s:per(p.y)*R(.75,1.1),flip:Math.random()<.5?-1:1})}
@@ -410,7 +457,7 @@ function start(i){
  if(L.dec==='leaf'){const lc=['#e0702a','#d9452b','#f0a52b'];bg.append('g').html(d3.range(Math.round(nT/4)).map(()=>{const x=R(0,W),y=R(top+30,H);return `<ellipse cx="${x|0}" cy="${y|0}" rx="6" ry="3" fill="${pick(lc)}" transform="rotate(${R(-60,60)|0} ${x|0} ${y|0})"/>`}).join(''))}
  const ig=w.append('g');
  for(const it of items){const g=ig.append('g').attr('transform',`translate(${it.x},${it.y}) scale(${it.flip*it.s},${it.s})`);
-  if(it.kind==='animal'){g.html(useSp(it.sp,-50,-95));it.a.el=g}
+  if(it.kind==='animal'){g.html(`<g class="alive" style="animation-duration:${R(5,10).toFixed(1)}s;animation-delay:-${R(0,10).toFixed(1)}s">${useSp(it.sp,-50,-95)}</g>`);it.a.el=g}
   else if(it.kind==='frog'){g.attr('class','decoy').html(`<use href="#s-frog" x="-50" y="-95" width="100" height="100"/>`).on('click',e=>{e.stopPropagation();frog(g,it)})}
   else{g.attr('class','decoy').html(DRAW[it.type](L)).on('click',e=>{e.stopPropagation();miss(g,it)})}}
  G.marks=w.append('g').attr('pointer-events','none');
@@ -418,22 +465,23 @@ function start(i){
  for(const a of G.animals){a.hx=a.x;a.hy=a.y-45*a.s;a.r=(big?54:64)*a.s;
   hits.append('circle').attr('class','hit').attr('cx',a.hx).attr('cy',a.hy).attr('r',a.r).on('click',e=>{e.stopPropagation();find(a)})}
  /* chips */
- $('#chips').innerHTML=Object.entries(L.find).map(([k,n])=>`<button class="chip" data-k="${k}"><svg viewBox="0 0 100 100">${useSp(SP[k])}</svg><b id="c-${k}">0/${n}</b>${SP[k].s}</button>`).join('');
+ $('#chips').innerHTML=Object.entries(L.find).map(([k,n])=>`<button class="chip" data-k="${k}"><svg viewBox="0 0 100 100">${useSp(SP[k])}</svg><b id="c-${k}">0/${n}</b>${SP[k].s}</button>`).join('')+`<button class="chip" data-k="bonus"><svg viewBox="0 0 100 100">${useSp(SP.acorn)}</svg><b id="c-bonus">0/${G.nb}</b>Bonus</button>`;
  count();
  say(`${L.n}. Can you find ${Object.entries(L.find).map(([k,n])=>`${n} ${SP[k].s}${n>1?'s':''}`).join(', ')}?`)}
 
-function count(){$('#count').textContent=`${G.found} of ${G.total}`;for(const[k,n]of Object.entries(G.L.find)){const el=$('#c-'+k);if(!el)continue;el.textContent=`${G.counts[k]}/${n}`;el.parentNode.classList.toggle('done',G.counts[k]>=n)}}
+function count(){$('#count').textContent=`${G.found} of ${G.total}`;for(const[k,n]of Object.entries(G.L.find)){const el=$('#c-'+k);if(!el)continue;el.textContent=`${G.counts[k]}/${n}`;el.parentNode.classList.toggle('done',G.counts[k]>=n)}
+ const b=$('#c-bonus');if(b){b.textContent=`${G.bonus}/${G.nb}`;b.parentNode.classList.toggle('done',G.bonus>=G.nb)}}
 
-function find(a){if(a.found)return;a.found=true;G.found++;G.counts[a.k]++;count();
- tone([660,880,1175],.11);
+function find(a){if(a.found)return;a.found=true;if(a.sp.bonus)G.bonus++;else{G.found++;G.counts[a.k]++}store.seen[a.k]=(store.seen[a.k]||0)+1;save();count();
+ tone(a.sp.bonus?[784,988,1175,1568]:[660,880,1175],.11);a.el.select('.alive').attr('class','dance').attr('style',null);
  a.el.raise();const tf=`translate(${a.x},${a.y}) scale(${a.flip*a.s},${a.s})`,up=`translate(${a.x},${a.y-30*a.s}) scale(${a.flip*a.s*1.15},${a.s*1.15})`;
  a.el.transition().duration(220).attr('transform',up).transition().duration(320).ease(d3.easeBounceOut).attr('transform',tf);
  G.marks.append('circle').attr('cx',a.hx).attr('cy',a.hy).attr('r',0).attr('fill','none').attr('stroke','#ffc21a').attr('stroke-width',6).transition().duration(400).attr('r',a.r);
- const sp=G.marks.append('g');d3.range(12).forEach(j=>{const ang=j/12*Math.PI*2,c=pick(['#ffc21a','#ff7a2f','#fff','#ff6fa3']);
-  sp.append('circle').attr('cx',a.hx).attr('cy',a.hy).attr('r',6).attr('fill',c).transition().duration(650).ease(d3.easeCubicOut).attr('cx',a.hx+Math.cos(ang)*a.r*1.7).attr('cy',a.hy+Math.sin(ang)*a.r*1.7).attr('r',0)});
+ const sp=G.marks.append('g');d3.range(26).forEach(j=>{const ang=j/26*Math.PI*2,far=R(1.1,2.8),c=pick(['#ffc21a','#ff7a2f','#fff','#ff6fa3']);
+  sp.append('circle').attr('cx',a.hx).attr('cy',a.hy).attr('r',6).attr('fill',c).transition().duration(650).ease(d3.easeCubicOut).attr('cx',a.hx+Math.cos(ang)*a.r*far).attr('cy',a.hy+Math.sin(ang)*a.r*far).attr('r',0)});
  setTimeout(()=>sp.remove(),700);
- showFact(a.sp,a.sp.g,a.sp.f,`You found a ${a.sp.n}!`);
- if(G.found===G.total)setTimeout(done,1600)}
+ showFact(a.sp,a.sp.g,a.sp.f,a.sp.bonus?'Bonus surprise!':`You found a ${a.sp.n}!`);
+ if(G.found===G.total&&(!a.sp.bonus||G.bonus===G.nb))setTimeout(done,1600)}
 
 function showFact(sp,tag,text,lead){$('#factUse').setAttribute('href','#s-'+sp.spr);$('#factUse').setAttribute('style',vars(sp));
  $('#factName').innerHTML='';$('#factName').append(sp.n);const t=document.createElement('span');t.className='tag t-'+tag;t.textContent=tag;$('#factName').append(t);
@@ -444,18 +492,18 @@ function oops(t){const o=$('#oops');o.textContent=t;o.classList.add('on');clearT
 function miss(g,it){G.miss++;wobble(g,it);tone([220,180],.09,'sine',.12);const nm=NAMES[it.type]||'something else';oops(pick([`That's ${nm}! Keep looking.`,`Just ${nm}. Try again!`,`Oops, ${nm}!`]))}
 function frog(g,it){wobble(g,it);tone([400,300,500],.08,'square',.06);showFact({n:'Tree frog',spr:'frog',fur:'#3fb56a'},'Amphibian',"Frogs are not reptiles! They're amphibians, with smooth, wet skin. Keep looking for reptiles.",'Ribbit! That is a frog.')}
 
-function hint(){const left=G.animals.filter(a=>!a.found);if(!left.length)return;const a=pick(left);G.hints++;tone([523,659],.12,'sine',.12);
+function hint(){let left=G.animals.filter(a=>!a.found&&!a.sp.bonus);if(!left.length)left=G.animals.filter(a=>!a.found);if(!left.length)return;const a=pick(left);G.hints++;tone([523,659],.12,'sine',.12);
  const k=store.diff==='big'?1.8:2.4,ox=a.hx+R(-.5,.5)*a.r,oy=a.hy+R(-.5,.5)*a.r;
  svg.transition().duration(750).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-ox,-oy));
  for(let j=0;j<3;j++)G.marks.append('circle').attr('cx',ox).attr('cy',oy).attr('r',a.r*.6).attr('fill','none').attr('stroke','#fff').attr('stroke-width',5).attr('opacity',0)
   .transition().delay(750+j*450).duration(0).attr('opacity',1).transition().duration(900).attr('r',a.r*2.6).attr('opacity',0).remove();
  say(`Look near here for a ${a.sp.s}!`)}
 
-function done(){const secs=Math.round((Date.now()-G.t0)/1000);let st=3;if(G.hints>=2)st--;if(G.hints>=4)st--;if(G.miss>=12)st--;st=Math.max(1,st);
+function done(){if(!G.st){G.secs=Math.round((Date.now()-G.t0)/1000);let s=3;if(G.hints>=2)s--;if(G.hints>=4)s--;if(G.miss>=12)s--;G.st=Math.max(1,s)}const secs=G.secs,st=G.st;$('#keep').style.display=G.bonus<G.nb?'':'none';$('#doneT').textContent=G.bonus<G.nb?'Hooray! You found them all!':'Wow! You found everything!';
  store.stars[G.i]=Math.max(store.stars[G.i]||0,st);save();
  tone([523,659,784,1047],.14);
  $('#doneStars').innerHTML=[1,2,3].map(n=>starIco(n<=st)).join('');
- $('#doneStat').textContent=`${G.total} animals in ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')} · ${G.hints} hint${G.hints===1?'':'s'}`;
+ $('#doneStat').textContent=`${G.total} animals in ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')} · ${G.hints} hint${G.hints===1?'':'s'} · bonus ${G.bonus}/${G.nb}`;
  const q=G.L.q;$('#quizQ').textContent='Quiz time! '+q.t;$('#quizF').textContent='';
  $('#quizA').innerHTML=q.a.map((t,j)=>`<button data-j="${j}">${t}</button>`).join('');
  $('#next').textContent=G.i<LV.length-1?'Next adventure':'All adventures';
@@ -465,13 +513,13 @@ $('#quizA').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  if(j===q.c){b.className='ok';$('#quizF').textContent='Yes! '+q.why;tone([784,988,1319],.12);say('Yes! '+q.why)}
  else{b.className='';void b.offsetWidth;b.className='no';$('#quizF').textContent='Not quite. Try another one!';tone([200],.15,'sine',.12);say('Not quite. Try another one!')}});
 $('#levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b)start(+b.dataset.i)});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,n=G.L.find[k],left=n-G.counts[k];say(left?`Find ${left} more ${SP[k].s}${left>1?'s':''}.`:`You found all the ${SP[k].s}s!`)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;if(k==='bonus'){say(G.bonus<G.nb?'Two silly surprises are hiding here. Can you find the golden acorn?':'You found both surprises!');return}const n=G.L.find[k],left=n-G.counts[k];say(left?`Find ${left} more ${SP[k].s}${left>1?'s':''}.`:`You found all the ${SP[k].s}s!`)});
 $('#dLittle').onclick=()=>{store.diff='little';save();home()};$('#dBig').onclick=()=>{store.diff='big';save();home()};
 $('#voiceHome').onclick=toggleVoice;$('#voiceGame').onclick=toggleVoice;
 $('#toHome').onclick=home;$('#hintBtn').onclick=hint;
 $('#fitBtn').onclick=()=>svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity);
 $('#factOk').onclick=()=>{$('#fact').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}};
-$('#again').onclick=()=>start(G.i);$('#next').onclick=()=>G.i<LV.length-1?start(G.i+1):home();
+$('#keep').onclick=()=>{$('#done').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}};$('#again').onclick=()=>start(G.i);$('#next').onclick=()=>G.i<LV.length-1?start(G.i+1):home();
 hero();home();
 }
 </script>

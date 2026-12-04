@@ -400,6 +400,10 @@ function tone(fs,dur=.13,type='triangle',vol=.18){try{ac=ac||new(window.AudioCon
 function toot(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),t=ac.currentTime,d=R(.3,.65);
  o.type='sawtooth';o.frequency.setValueAtTime(R(150,240),t);for(let i=1;i<=8;i++)o.frequency.linearRampToValueAtTime(R(90,210),t+d*i/8);f.type='lowpass';f.frequency.value=1100;
  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.3,t+.03);g.gain.setValueAtTime(.3,t+d*.7);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function burp(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),t=ac.currentTime,d=R(.35,.55);
+ o.type='square';o.frequency.setValueAtTime(130,t);o.frequency.linearRampToValueAtTime(210,t+d*.3);o.frequency.exponentialRampToValueAtTime(95,t+d);
+ f.type='bandpass';f.Q.value=3;f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(1100,t+d*.35);f.frequency.linearRampToValueAtTime(400,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.5,t+.04);g.gain.setValueAtTime(.5,t+d*.6);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
 function say(t){if(!store.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
 const spk=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>${on?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;
 function paintVoice(){$('#voiceHome').innerHTML=spk(store.voice)+(store.voice?'Read aloud: on':'Read aloud: off');$('#voiceGame').innerHTML=spk(store.voice);$('#voiceGame').setAttribute('aria-pressed',store.voice)}
@@ -518,8 +522,8 @@ function count(){$('#count').textContent=`${G.found} of ${G.total}`;for(const[k,
  const b=$('#c-bonus');if(b){b.textContent=`${G.bonus}/${G.nb}`;b.parentNode.classList.toggle('done',G.bonus>=G.nb)}}
 
 function find(a){if(a.found)return;a.found=true;if(a.sp.bonus)G.bonus++;else{G.found++;G.counts[a.k]++}store.seen[a.k]=(store.seen[a.k]||0)+1;save();count();
- tone(a.sp.bonus?[784,988,1175,1568]:[660,880,1175],.11);const goof=Math.random(),quote=a.k==='acorn'?'':goof<.3?'Oops, I tooted!':pick(QUOTES);a.el.select('.alive').attr('class',goof>.7?'spin':'dance').attr('style',null);
- if(quote)setTimeout(()=>bubble(a,quote),350);if(quote&&goof<.3)setTimeout(()=>{toot();puff(a.x-a.flip*38*a.s,a.y-22*a.s,a.r)},450);
+ tone(a.sp.bonus?[784,988,1175,1568]:[660,880,1175],.11);const goof=Math.random(),quote=a.k==='acorn'?'':goof<.12?'Oops, I tooted!':goof<.3?pick(['Buuurp! Excuse me!','Burp! Too many snacks.','Urrrp! Pardon me!']):pick(QUOTES);a.el.select('.alive').attr('class',goof>.7?'spin':'dance').attr('style',null);
+ if(quote)setTimeout(()=>bubble(a,quote),350);if(quote&&goof<.12)setTimeout(()=>{toot();puff(a.x-a.flip*38*a.s,a.y-22*a.s,a.r)},450);else if(quote&&goof<.3)setTimeout(burp,450);
  a.el.raise();const tf=`translate(${a.x},${a.y}) scale(${a.flip*a.s},${a.s})`,up=`translate(${a.x},${a.y-30*a.s}) scale(${a.flip*a.s*1.15},${a.s*1.15})`;
  a.el.transition().duration(220).attr('transform',up).transition().duration(320).ease(d3.easeBounceOut).attr('transform',tf);
  G.marks.append('circle').attr('cx',a.hx).attr('cy',a.hy).attr('r',0).attr('fill','none').attr('stroke','#ffc21a').attr('stroke-width',6).transition().duration(400).attr('r',a.r);
@@ -540,7 +544,7 @@ function bubble(a,t){const fs=Math.max(22,W/34),w=t.length*fs*.56+fs*1.4,h=fs*1.
  g.transition().duration(200).attr('opacity',1).transition().delay(2800).duration(300).attr('opacity',0).remove()}
 function wobble(g,it){const b=`translate(${it.x},${it.y}) scale(${it.flip*it.s},${it.s})`;g.transition().duration(90).attr('transform',b+' rotate(5)').transition().duration(90).attr('transform',b+' rotate(-5)').transition().duration(90).attr('transform',b)}
 function oops(t){const o=$('#oops');o.textContent=t;o.classList.add('on');clearTimeout(oopsT);oopsT=setTimeout(()=>o.classList.remove('on'),1500)}
-function miss(g,it){G.miss++;wobble(g,it);const nm=NAMES[it.type]||'something else';if(Math.random()<.35){toot();puff(it.x,it.y-30*it.s,50*it.s);oops(pick([`Pffft! Did ${nm} just toot?`,`Pee-yew! Who tooted? Not ${nm}...`,`Toot! Was that ${nm}?`]));return}tone([220,180],.09,'sine',.12);oops(pick([`That's ${nm}! Keep looking.`,`Just ${nm}. Try again!`,`Oops, ${nm}!`]))}
+function miss(g,it){G.miss++;wobble(g,it);const nm=NAMES[it.type]||'something else';if(Math.random()<.12){toot();puff(it.x,it.y-30*it.s,50*it.s);oops(pick([`Pffft! Did ${nm} just toot?`,`Pee-yew! Who tooted? Not ${nm}...`,`Toot! Was that ${nm}?`]));return}tone([220,180],.09,'sine',.12);oops(pick([`That's ${nm}! Keep looking.`,`Just ${nm}. Try again!`,`Oops, ${nm}!`]))}
 function poop(g,it){wobble(g,it);toot();puff(it.x,it.y-20*it.s,45*it.s);store.seen.poop=(store.seen.poop||0)+1;save();showFact(SP.poop,'Eww',POO[G.i],'Eww! You found poop!')}
 function frog(g,it){wobble(g,it);tone([400,300,500],.08,'square',.06);showFact({n:'Tree frog',spr:'frog',fur:'#3fb56a'},'Amphibian',"Frogs are not reptiles! They're amphibians, with smooth, wet skin. Keep looking for reptiles.",'Ribbit! That is a frog.')}
 

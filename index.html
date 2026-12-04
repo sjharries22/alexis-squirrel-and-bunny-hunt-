@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f6b35">
+<title>Alexis and Dada's Squirrel, Bunny and Reptile Hunt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful picture book, read together by a parent and child.
+   IDEA: a nature-spotting sticker book — each scene is a busy page, each find gets a fact card.
+   PICTURE: full-screen illustrated habitats drawn in SVG with d3; pinch to zoom, tap to find.
+   COLOUR and TYPE: leaf green, sunshine yellow, carrot orange on warm cream; Fredoka rounded type.
+   LAYOUT: bar + target chips on top, the scene fills the rest; round tool buttons bottom-right. */
+:root{--bg:#fff8e6;--ink:#1d3320;--card:#ffffff;--line:#e8dcb8;--leaf:#1f6b35;--sun:#ffcb3d;--carrot:#ff7a2f;--muted:#5d6b55}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13241a;--ink:#eef5e6;--card:#1d3326;--line:#2f4a37;--muted:#a9bba0}}
+:root[data-theme=dark]{--bg:#13241a;--ink:#eef5e6;--card:#1d3326;--line:#2f4a37;--muted:#a9bba0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Fredoka,ui-rounded,"Segoe UI",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
+.screen{position:fixed;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+#home{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.hero{position:relative;background:var(--leaf);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+.hero h1{margin:0 auto;max-width:900px;font-size:clamp(28px,6vw,50px);line-height:1.05;font-weight:700;text-wrap:balance}
+.hero h1 small{display:block;font-size:.5em;font-weight:500;color:var(--sun);margin-bottom:4px}
+.hero svg{display:block;width:100%;height:clamp(170px,34vh,320px);margin-top:10px}
+.wrap{max-width:900px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) + 28px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.seg{display:flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--leaf);color:#fff}
+.pill{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;display:flex;gap:8px;align-items:center}
+.pill svg{width:22px;height:22px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.lv{display:flex;flex-direction:column;text-align:left;border:0;padding:0;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 5px 0 var(--line);transition:transform .15s}
+.lv:active{transform:translateY(3px)}
+.lv .sw{height:64px;position:relative}
+.lv .sw svg{position:absolute;bottom:2px;height:48px;width:48px}
+.lv .tx{padding:10px 14px 14px}
+.lv h3{margin:0;font-size:22px;line-height:1.1}
+.lv p{margin:4px 0 8px;color:var(--muted);font-size:15px}
+.stars{display:flex;gap:3px}.stars svg{width:22px;height:22px}
+.tip{color:var(--muted);font-size:15px;margin:18px 0 0}
+/* game */
+.bar{display:flex;align-items:center;gap:10px;background:var(--leaf);color:#fff;padding:calc(env(safe-area-inset-top) + 6px) max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))}
+.bar h2{margin:0;font-size:20px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .ct{font-weight:600;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.ib svg{width:24px;height:24px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px max(10px,env(safe-area-inset-left));background:var(--card);border-bottom:2px solid var(--line);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;padding:2px 14px 2px 4px;border-radius:999px;background:var(--bg);border:2px solid var(--line);font-weight:600;font-size:15px;min-height:44px}
+.chip svg{width:38px;height:38px}
+.chip b{font-size:17px}
+.chip.done{background:#ffe7a0;border-color:#f0b400;color:#3b2a00}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.tools{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;gap:10px;z-index:3}
+.rb{width:58px;height:58px;border-radius:50%;border:0;background:#fff;color:var(--leaf);box-shadow:0 4px 0 rgba(0,0,0,.25);display:grid;place-items:center;position:relative}
+.rb svg{width:28px;height:28px}
+.rb.hint{background:var(--sun);color:#4a3300}
+.rb span{position:absolute;bottom:-4px;font-size:11px;font-weight:600;background:#fff;color:#333;border-radius:8px;padding:0 5px}
+#oops{position:absolute;left:50%;top:14px;transform:translate(-50%,-20px);opacity:0;background:#fff;color:#3a2a10;border-radius:999px;padding:8px 18px;font-weight:600;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:.25s;pointer-events:none;white-space:nowrap;z-index:4}
+#oops.on{opacity:1;transform:translate(-50%,0)}
+#fact{position:absolute;left:max(12px,env(safe-area-inset-left));right:84px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:460px;background:var(--card);color:var(--ink);border-radius:22px;padding:12px 14px;display:grid;grid-template-columns:64px 1fr;gap:4px 12px;box-shadow:0 6px 0 rgba(0,0,0,.22);transform:translateY(140%);transition:transform .3s cubic-bezier(.3,1.4,.5,1);z-index:3}
+#fact.on{transform:none}
+#fact svg{width:64px;height:64px;grid-row:span 2}
+#fact h3{margin:0;font-size:20px;line-height:1.15}
+#fact p{margin:0;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px;color:#fff}
+.t-Bunny{background:#b0763d}.t-Squirrel{background:#c4622d}.t-Reptile{background:#2f8f4a}.t-Amphibian{background:#2f7fb0}
+#fact .x{grid-column:2;justify-self:start;border:0;background:var(--leaf);color:#fff;border-radius:999px;padding:6px 16px;min-height:40px;margin-top:6px;font-weight:600}
+#done{position:fixed;inset:0;background:rgba(10,30,15,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#done.on{display:flex}
+.card{background:var(--card);color:var(--ink);border-radius:28px;max-width:480px;width:100%;max-height:100%;overflow-y:auto;padding:22px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.card h2{margin:0;font-size:30px;line-height:1.1}
+.card .stars{justify-content:center;margin:10px 0}.card .stars svg{width:52px;height:52px}
+.card .stat{color:var(--muted);margin:0 0 14px}
+.quiz{background:var(--bg);border-radius:20px;padding:14px;margin-bottom:16px}
+.quiz h3{margin:0 0 10px;font-size:20px}
+.ans{display:grid;gap:8px}
+.ans button{border:2px solid var(--line);background:var(--card);border-radius:16px;min-height:48px;font-weight:600;font-size:18px}
+.ans button.ok{background:#bdf0a8;border-color:#3aa152;color:#123d14}
+.ans button.no{background:#ffd0c2;border-color:#e0603a;color:#4a1505;animation:shake .35s}
+.quiz p{margin:10px 0 0;min-height:1.4em}
+.go{display:flex;gap:10px;flex-wrap:wrap}
+.go button{flex:1 1 160px;border:0;border-radius:999px;min-height:52px;font-weight:700;font-size:18px}
+.go .pri{background:var(--carrot);color:#fff;box-shadow:0 4px 0 #c4501a}
+.go .sec{background:var(--bg);border:2px solid var(--line)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sh{fill:rgba(0,0,0,.16)}.f{fill:var(--fur)}.f2{fill:var(--fur2)}.bl{fill:var(--belly)}.pk{fill:#f4aab9}.ey{fill:#1b1b1b}.gl{fill:#fff}
+.hl{fill:none;stroke:rgba(255,255,255,.45);stroke-width:3;stroke-linecap:round}
+.ln{fill:none;stroke:var(--fur2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tl{fill:none;stroke:var(--fur);stroke-width:7;stroke-linecap:round}
+.sb{fill:none;stroke:var(--fur);stroke-width:11;stroke-linecap:round}
+.sp{fill:none;stroke:var(--fur2);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--dash,none)}
+.decoy{cursor:pointer}.hit{fill:transparent;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<!-- sprite sheet: each animal faces right, feet near y=94 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-bunny" viewBox="0 0 100 100" overflow="visible">
+ <ellipse cx="50" cy="94" rx="34" ry="5" class="sh"/>
+ <g transform="rotate(-10 66 42)"><ellipse cx="64" cy="20" rx="7" ry="21" class="f"/><ellipse cx="64" cy="22" rx="3.5" ry="15" class="pk"/></g>
+ <g transform="rotate(12 76 42)"><ellipse cx="77" cy="20" rx="7" ry="21" class="f"/><ellipse cx="77" cy="22" rx="3.5" ry="15" class="pk"/></g>
+ <ellipse cx="44" cy="70" rx="30" ry="23" class="f"/>
+ <ellipse cx="50" cy="79" rx="16" ry="11" class="bl"/>
+ <circle cx="15" cy="66" r="9" fill="#fff"/>
+ <circle cx="72" cy="50" r="17" class="f"/>
+ <ellipse cx="81" cy="57" rx="8" ry="6" class="bl"/>
+ <circle cx="77" cy="46" r="3.5" class="ey"/><circle cx="78.2" cy="44.8" r="1.1" class="gl"/>
+ <ellipse cx="88.5" cy="53" rx="2.7" ry="2" fill="#e67d95"/>
+ <ellipse cx="62" cy="91" rx="13" ry="5" class="f2"/>
+ <path d="M26 58 q9 -9 20 -7" class="hl"/>
+</symbol>
+<symbol id="s-squirrel" viewBox="0 0 100 100" overflow="visible">
+ <ellipse cx="52" cy="94" rx="32" ry="5" class="sh"/>
+ <path class="f2" d="M46 90 C12 92 2 66 8 42 C14 18 36 4 50 14 C62 23 54 40 42 41 C32 43 30 56 36 66 C42 76 52 82 46 90Z"/>
+ <path class="f" d="M42 84 C20 84 12 64 17 46 C22 28 35 18 45 22 C52 26 48 34 40 35 C30 37 25 54 30 66 C34 75 44 78 42 84Z" opacity=".8"/>
+ <ellipse cx="60" cy="70" rx="17" ry="21" class="f"/>
+ <ellipse cx="65" cy="75" rx="9" ry="14" class="bl"/>
+ <path class="f" d="M59 36 L61 20 L70 32Z"/>
+ <circle cx="68" cy="44" r="14" class="f"/>
+ <circle cx="73" cy="41" r="3.3" class="ey"/><circle cx="74.2" cy="39.8" r="1" class="gl"/>
+ <ellipse cx="81.5" cy="48" rx="2.4" ry="2" fill="#3a2a22"/>
+ <ellipse cx="75" cy="67" rx="5" ry="6" fill="#b07a36"/><path d="M69.5 64 a5.5 3.8 0 0 1 11 0z" fill="#6b4421"/>
+ <ellipse cx="70" cy="65" rx="4.5" ry="3.2" class="f2"/>
+ <ellipse cx="66" cy="91" rx="11" ry="4.5" class="f2"/>
+</symbol>
+<symbol id="s-chip" viewBox="0 0 100 100" overflow="visible">
+ <use href="#s-squirrel" width="100" height="100"/>
+ <path d="M50 54 Q55 70 52 86" stroke="#3a2416" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M55 52 Q60 68 58 84" stroke="#fff6e4" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M60 51 Q65 66 63 80" stroke="#3a2416" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M64 46 L80 43" stroke="#fff6e4" stroke-width="2.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="s-turtle" viewBox="0 0 100 100" overflow="visible">
+ <ellipse cx="50" cy="93" rx="42" ry="5" class="sh"/>
+ <ellipse cx="24" cy="86" rx="8" ry="7" class="bl"/><ellipse cx="68" cy="86" rx="8" ry="7" class="bl"/>
+ <path class="bl" d="M74 74 C80 64 90 58 96 64 C100 70 95 78 86 78 L78 82Z"/>
+ <circle cx="91" cy="66" r="2.3" class="ey"/>
+ <path class="f" d="M8 80 C10 46 30 34 48 34 C68 34 84 48 88 80Z"/>
+ <path class="ln" d="M36 48 L50 43 L63 49 L61 63 L47 67 L35 61Z M35 61 L22 77 M47 67 L47 77 M61 63 L74 77 M63 49 L76 58 M36 48 L22 56 M50 43 L50 35"/>
+ <rect x="6" y="76" width="84" height="7" rx="3.5" class="f2"/>
+ <path d="M22 54 Q34 40 52 40" class="hl"/>
+</symbol>
+<symbol id="s-snake" viewBox="0 0 100 100" overflow="visible">
+ <ellipse cx="48" cy="93" rx="40" ry="4.5" class="sh"/>
+ <path d="M8 86 C20 96 34 92 40 82 C46 72 58 70 64 80 C70 90 86 88 85 74 C84 62 76 58 79 48" class="sb"/>
+ <path d="M8 86 C20 96 34 92 40 82 C46 72 58 70 64 80 C70 90 86 88 85 74 C84 62 76 58 79 48" class="sp"/>
+ <path d="M89 40 L96 37 M96 37 L100 33 M96 37 L100 40" stroke="#e23b3b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+ <ellipse cx="82" cy="43" rx="10" ry="7.5" class="f" transform="rotate(-22 82 43)"/>
+ <circle cx="85" cy="40" r="2.2" class="ey"/><circle cx="85.6" cy="39.4" r=".7" class="gl"/>
+</symbol>
+<symbol id="s-lizard" viewBox="0 0 100 100" overflow="visible">
+ <ellipse cx="50" cy="93" rx="44" ry="5" class="sh"/>
+ <path class="f2" d="M38 74 Q18 78 8 88 Q2 94 0 89 Q14 76 36 70Z"/>
+ <path class="f2" d="M44 80 L37 93 L46 93 L51 82Z M70 80 L73 93 L81 93 L77 80Z"/>
+ <path class="f" d="M32 78 C38 64 62 60 76 66 C85 70 83 82 70 84 C58 86 40 86 32 78Z"/>
+ <path class="f2" d="M42 68 l3 -6 l3 5 l3 -6 l3 5 l3 -6 l3 5 l3 -6 l3 5 l3 -5 l2 5Z"/>
+ <path class="f" d="M72 66 C80 56 94 57 98 65 C100 72 90 76 76 77Z"/>
+ <path d="M84 72 L97 69" class="ln"/>
+ <circle cx="88" cy="64" r="2.7" class="ey"/><circle cx="88.8" cy="63.2" r=".8" class="gl"/>
+ <circle cx="50" cy="75" r="2.5" class="f2"/><circle cx="60" cy="72" r="2.2" class="f2"/><circle cx="56" cy="80" r="2" class="f2"/><circle cx="68" cy="77" r="2.3" class="f2"/>
+</symbol>
+<symbol id="s-cham" viewBox="0 0 100 100" overflow="visible">
+ <path d="M-4 82 Q50 75 104 84" stroke="#6b4a2b" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <path d="M24 62 C10 64 6 80 16 87 C24 92 31 84 25 80 C21 77 17 81 20 84" class="tl"/>
+ <path class="f2" d="M34 64 L29 80 L38 80Z M64 64 L66 80 L74 80Z"/>
+ <path class="f" d="M20 62 C24 42 46 35 62 39 C75 42 81 52 78 62 C66 72 36 72 20 62Z"/>
+ <path d="M28 60 C40 55 56 55 72 58" class="ln"/>
+ <path class="f" d="M70 46 L84 34 L95 54 C93 62 83 64 74 60Z"/>
+ <circle cx="83" cy="50" r="6.5" class="f2"/><circle cx="84.5" cy="50" r="2.6" class="ey"/>
+ <path d="M80 58.5 L93 56" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="s-gecko" viewBox="0 0 100 100" overflow="visible">
+ <ellipse cx="52" cy="90" rx="34" ry="4" class="sh"/>
+ <path d="M40 54 L32 40 M40 64 L30 77 M62 52 L68 39 M62 64 L70 77" stroke="var(--fur)" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="32" cy="40" r="4" class="f2"/><circle cx="30" cy="77" r="4" class="f2"/><circle cx="68" cy="39" r="4" class="f2"/><circle cx="70" cy="77" r="4" class="f2"/>
+ <path d="M32 60 C20 60 10 66 6 78" class="tl"/>
+ <ellipse cx="50" cy="59" rx="22" ry="10" class="f"/>
+ <ellipse cx="78" cy="58" rx="12" ry="10" class="f"/>
+ <circle cx="44" cy="56" r="3" class="f2"/><circle cx="54" cy="62" r="3" class="f2"/><circle cx="60" cy="55" r="2.5" class="f2"/><circle cx="22" cy="62" r="2.3" class="f2"/>
+ <circle cx="82" cy="51" r="3.6" class="ey"/><circle cx="82" cy="65" r="3.6" class="ey"/><circle cx="83" cy="50" r="1.1" class="gl"/><circle cx="83" cy="64" r="1.1" class="gl"/>
+</symbol>
+<symbol id="s-frog" viewBox="0 0 100 100" overflow="visible">
+ <ellipse cx="50" cy="93" rx="32" ry="5" class="sh"/>
+ <ellipse cx="50" cy="72" rx="30" ry="20" fill="#3fb56a"/>
+ <ellipse cx="50" cy="80" rx="18" ry="10" fill="#d9f3c5"/>
+ <circle cx="36" cy="52" r="10" fill="#3fb56a"/><circle cx="64" cy="52" r="10" fill="#3fb56a"/>
+ <circle cx="36" cy="51" r="6" fill="#fff"/><circle cx="64" cy="51" r="6" fill="#fff"/><circle cx="37" cy="52" r="3.2" class="ey"/><circle cx="63" cy="52" r="3.2" class="ey"/>
+ <path d="M38 66 Q50 72 62 66" stroke="#1d5a32" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <ellipse cx="24" cy="90" rx="12" ry="5" fill="#2f9a55"/><ellipse cx="76" cy="90" rx="12" ry="5" fill="#2f9a55"/>
+</symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" stroke-linejoin="round" stroke-width="1.6"/></symbol>
+</defs></svg>
+
+<section id="home" class="screen on">
+ <div class="hero">
+  <h1><small>Alexis and Dada's</small>Squirrel, Bunny &amp; Reptile Hunt</h1>
+  <svg id="heroArt" viewBox="0 0 600 240" preserveAspectRatio="xMidYMax slice" aria-label="A bunny, a squirrel and a turtle peeking out of a meadow"></svg>
+ </div>
+ <div class="wrap">
+  <div class="row">
+   <div class="seg" role="group" aria-label="Difficulty">
+    <button id="dLittle" aria-pressed="true">Little explorer</button>
+    <button id="dBig" aria-pressed="false">Big explorer</button>
+   </div>
+   <button class="pill" id="voiceHome"></button>
+  </div>
+  <div class="levels" id="levels"></div>
+  <p class="tip">How to play: look for the animals shown at the top. Tap one when you spot it. Pinch or scroll to zoom in, drag to look around. Stuck? Tap the light bulb for a hint.</p>
+ </div>
+</section>
+
+<section id="game" class="screen">
+ <div class="bar">
+  <button class="ib" id="toHome" aria-label="Back to adventures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+  <h2 id="lvName"></h2>
+  <span class="ct" id="count"></span>
+  <button class="ib" id="voiceGame" aria-label="Read aloud"></button>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div id="stage">
+  <svg id="scene" aria-label="Search scene"></svg>
+  <div id="oops"></div>
+  <div id="fact" aria-live="polite"><svg viewBox="0 0 100 100"><use id="factUse" href="#s-bunny"/></svg><h3 id="factName"></h3><p id="factText"></p><button class="x" id="factOk">Got it!</button></div>
+  <div class="tools">
+   <button class="rb hint" id="hintBtn" aria-label="Hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button>
+   <button class="rb" id="fitBtn" aria-label="Zoom out to see everything"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+ </div>
+</section>
+
+<div id="done" role="dialog" aria-modal="true" aria-labelledby="doneT">
+ <div class="card">
+  <h2 id="doneT">Hooray! You found them all!</h2>
+  <div class="stars" id="doneStars"></div>
+  <p class="stat" id="doneStat"></p>
+  <div class="quiz"><h3 id="quizQ"></h3><div class="ans" id="quizA"></div><p id="quizF"></p></div>
+  <div class="go"><button class="sec" id="again">Play again</button><button class="pri" id="next">Next adventure</button></div>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const SP={
+ cottontail:{n:'Cottontail rabbit',s:'Cottontail',g:'Bunny',spr:'bunny',fur:'#a88a6c',belly:'#efe2cf',z:1,f:"Cottontail rabbits are named for their fluffy white tail. It looks just like a cotton ball!"},
+ kit:{n:'Baby bunny',s:'Baby bunny',g:'Bunny',spr:'bunny',fur:'#c9ab8b',belly:'#f6ece0',z:.68,f:"A baby rabbit is called a kit. Kits are born with no fur and with their eyes closed."},
+ jack:{n:'Jackrabbit',s:'Jackrabbit',g:'Bunny',spr:'bunny',fur:'#c2a073',belly:'#f1e4cc',z:1.1,f:"Jackrabbits are really hares! Heat escapes through their giant ears, which helps them stay cool in the desert."},
+ snowshoe:{n:'Snowshoe hare',s:'Snowshoe hare',g:'Bunny',spr:'bunny',fur:'#f7f7f4',fur2:'#d5dbe3',belly:'#ffffff',z:1,f:"Snowshoe hares turn white in winter and brown in summer, so they always blend in. Their big furry feet work like snowshoes!"},
+ gray:{n:'Gray squirrel',s:'Gray squirrel',g:'Squirrel',spr:'squirrel',fur:'#8d8f93',belly:'#eeeae4',z:1,f:"Gray squirrels bury nuts to eat in winter. The nuts they forget can sprout into brand-new trees!"},
+ red:{n:'Red squirrel',s:'Red squirrel',g:'Squirrel',spr:'squirrel',fur:'#c4622d',belly:'#f6e7d4',z:.9,f:"Red squirrels are small and noisy. They chatter loudly to tell other animals: this is my tree!"},
+ chip:{n:'Chipmunk',s:'Chipmunk',g:'Squirrel',spr:'chip',fur:'#b9824e',belly:'#f3e1c7',z:.72,f:"Chipmunks are a kind of squirrel. They stuff food into stretchy cheek pouches to carry it home."},
+ boxturtle:{n:'Box turtle',s:'Box turtle',g:'Reptile',spr:'turtle',fur:'#5e4326',fur2:'#e2b13c',belly:'#a98c5a',z:.85,f:"A box turtle can pull in its head and legs and shut its shell tight, like a box! Its shell is part of its skeleton."},
+ tortoise:{n:'Desert tortoise',s:'Tortoise',g:'Reptile',spr:'turtle',fur:'#9a7a4c',fur2:'#5d4527',belly:'#b39a74',z:1.05,f:"Tortoises are turtles that live on land. Desert tortoises dig burrows to hide from the hot sun."},
+ garter:{n:'Garter snake',s:'Garter snake',g:'Reptile',spr:'snake',fur:'#3f5f3a',fur2:'#f0d34a',z:.95,f:"Snakes smell with their tongues! Each flick picks up smells from the air."},
+ rattle:{n:'Rattlesnake',s:'Rattlesnake',g:'Reptile',spr:'snake',fur:'#b39563',fur2:'#5e4628',dash:'7 6',z:1,f:"A rattlesnake shakes the rattle on its tail to warn: stay back! Always give snakes lots of space."},
+ horned:{n:'Horned lizard',s:'Horned lizard',g:'Reptile',spr:'lizard',fur:'#c49a6a',fur2:'#7d5a38',z:.8,f:"Horned lizards are flat and spiky. Their sandy colours help them hide on the desert ground."},
+ beardie:{n:'Bearded dragon',s:'Bearded dragon',g:'Reptile',spr:'lizard',fur:'#d6a65a',fur2:'#9b6a2c',z:1,f:"Bearded dragons come from Australia. When they feel scared, they puff up the spiky beard under their chin."},
+ iguana:{n:'Green iguana',s:'Iguana',g:'Reptile',spr:'lizard',fur:'#5aa84a',fur2:'#2f6b2c',z:1.2,f:"Green iguanas love to climb trees and are good swimmers too. Like all reptiles, they warm up by lying in the sun."},
+ cham:{n:'Chameleon',s:'Chameleon',g:'Reptile',spr:'cham',fur:'#4cbf5c',fur2:'#e9d34a',z:.9,f:"A chameleon's eyes can move on their own, so it can look forward and backward at the same time!"},
+ gecko:{n:'Gecko',s:'Gecko',g:'Reptile',spr:'gecko',fur:'#8fd14f',fur2:'#e67a2e',z:.75,f:"Geckos can walk up walls and even upside down! Their toes are covered in tiny hairs that grip almost anything."}
+};
+const LV=[
+ {n:'Sunny Meadow',sub:'Bunnies love to nibble grass and clover.',sky:['#8fd3ff','#e4f6ff'],hill:'#7cc35a',gr:['#9bd66f','#6cb44c'],dec:'grass',rock:'#9ba1a7',bush:'#3e9a3e',hid:['bush','bush','flower','rock','tuft'],find:{cottontail:3,kit:1,gray:1,boxturtle:1},
+  q:{t:'Which one is a reptile?',a:['Bunny','Turtle','Squirrel'],c:1,why:'Turtles have scaly skin and lay eggs. That makes them reptiles!'}},
+ {n:'Autumn Forest',sub:'Squirrels are busy hiding nuts for winter.',sky:['#ffd29a','#fff1dc'],hill:'#c9893c',gr:['#d79a4d','#a8692f'],dec:'leaf',rock:'#8f8a80',bush:'#c46a2a',hid:['tree','leafpile','leafpile','stump','mushroom','log'],find:{gray:2,red:2,chip:2,garter:1},
+  q:{t:'What do squirrels bury to eat in winter?',a:['Nuts','Shoes','Snowballs'],c:0,why:'Squirrels bury nuts and seeds. The forgotten ones can grow into new trees!'}},
+ {n:'Hot Desert',sub:'Desert animals hide from the hot sun.',sky:['#7fc8f0','#fde7b8'],hill:'#e0a45c',gr:['#efcd8f','#d9a964'],dec:'sand',rock:'#c98e5a',bush:'#8f9b52',hid:['cactus','cactus','rock','rock','dune','bush'],find:{jack:2,tortoise:1,rattle:1,horned:2,beardie:1},
+  q:{t:'Why do jackrabbits have such big ears?',a:['To stay cool','To fly','To catch fish'],c:0,why:'Heat escapes through their big ears, which helps them stay cool.'}},
+ {n:'Rainforest',sub:'Careful: one animal here is not a reptile!',sky:['#5fb38d','#b6e3c6'],hill:'#2f7d4a',gr:['#4f9a4b','#2f7036'],dec:'fern',rock:'#7d8a80',bush:'#2f8a3a',frogs:3,hid:['bigleaf','bigleaf','fern','flower','log'],find:{cham:2,gecko:2,iguana:1},
+  q:{t:'Which one is NOT a reptile?',a:['Gecko','Frog','Chameleon'],c:1,why:'Frogs are amphibians. They have smooth, wet skin, and most start life as tadpoles in water.'}},
+ {n:'Snowy Woods',sub:'Reptiles sleep through winter. Who is out in the snow?',sky:['#b9d6f2','#eef6ff'],hill:'#dfe9f3',gr:['#f4f8fc','#d6e2ee'],dec:'snow',rock:'#8d97a3',bush:'#3f7d5a',snow:1,hid:['pine','pine','bush','drift','rock'],find:{snowshoe:3,red:2},
+  q:{t:'How does a snowshoe hare hide in winter?',a:['Its fur turns white','It wears a hat','It flies south'],c:0,why:'Its fur turns white in winter to match the snow. In summer it turns brown again.'}}
+];
+const NAMES={bush:'a bush',flower:'some flowers',rock:'a rock',tuft:'tall grass',tree:'a tree',leafpile:'a pile of leaves',stump:'a tree stump',mushroom:'mushrooms',log:'a log',cactus:'a cactus',dune:'a sand dune',bigleaf:'giant leaves',fern:'a fern',pine:'a pine tree',drift:'a snowdrift'};
+
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const dk=(c,k=.7)=>d3.color(c).darker(k).formatHex(), lt=(c,k=.6)=>d3.color(c).brighter(k).formatHex();
+const vars=sp=>`--fur:${sp.fur};--fur2:${sp.fur2||dk(sp.fur,.8)};--belly:${sp.belly||'#f1e6d6'};--dash:${sp.dash||'none'}`;
+const useSp=(sp,x=0,y=0,w=100)=>`<use href="#s-${sp.spr}" x="${x}" y="${y}" width="${w}" height="${w}" style="${vars(sp)}"/>`;
+const starIco=on=>`<svg viewBox="0 0 24 24"><use href="#i-star" fill="${on?'#ffc21a':'none'}" stroke="${on?'#d99400':'#b9ae8f'}"/></svg>`;
+
+let store={};try{store=JSON.parse(localStorage.getItem('abr-hunt'))||{}}catch(e){}
+store.stars=store.stars||{};store.diff=store.diff||'little';if(store.voice===undefined)store.voice=true;
+const save=()=>{try{localStorage.setItem('abr-hunt',JSON.stringify(store))}catch(e){}};
+
+/* sound + voice */
+let ac;
+function tone(fs,dur=.13,type='triangle',vol=.18){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*dur*.8;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur*1.7)})}catch(e){}}
+function say(t){if(!store.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+const spk=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>${on?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;
+function paintVoice(){$('#voiceHome').innerHTML=spk(store.voice)+(store.voice?'Read aloud: on':'Read aloud: off');$('#voiceGame').innerHTML=spk(store.voice);$('#voiceGame').setAttribute('aria-pressed',store.voice)}
+function toggleVoice(){store.voice=!store.voice;save();paintVoice();if(!store.voice)try{speechSynthesis.cancel()}catch(e){}else say('Reading aloud is on')}
+
+/* scenery pieces, drawn with the base at (0,0) */
+const sh=(rx,ry=7)=>`<ellipse cy="-1" rx="${rx}" ry="${ry}" class="sh"/>`;
+const DRAW={
+ bush(L){const c=L.bush,d=dk(c,.4),l=lt(c,.7);let s=sh(58,9)+[[-32,-28,28],[32,-28,28],[0,-46,34],[-14,-20,26],[16,-18,26]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${d}" stroke-width="2"/>`).join('')+`<circle cx="-8" cy="-60" r="13" fill="${l}" opacity=".45"/><circle cx="-36" cy="-38" r="8" fill="${l}" opacity=".45"/>`;
+  if(L.snow)s+=`<path d="M-30 -66 Q0 -92 30 -66 Q14 -58 0 -64 Q-14 -56 -30 -66Z M-56 -36 Q-40 -58 -18 -46 Q-34 -40 -56 -36Z M18 -46 Q40 -60 58 -38 Q38 -40 18 -46Z" fill="#fff"/>`;
+  else if(Math.random()<.5)s+=[[-20,-40],[14,-52],[30,-30],[-36,-22],[4,-26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${L.dec==='sand'?'#f0d77a':'#e2364b'}"/>`).join('');return s},
+ rock(L){const c=L.rock;return sh(48)+`<path d="M-44 0 C-48 -24 -26 -44 -2 -42 C24 -40 46 -26 42 0Z" fill="${c}"/><path d="M6 -42 C24 -38 44 -24 42 0 L14 0 C22 -14 18 -30 6 -42Z" fill="${dk(c,.35)}" opacity=".6"/><path d="M-28 -26 C-20 -36 -8 -38 2 -36" class="hl"/>`+(L.snow?`<path d="M-36 -26 C-28 -44 10 -48 30 -32 C10 -34 -10 -30 -36 -26Z" fill="#fff"/>`:'')},
+ tuft(){let s='',c=['#4fa63e','#3d8f30','#6cc04f'];for(let i=-4;i<=4;i++){const h=R(50,85),x=i*7;s+=`<path d="M${x-5} 0 Q${x+R(-6,6)} ${-h/2} ${x+R(-16,16)} ${-h} Q${x+3} ${-h/2} ${x+5} 0Z" fill="${pick(c)}"/>`}return sh(36,5)+s},
+ flower(L){const pal=['#ff6fa3','#ffd23f','#ffffff','#b48cff','#ff8a3d','#ff4d6d'];let s=sh(40,6);[[-22,-48],[4,-64],[24,-42]].forEach(([x,y])=>{const c=pick(pal);s+=`<path d="M${x} ${y} Q${x/2} ${y/2} 0 0" stroke="#3d8f30" stroke-width="4" fill="none"/><ellipse cx="${x/2-6}" cy="${y/2}" rx="9" ry="4" fill="#4fa63e" transform="rotate(-30 ${x/2-6} ${y/2})"/>`+[0,72,144,216,288].map(a=>`<circle cx="${x+9*Math.cos(a*Math.PI/180)}" cy="${y+9*Math.sin(a*Math.PI/180)}" r="7.5" fill="${c}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="5" fill="${c==='#ffd23f'?'#8a4b17':'#ffcf2e'}"/>`});return s},
+ tree(){const c=['#e0702a','#d9452b','#f0a52b','#c9802e','#b8402a'];return sh(70,10)+`<path d="M-15 0 L-10 -130 L10 -130 L15 0Z M-10 -90 L-36 -122 L-30 -126 L-6 -100Z" fill="#7a4e2a"/>`+[[-44,-150,44],[44,-148,44],[0,-188,54],[-22,-124,34],[26,-120,34]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${pick(c)}"/>`).join('')+`<circle cx="-14" cy="-200" r="18" fill="#fff" opacity=".18"/>`},
+ leafpile(){const c=['#e0702a','#d9452b','#f0a52b','#a8662e','#ffc23d'];let a=[];for(let i=0;i<30;i++){const x=R(-50,50),top=-38*(1-Math.abs(x)/56);a.push([x,R(top,-3)])}a.sort((p,q)=>p[1]-q[1]);return sh(56,8)+a.map(([x,y])=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="10" ry="5.5" fill="${pick(c)}" transform="rotate(${R(-50,50).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`).join('')},
+ stump(){return sh(44,8)+`<path d="M-34 0 L-30 -46 L30 -46 L34 0Z M-34 0 L-46 2 L-30 -14Z M34 0 L48 3 L30 -12Z" fill="#8a5a32"/><path d="M-14 -40 V-6 M8 -42 V-10" stroke="#6b4325" stroke-width="3"/><ellipse cy="-46" rx="30" ry="9" fill="#dcb47d"/><ellipse cy="-46" rx="19" ry="5.5" fill="none" stroke="#a8773f" stroke-width="2"/><ellipse cy="-46" rx="8" ry="2.4" fill="none" stroke="#a8773f" stroke-width="2"/>`},
+ mushroom(){const m=(x,s)=>`<g transform="translate(${x} 0) scale(${s})"><rect x="-7" y="-32" width="14" height="32" rx="6" fill="#f4ead8"/><path d="M-26 -28 Q0 -64 26 -28Z" fill="#d9372b"/><circle cx="-10" cy="-38" r="4" fill="#fff"/><circle cx="8" cy="-44" r="3.5" fill="#fff"/><circle cx="14" cy="-33" r="3" fill="#fff"/></g>`;return sh(40,6)+m(-16,.8)+m(14,1.1)},
+ log(L){return sh(66,8)+`<rect x="-62" y="-36" width="122" height="36" rx="18" fill="#7d5131"/><path d="M-48 -26 H30 M-40 -12 H40" stroke="#5f3c22" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="-18" rx="11" ry="18" fill="#d6a76a"/><ellipse cx="60" cy="-18" rx="5" ry="9" fill="none" stroke="#a8773f" stroke-width="2"/>`+(L.dec==='fern'?`<path d="M-56 -32 Q-30 -46 0 -36 Q20 -44 40 -34 L40 -30 L-56 -28Z" fill="#5fbf4a"/>`:'')},
+ cactus(){const c='#3f9a54',d='#2e7a40';return sh(40,6)+`<path d="M-13 0 V-118 a13 13 0 0 1 26 0 V0Z M-13 -48 H-32 a9 9 0 0 1 -9 -9 V-84 a8 8 0 0 1 16 0 V-64 H-13Z M13 -66 H30 a9 9 0 0 0 9 -9 V-98 a8 8 0 0 0 -16 0 V-82 H13Z" fill="${c}"/><path d="M-4 -120 V-6 M5 -120 V-6 M-33 -84 V-58 M31 -98 V-74" stroke="${d}" stroke-width="2.5" stroke-linecap="round"/>`+(Math.random()<.4?`<circle cx="0" cy="-132" r="6" fill="#ff6fa3"/>`:'')},
+ dune(L){const c=L.gr[0];return `<path d="M-95 0 C-55 -54 35 -62 95 0Z" fill="${dk(c,.15)}"/><path d="M5 -48 C40 -44 70 -22 95 0 L20 0 C26 -16 20 -34 5 -48Z" fill="${dk(c,.45)}" opacity=".45"/><path d="M-60 -24 C-36 -44 -10 -50 5 -48" class="hl"/>`},
+ bigleaf(){const g=['#2e8a3e','#3fa64c','#226e33','#4cb85a'];return sh(56,8)+[-62,-32,0,30,60].map(a=>{const c=pick(g);return `<g transform="rotate(${a+R(-8,8)})"><path d="M0 0 C-28 -32 -26 -84 0 -114 C26 -84 28 -32 0 0Z" fill="${c}"/><path d="M0 -4 V-106" stroke="${lt(c,.6)}" stroke-width="2.5"/></g>`}).join('')},
+ fern(){let s=sh(50,7);for(const a of[-70,-45,-20,0,22,46,70]){const c=pick(['#3f9a3c','#2f8030','#57b04a']);s+=`<g transform="rotate(${a})"><path d="M0 0 Q12 -50 0 -100" stroke="${c}" stroke-width="22" fill="none" stroke-dasharray="4 3"/><path d="M0 0 Q12 -50 0 -100" stroke="${dk(c,.5)}" stroke-width="2.5" fill="none"/></g>`}return s},
+ pine(){const c='#2f6b4a';return sh(52,8)+`<rect x="-8" y="-26" width="16" height="26" fill="#6b4a2b"/><path d="M-52 -20 L0 -96 L52 -20Z M-42 -62 L0 -136 L42 -62Z M-30 -104 L0 -172 L30 -104Z" fill="${c}"/><path d="M-14 -146 L0 -172 L14 -146 Q7 -140 0 -146 Q-7 -140 -14 -146Z M-22 -110 Q0 -118 22 -110 L24 -106 Q12 -100 0 -106 Q-12 -98 -26 -104Z M-38 -66 Q0 -74 38 -66 L40 -62 Q18 -56 0 -62 Q-18 -54 -42 -62Z M-48 -24 Q0 -32 48 -24 L52 -20 Q26 -14 0 -20 Q-26 -12 -52 -20Z" fill="#fff"/>`},
+ drift(){return `<path d="M-72 0 C-62 -30 -22 -46 8 -40 C40 -36 66 -22 72 0Z" fill="#fff"/><path d="M-72 0 C-40 -12 30 -12 72 0Z" fill="#cddbea"/><path d="M-40 -26 C-24 -38 -6 -40 8 -38" stroke="#e6eef7" stroke-width="3" fill="none" stroke-linecap="round"/>`}
+};
+
+/* hero picture on the home screen */
+function hero(){const L=LV[0],s=d3.select('#heroArt');
+ s.html(`<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e4f6ff"/></linearGradient></defs>
+ <rect width="600" height="240" fill="url(#hsky)"/><circle cx="520" cy="52" r="30" fill="#ffd84a"/><circle cx="520" cy="52" r="42" fill="#ffd84a" opacity=".25"/>
+ <g fill="#fff" opacity=".9"><circle cx="90" cy="50" r="16"/><circle cx="112" cy="44" r="20"/><circle cx="136" cy="52" r="14"/><circle cx="330" cy="36" r="12"/><circle cx="348" cy="30" r="15"/><circle cx="366" cy="37" r="11"/></g>
+ <path d="M0 140 Q120 96 250 128 T600 116 V240 H0Z" fill="#7cc35a"/><path d="M0 170 Q160 140 320 160 T600 150 V240 H0Z" fill="#9bd66f"/>
+ <g transform="translate(150 214) scale(1.05)">${useSp(SP.cottontail,-50,-95)}</g>
+ <g transform="translate(120 222) scale(.95)">${DRAW.bush(L)}</g>
+ <g transform="translate(300 206) scale(1.1)">${useSp(SP.gray,-50,-95)}</g>
+ <g transform="translate(345 214) scale(.9)">${DRAW.rock(L)}</g>
+ <g transform="translate(445 228) scale(-1 1)">${useSp(SP.boxturtle,-50,-95)}</g>
+ <g transform="translate(500 236) scale(.8)">${DRAW.flower(L)}</g>
+ <g transform="translate(40 236) scale(.7)">${DRAW.tuft()}</g>`)}
+
+/* home */
+function home(){$('#game').classList.remove('on');$('#done').classList.remove('on');$('#home').classList.add('on');try{speechSynthesis.cancel()}catch(e){}
+ $('#dLittle').setAttribute('aria-pressed',store.diff==='little');$('#dBig').setAttribute('aria-pressed',store.diff==='big');paintVoice();
+ $('#levels').innerHTML=LV.map((L,i)=>{const st=store.stars[i]||0,ks=Object.keys(L.find);return `<button class="lv" data-i="${i}"><div class="sw" style="background:linear-gradient(${L.sky[0]},${L.sky[1]} 45%,${L.gr[0]} 46%,${L.gr[1]})">${ks.map((k,j)=>`<svg viewBox="0 0 100 100" style="left:${10+j*44}px">${useSp(SP[k])}</svg>`).join('')}</div><div class="tx"><h3>${i+1}. ${L.n}</h3><p>${L.sub}</p><div class="stars" aria-label="${st} of 3 stars">${[1,2,3].map(n=>starIco(n<=st)).join('')}</div></div></button>`}).join('')}
+
+/* game state */
+const svg=d3.select('#scene');let G=null,W=1000,H=800,factT,oopsT;
+const zoom=d3.zoom().scaleExtent([1,5]).on('zoom',e=>svg.select('.world').attr('transform',e.transform));
+svg.call(zoom).on('dblclick.zoom',null);
+
+function start(i){
+ const L=LV[i],big=store.diff==='big';$('#home').classList.remove('on');$('#done').classList.remove('on');$('#game').classList.add('on');
+ $('#fact').classList.remove('on');$('#lvName').textContent=L.n;$('#stage').style.background=L.gr[1];
+ const box=$('#stage').getBoundingClientRect(),vw=Math.max(box.width,300),vh=Math.max(box.height,300);
+ W=Math.round(Math.min(1400,Math.max(800,vw*1.6)));H=Math.round(W*vh/vw);
+ svg.attr('viewBox',`0 0 ${W} ${H}`).attr('preserveAspectRatio','xMidYMid meet');
+ zoom.translateExtent([[0,0],[W,H]]);svg.call(zoom.transform,d3.zoomIdentity);
+ const top=Math.round(Math.min(H*.16,170)),A=big?.74:1,cov=big?.55:.32,per=y=>.78+.32*(y-top)/(H-top);
+ G={i,L,top,found:0,total:0,hints:0,miss:0,t0:Date.now(),counts:{},animals:[]};
+ /* place animals, then hiders and decoys */
+ const pts=[],free=(x,y,d)=>pts.every(p=>Math.hypot(p.x-x,p.y-y)>=Math.max(d,p.d));
+ const spot=(d,y0=top+95)=>{for(let t=0;t<600;t++){const x=R(60,W-60),y=R(y0,H-24);if(free(x,y,d)){pts.push({x,y,d});return{x,y}}}return null};
+ const items=[];
+ for(const[k,n]of Object.entries(L.find)){G.counts[k]=0;for(let j=0;j<n;j++){const p=spot(150*A);if(!p)continue;const sp=SP[k],s=A*sp.z*per(p.y),a={k,sp,x:p.x,y:p.y,s,flip:Math.random()<.5?-1:1};
+  G.animals.push(a);G.total++;items.push({...a,kind:'animal',a});
+  const dir=Math.random()<.5?-1:1,ht=pick(L.hid);items.push({kind:'decoy',type:ht,x:p.x+dir*(1-cov)*(ht==='tree'||ht==='pine'?60:84)*s,y:p.y+5,s:s*R(1,1.2),flip:Math.random()<.5?-1:1})}}
+ const nDec=Math.round(W*H/(big?13500:24000));
+ for(let j=0;j<nDec;j++){const p=spot(78,top+40);if(!p)break;items.push({kind:'decoy',type:pick(L.hid),x:p.x,y:p.y,s:per(p.y)*R(.75,1.1),flip:Math.random()<.5?-1:1})}
+ for(let j=0;j<(L.frogs||0);j++){const p=spot(90);if(p)items.push({kind:'frog',x:p.x,y:p.y,s:.7*A*per(p.y),flip:1})}
+ items.sort((a,b)=>a.y-b.y);
+ /* draw */
+ svg.selectAll('*').remove();const w=svg.append('g').attr('class','world');
+ const gid='g'+Date.now();
+ w.append('defs').html(`<linearGradient id="${gid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky[0]}"/><stop offset="1" stop-color="${L.sky[1]}"/></linearGradient><linearGradient id="${gid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.gr[0]}"/><stop offset="1" stop-color="${L.gr[1]}"/></linearGradient>`);
+ const bg=w.append('g').attr('pointer-events','none');
+ bg.append('rect').attr('width',W).attr('height',top+40).attr('fill',`url(#${gid}s)`);
+ bg.append('circle').attr('cx',W*.84).attr('cy',top*.42).attr('r',top*.26).attr('fill',L.snow?'#fff6d0':'#ffd84a');
+ for(let c=0;c<3;c++){const cx=R(.05,.7)*W,cy=R(.2,.5)*top,r=top*.12;bg.append('g').attr('fill','#fff').attr('opacity',.85).html(`<circle cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx+r}" cy="${cy-r*.4}" r="${r*1.25}"/><circle cx="${cx+r*2.2}" cy="${cy}" r="${r*.9}"/>`)}
+ const hp=d3.range(0,11).map(j=>[j*W/10,top+R(-28,6)]);
+ bg.append('path').attr('d',d3.line().curve(d3.curveBasis)([[0,top+10],...hp,[W,top+10]])+`V${H}H0Z`).attr('fill',L.hill);
+ bg.append('rect').attr('y',top+18).attr('width',W).attr('height',H-top-18).attr('fill',`url(#${gid}g)`);
+ bg.append('path').attr('d',d3.line().curve(d3.curveBasis)(hp.map(([x,y])=>[x,y+30]))).attr('stroke',L.gr[0]).attr('stroke-width',24).attr('fill','none');
+ let tex='';const nT=Math.round(W*H/3000),dc=dk(L.gr[1],.25);
+ for(let j=0;j<nT;j++){const x=R(0,W),y=R(top+30,H);tex+=L.dec==='sand'?`M${x|0} ${y|0}q6 -4 12 0`:L.dec==='snow'?`M${x|0} ${y|0}q8 -5 16 0`:`M${x|0} ${y|0}l-3 -9M${x|0} ${y|0}l3 -10M${x|0} ${y|0}l7 -7`}
+ bg.append('path').attr('d',tex).attr('stroke',L.dec==='snow'?'#c9d8e8':dc).attr('stroke-width',2).attr('fill','none').attr('stroke-linecap','round').attr('opacity',.55);
+ if(L.dec==='leaf'){const lc=['#e0702a','#d9452b','#f0a52b'];bg.append('g').html(d3.range(Math.round(nT/4)).map(()=>{const x=R(0,W),y=R(top+30,H);return `<ellipse cx="${x|0}" cy="${y|0}" rx="6" ry="3" fill="${pick(lc)}" transform="rotate(${R(-60,60)|0} ${x|0} ${y|0})"/>`}).join(''))}
+ const ig=w.append('g');
+ for(const it of items){const g=ig.append('g').attr('transform',`translate(${it.x},${it.y}) scale(${it.flip*it.s},${it.s})`);
+  if(it.kind==='animal'){g.html(useSp(it.sp,-50,-95));it.a.el=g}
+  else if(it.kind==='frog'){g.attr('class','decoy').html(`<use href="#s-frog" x="-50" y="-95" width="100" height="100"/>`).on('click',e=>{e.stopPropagation();frog(g,it)})}
+  else{g.attr('class','decoy').html(DRAW[it.type](L)).on('click',e=>{e.stopPropagation();miss(g,it)})}}
+ G.marks=w.append('g').attr('pointer-events','none');
+ const hits=w.append('g');
+ for(const a of G.animals){a.hx=a.x;a.hy=a.y-45*a.s;a.r=(big?54:64)*a.s;
+  hits.append('circle').attr('class','hit').attr('cx',a.hx).attr('cy',a.hy).attr('r',a.r).on('click',e=>{e.stopPropagation();find(a)})}
+ /* chips */
+ $('#chips').innerHTML=Object.entries(L.find).map(([k,n])=>`<button class="chip" data-k="${k}"><svg viewBox="0 0 100 100">${useSp(SP[k])}</svg><b id="c-${k}">0/${n}</b>${SP[k].s}</button>`).join('');
+ count();
+ say(`${L.n}. Can you find ${Object.entries(L.find).map(([k,n])=>`${n} ${SP[k].s}${n>1?'s':''}`).join(', ')}?`)}
+
+function count(){$('#count').textContent=`${G.found} of ${G.total}`;for(const[k,n]of Object.entries(G.L.find)){const el=$('#c-'+k);if(!el)continue;el.textContent=`${G.counts[k]}/${n}`;el.parentNode.classList.toggle('done',G.counts[k]>=n)}}
+
+function find(a){if(a.found)return;a.found=true;G.found++;G.counts[a.k]++;count();
+ tone([660,880,1175],.11);
+ a.el.raise();const tf=`translate(${a.x},${a.y}) scale(${a.flip*a.s},${a.s})`,up=`translate(${a.x},${a.y-30*a.s}) scale(${a.flip*a.s*1.15},${a.s*1.15})`;
+ a.el.transition().duration(220).attr('transform',up).transition().duration(320).ease(d3.easeBounceOut).attr('transform',tf);
+ G.marks.append('circle').attr('cx',a.hx).attr('cy',a.hy).attr('r',0).attr('fill','none').attr('stroke','#ffc21a').attr('stroke-width',6).transition().duration(400).attr('r',a.r);
+ const sp=G.marks.append('g');d3.range(12).forEach(j=>{const ang=j/12*Math.PI*2,c=pick(['#ffc21a','#ff7a2f','#fff','#ff6fa3']);
+  sp.append('circle').attr('cx',a.hx).attr('cy',a.hy).attr('r',6).attr('fill',c).transition().duration(650).ease(d3.easeCubicOut).attr('cx',a.hx+Math.cos(ang)*a.r*1.7).attr('cy',a.hy+Math.sin(ang)*a.r*1.7).attr('r',0)});
+ setTimeout(()=>sp.remove(),700);
+ showFact(a.sp,a.sp.g,a.sp.f,`You found a ${a.sp.n}!`);
+ if(G.found===G.total)setTimeout(done,1600)}
+
+function showFact(sp,tag,text,lead){$('#factUse').setAttribute('href','#s-'+sp.spr);$('#factUse').setAttribute('style',vars(sp));
+ $('#factName').innerHTML='';$('#factName').append(sp.n);const t=document.createElement('span');t.className='tag t-'+tag;t.textContent=tag;$('#factName').append(t);
+ $('#factText').textContent=text;$('#fact').classList.add('on');clearTimeout(factT);factT=setTimeout(()=>$('#fact').classList.remove('on'),11000);say(lead+' '+text)}
+
+function wobble(g,it){const b=`translate(${it.x},${it.y}) scale(${it.flip*it.s},${it.s})`;g.transition().duration(90).attr('transform',b+' rotate(5)').transition().duration(90).attr('transform',b+' rotate(-5)').transition().duration(90).attr('transform',b)}
+function oops(t){const o=$('#oops');o.textContent=t;o.classList.add('on');clearTimeout(oopsT);oopsT=setTimeout(()=>o.classList.remove('on'),1500)}
+function miss(g,it){G.miss++;wobble(g,it);tone([220,180],.09,'sine',.12);const nm=NAMES[it.type]||'something else';oops(pick([`That's ${nm}! Keep looking.`,`Just ${nm}. Try again!`,`Oops, ${nm}!`]))}
+function frog(g,it){wobble(g,it);tone([400,300,500],.08,'square',.06);showFact({n:'Tree frog',spr:'frog',fur:'#3fb56a'},'Amphibian',"Frogs are not reptiles! They're amphibians, with smooth, wet skin. Keep looking for reptiles.",'Ribbit! That is a frog.')}
+
+function hint(){const left=G.animals.filter(a=>!a.found);if(!left.length)return;const a=pick(left);G.hints++;tone([523,659],.12,'sine',.12);
+ const k=store.diff==='big'?1.8:2.4,ox=a.hx+R(-.5,.5)*a.r,oy=a.hy+R(-.5,.5)*a.r;
+ svg.transition().duration(750).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-ox,-oy));
+ for(let j=0;j<3;j++)G.marks.append('circle').attr('cx',ox).attr('cy',oy).attr('r',a.r*.6).attr('fill','none').attr('stroke','#fff').attr('stroke-width',5).attr('opacity',0)
+  .transition().delay(750+j*450).duration(0).attr('opacity',1).transition().duration(900).attr('r',a.r*2.6).attr('opacity',0).remove();
+ say(`Look near here for a ${a.sp.s}!`)}
+
+function done(){const secs=Math.round((Date.now()-G.t0)/1000);let st=3;if(G.hints>=2)st--;if(G.hints>=4)st--;if(G.miss>=12)st--;st=Math.max(1,st);
+ store.stars[G.i]=Math.max(store.stars[G.i]||0,st);save();
+ tone([523,659,784,1047],.14);
+ $('#doneStars').innerHTML=[1,2,3].map(n=>starIco(n<=st)).join('');
+ $('#doneStat').textContent=`${G.total} animals in ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')} · ${G.hints} hint${G.hints===1?'':'s'}`;
+ const q=G.L.q;$('#quizQ').textContent='Quiz time! '+q.t;$('#quizF').textContent='';
+ $('#quizA').innerHTML=q.a.map((t,j)=>`<button data-j="${j}">${t}</button>`).join('');
+ $('#next').textContent=G.i<LV.length-1?'Next adventure':'All adventures';
+ $('#done').classList.add('on');say(`Hooray! You found them all! You earned ${st} star${st>1?'s':''}. Quiz time! ${q.t} ${q.a.join(', or ')}?`)}
+
+$('#quizA').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=G.L.q,j=+b.dataset.j;
+ if(j===q.c){b.className='ok';$('#quizF').textContent='Yes! '+q.why;tone([784,988,1319],.12);say('Yes! '+q.why)}
+ else{b.className='';void b.offsetWidth;b.className='no';$('#quizF').textContent='Not quite. Try another one!';tone([200],.15,'sine',.12);say('Not quite. Try another one!')}});
+$('#levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b)start(+b.dataset.i)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,n=G.L.find[k],left=n-G.counts[k];say(left?`Find ${left} more ${SP[k].s}${left>1?'s':''}.`:`You found all the ${SP[k].s}s!`)});
+$('#dLittle').onclick=()=>{store.diff='little';save();home()};$('#dBig').onclick=()=>{store.diff='big';save();home()};
+$('#voiceHome').onclick=toggleVoice;$('#voiceGame').onclick=toggleVoice;
+$('#toHome').onclick=home;$('#hintBtn').onclick=hint;
+$('#fitBtn').onclick=()=>svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity);
+$('#factOk').onclick=()=>{$('#fact').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}};
+$('#again').onclick=()=>start(G.i);$('#next').onclick=()=>G.i<LV.length-1?start(G.i+1):home();
+hero();home();
+}
+</script>
+</body>
+</html>

@@ -1,1 +1,9 @@
-# alexis-squirrel-and-bunny-hunt-
+# Alexis and Dada's Squirrel, Bunny & Reptile Hunt
+
+A seek-and-find game for phone and iPad, built with HTML and d3.js. Open `index.html` in a browser.
+
+- 5 habitats: Sunny Meadow, Autumn Forest, Hot Desert, Rainforest, Snowy Woods
+- Tap hidden animals to find them; each find shows (and reads aloud) a fact card
+- Pinch to zoom, drag to look around, light bulb for a hint
+- A quiz question at the end of each habitat; stars are saved on the device
+- Two levels: Little explorer (easier) and Big explorer (harder)

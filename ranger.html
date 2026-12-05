@@ -667,9 +667,9 @@ function bests(){const el=$('#best');let a=(times[1]||[])[0],k=(times.k||[])[0];
  dbReady.then(()=>Promise.all([shared(1),shared('k')])).then(([x,y])=>{if(x&&x.length)a=x[0];if(y&&y.length)k=y[0];set()})}
 function killStep(dt){const P=G.P;if(G.time>=KT){G.time=KT;G.run=false;hold=false;ann("TIME'S UP",1);const g0=G;setTimeout(()=>{if(G===g0)overK("Time's up")},1300);return true}
  G.sp-=dt;if(G.sp<=0){let alive=0;for(const e of G.en)if(e.st!=='dead')alive++;
-  if(alive<Math.min(9,4+Math.floor(G.time/24))){G.sp=.6;const w=vw/zz,h=vh/zz;let x,y;
+  if(alive<Math.min(9,3+Math.floor(G.time/20))){G.sp=.6;const w=vw/zz,h=vh/zz;let x,y;
    for(let i=0;i<8;i++){const s=Math.random()*4|0;x=clamp(s===0?camX-90:s===1?camX+w+90:camX+R(0,w),60,WW-60);y=clamp(s===2?camY-40:s===3?camY+h+170:camY+R(0,h),200,WH-60);if(x<camX-40||x>camX+w+40||y<camY-20||y>camY+h+120)break}
-   enemy(pk(Math.random()<.12?['muscle']:['trapper','trapper','thug','thug','hunter']),x,y,'chase')}else G.sp=.3}
+   enemy(pk(Math.random()<.12?['muscle']:['trapper','trapper','trapper','thug','hunter']),x,y,'chase')}else G.sp=.3}
  if(G.time>=G.drop){G.drop+=20;G.nd++;const a=R(0,6.283),x=clamp(P.x+Math.cos(a)*220,80,WW-80),y=clamp(P.y+Math.sin(a)*160,220,WH-80);dropW(x,y);G.pick.push(mk('pickup',clamp(x+70,80,WW-80),y,medArt));txt(x,y-90,'SUPPLY DROP','#fff',30)}
  return false}
 function overK(t){over(t,`${G.fin} finishers · score ${G.score}`,'Play again',false);board('k',G.kills)}

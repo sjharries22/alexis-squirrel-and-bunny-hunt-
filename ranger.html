@@ -303,7 +303,7 @@ svg text{font-family:Bangers,Impact,sans-serif;paint-order:stroke;stroke:#000;st
    <li><b>Weapons:</b> walk over a crate: shovel, chainsaw, shotgun or bee bombs</li>
    <li><b>Spot:</b> tap a hat peeking over a bush before you walk into an ambush</li>
    <li><b>Finish:</b> when a poacher sees stars, get close and press the red button (or F). There are 15 different finishers</li>
-   <li><b>The bald muscle-man:</b> takes far more hits and keeps swinging while you punch him. Double points</li>
+   <li><b>Harry Bones:</b> the bald muscle-man. He takes far more hits and keeps swinging while you punch him. Double points</li>
    <li><b>Clock:</b> it stops when the last poacher dies, and pauses during finishers. A yellow arrow points to what is left</li>
    <li><b>Stampede:</b> when the orange meter fills, press the orange button (or R)</li>
   </ul>
@@ -409,7 +409,7 @@ function mk(kind,x,y,html,p={}){const e={kind,x,y,s:1,face:1,...p};e.el=L.ent.ap
 function place(e,dy=0){e.node.setAttribute('transform',`translate(${e.x.toFixed(1)},${(e.y+dy).toFixed(1)}) scale(${e.face*e.s},${e.s})`)}
 function enemy(type,x,y,st){const T=TY[type],boss=type==='boss',hp=boss?T.hp+60*mission:T.hp;
  const e=mk('enemy',x,y,person(T.o),{T,type,boss,hp,max:hp,st,tt:0,cd:R(.3,1),cc:3,kx:0,ky:0,walk:R(0,6),s:T.s||1,ang:R(0,6.28),ph:R(0,6)});
- e.arm=e.el.select('.arm').node();e.el.attr('class','ch');{const lr=e.el.selectAll('.legs rect').nodes();e.l1=lr[0];e.l2=lr[1]}if(T.tough)e.bar=e.el.append('g').html('<rect x="-23" y="-124" width="46" height="9" rx="3" fill="#111" stroke="none"/><rect class="hpf" x="-21" y="-122" width="42" height="5" fill="#d91e2e" stroke="none"/>');if(T.ranged)e.laser=L.fx.append('line').attr('stroke','#ff2a2a').attr('stroke-width',3).attr('stroke-dasharray','8 6').attr('opacity',0);
+ e.arm=e.el.select('.arm').node();e.el.attr('class','ch');{const lr=e.el.selectAll('.legs rect').nodes();e.l1=lr[0];e.l2=lr[1]}if(T.tough){e.bar=e.el.append('g').html('<rect x="-23" y="-124" width="46" height="9" rx="3" fill="#111" stroke="none"/><rect class="hpf" x="-21" y="-122" width="42" height="5" fill="#d91e2e" stroke="none"/><g class="tag"><text y="-130" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="16" letter-spacing="1" fill="#fff" stroke="#111" stroke-width="3.5" paint-order="stroke">HARRY BONES</text></g>');e.tagN=e.bar.select('.tag').node()}if(T.ranged)e.laser=L.fx.append('line').attr('stroke','#ff2a2a').attr('stroke-width',3).attr('stroke-dasharray','8 6').attr('opacity',0);
  G.en.push(e);return e}
 function build(){setRate(1);const mr=Math.random;let sd=mission*7919+13;Math.random=()=>{sd=sd+0x6D2B79F5|0;let q=Math.imul(sd^sd>>>15,1|sd);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296};
  const B=BIO[(mission-1)%3];G={run:true,t:0,time:0,E:[],en:[],parts:[],bul:[],ani:[],pick:[],zones:[],rage:0,streak:0,za:0,freeze:0,score:G&&G.keep?G.score:0,cages:0,trucks:0,fin:0,shake:0,cine:0,boss:null,B};
@@ -631,19 +631,28 @@ function splat(x,y){L.decal.append('path').attr('transform',`translate(${x},${y}
 let deck=[];
 function finish(){const P=G.P;let best=null,bd=140;for(const e of G.en)if(e.st==='dazed'){const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;best=e}}if(!best)return;
  if(!deck.length)deck=d3.shuffle(d3.range(FIN.length));const e=best,g0=G,[name,fn,dur]=FIN[G.force!=null?G.force:deck.pop()];e.st='dead';e.el.selectAll('.stars').remove();e.node.style.filter='';if(e.laser)e.laser.attr('opacity',0);
- G.focus={x:e.x,y:e.y};G.cine=Math.max(e.boss?2.8:2.3,dur||0);G.fin++;G.streak++;const dbl=e.type==='muscle',pts=Math.round((e.boss?2000:dbl?1000:500)*(1+.5*(G.streak-1)));G.score+=pts;if(dbl)txt(e.x,e.y-200,'DOUBLE POINTS +'+pts,'#ffcb1f',34);ann(name+'!',1);flash();
+ G.focus={x:e.x,y:e.y};G.cine=Math.max(e.boss?2.8:2.3,dur||0);G.fin++;G.streak++;const dbl=e.type==='muscle',pts=Math.round((e.boss?2000:dbl?1000:500)*(1+.5*(G.streak-1)));G.score+=pts;if(dbl)txt(e.x,e.y-200,'HARRY BONES! DOUBLE POINTS +'+pts,'#ffcb1f',34);ann(name+'!',1);flash();
  if(G.streak>1)txt(P.x,P.y-170,`STREAK x${G.streak}  +${pts}`,'#ffcb1f',38);seen[name]=1;try{localStorage.setItem('hb-fin',JSON.stringify(seen))}catch(x){}
  G.rage=Math.min(100,G.rage+15);rageUI();if(Math.random()<.6)d3.timeout(()=>{if(G===g0)say(pick(LINES))},1400);fn(e);hud();if(allDead())G.clear=1;d3.timeout(()=>{if(G===g0)check()},G.cine*1000+150)}
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+Math.floor(s*10%10);
 const allDead=()=>!!G.boss&&G.boss.st==='dead'&&!G.en.some(e=>e.st!=='dead');
 function check(){if(G.run&&allDead())win()}
 let times={};try{localStorage.removeItem('hb-times');localStorage.removeItem('rs-times');times=JSON.parse(localStorage.getItem('rs-times2'))||{}}catch(e){}
-function showLb(m,hi){const l=times[m]||[],ol=$('#lb');ol.textContent='';l.forEach((r,i)=>{const li=document.createElement('li');li.textContent=r.n+' \u2014 '+fmt(r.t);if(i===hi)li.className='me';ol.appendChild(li)});$('#lbT').textContent=l.length?'Fastest on this device, Mission '+m:''}
-function board(m,s){const l=times[m]||[],rank=l.filter(r=>r.t<=s).length,ok=rank<5;$('#tm').style.display='block';$('#tmBig').textContent=fmt(s);
- $('#tmMsg').textContent=!ok?'Not in the top 5 this time.':rank?'Number '+(rank+1)+' on this device.':'Fastest time on this device!';$('#tmRow').style.display=ok?'flex':'none';showLb(m,-1);
- try{$('#nm').value=localStorage.getItem('hb-name')||''}catch(e){}let saved=!ok;
- const save=()=>{if(saved)return;saved=true;const n=($('#nm').value.trim()||'Roger').slice(0,12),e={n,t:s};times[m]=(times[m]||[]).concat(e).sort((a,b)=>a.t-b.t).slice(0,5);
-  try{localStorage.setItem('hb-name',n);localStorage.setItem('rs-times2',JSON.stringify(times))}catch(x){}$('#tmRow').style.display='none';showLb(m,times[m].indexOf(e))};
+let DB=null,canW=null;
+const dbReady=(async()=>{try{if(!window.claude||!window.claude.use)return null;DB=await window.claude.use('db');if(DB){const u=await window.claude.use('user');canW=u?await u.can('data.write'):null}}catch(x){DB=null}return DB})();
+function shared(m){return new Promise(res=>{if(!DB)return res(null);const tm=setTimeout(()=>res(null),10000);
+ DB.collection('times').where('m','==',m).orderBy('t').limit(60).get().then(q=>{clearTimeout(tm);const seen={},out=[];for(const d of q.docs){const r=d.data();if(!r||typeof r.t!=='number'||!(r.t>0))continue;const n=String(r.n||'?').slice(0,12),k=n.toLowerCase();if(seen[k])continue;seen[k]=1;out.push({n,t:r.t});if(out.length>=10)break}res(out)},()=>{clearTimeout(tm);res(null)})})}
+function paint(rows,title,me){const ol=$('#lb');ol.textContent='';rows.forEach(r=>{const li=document.createElement('li');li.textContent=r.n+' — '+fmt(r.t);if(me&&me(r))li.className='me';ol.appendChild(li)});$('#lbT').textContent=rows.length?title:''}
+function showLb(m,e){paint(times[m]||[],'Fastest on this device, Mission '+m,r=>r===e)}
+function board(m,s){const g0=G,l=times[m]||[],rank=l.filter(r=>r.t<=s).length,ok=rank<5,post=!!DB&&canW!==false,t1=Math.round(s*10)/10;$('#tm').style.display='block';$('#tmBig').textContent=fmt(s);
+ const msg=x=>{$('#tmMsg').textContent=x};msg(!ok?'Not in the top 5 on this device.':rank?'Number '+(rank+1)+' on this device.':'Fastest time on this device!');$('#tmRow').style.display=ok||post?'flex':'none';showLb(m,null);
+ const all=(mine)=>shared(m).then(rows=>{if(G!==g0||!rows)return false;paint(rows,'Fastest of everyone, Mission '+m,mine);if(!mine){const r=rows.filter(x=>x.t<=t1).length;msg(r?r<10?'Number '+(r+1)+' of everyone so far.':'Not in the top 10 of everyone.':'Fastest time of everyone!')}return true});
+ if(DB)all(null);
+ try{$('#nm').value=localStorage.getItem('hb-name')||''}catch(e){}let saved=!(ok||post);
+ const save=()=>{if(saved)return;saved=true;const n=($('#nm').value.trim()||'Roger').slice(0,12),e={n,t:s};$('#tmRow').style.display='none';
+  if(ok){times[m]=(times[m]||[]).concat(e).sort((a,b)=>a.t-b.t).slice(0,5)}try{localStorage.setItem('hb-name',n);if(ok)localStorage.setItem('rs-times2',JSON.stringify(times))}catch(x){}
+  if(!post){if(DB)msg('Saved on this device only. You can see the shared list but cannot add to it.');else showLb(m,e);return}
+  DB.collection('times').add({m,n,t:t1,at:Date.now()}).then(()=>all(r=>r.n.toLowerCase()===n.toLowerCase()&&r.t===t1)).then(shown=>{if(G===g0&&!shown)showLb(m,e)},()=>{if(G!==g0)return;canW=false;msg(ok?'Saved on this device only. The shared list did not accept it.':'The shared list did not accept this time.')})};
  $('#nmB').onclick=save;$('#nm').onkeydown=e=>{if(e.key==='Enter')save()};G.save=save}
 function win(){if(!G.run)return;G.run=false;G.keep=true;board(mission,G.time);over('Every poacher dead',`${G.cages} animals freed · ${G.trucks} trucks wrecked · ${G.fin} finishers · score ${G.score}`,'Next mission',true)}
 function over(t,s,b,next){if(!next)$('#tm').style.display='none';$('#endT').textContent=t;$('#endS').textContent=s+' · Finishers discovered '+nSeen();$('#endB').textContent=b;$('#endB').onclick=()=>{if(G&&G.save)G.save();$('#end').classList.remove('on');if(next)mission++;else if(G)G.keep=false;build()};$('#end').classList.add('on');document.body.classList.remove('play')}
@@ -699,7 +708,7 @@ function draw(){const P=G.P,fo=G.cine>0&&G.focus?G.focus:P;G.za+=((G.cine>0?1:0)
   if(b&&!vis){const sx=(b.x-camX)*zz,sy=(b.y-50-camY)*zz,ax=clamp(sx,34,vw-34),ay=clamp(sy,120,vh-150);arwEl.style.display='block';arwEl.style.transform=`translate(${ax}px,${ay}px) rotate(${Math.atan2(sy-ay,sx-ax)}rad)`}else arwEl.style.display='none'}
  L.root.attr('transform',`scale(${zz}) translate(${(-camX+R(-1,1)*G.shake).toFixed(1)},${(-camY+R(-1,1)*G.shake).toFixed(1)})`);
  if(G.run){place(P,-Math.abs(Math.sin(P.walk))*3);legs(P);P.node.setAttribute('opacity',P.inv>0&&Math.floor(G.t*20)%2?.4:1);const w=W[P.wk],aim=w.gun||w.saw;P.arm.setAttribute('transform',`rotate(${P.swing>0?(w.gun?-112:aim?-90+R(-8,8):-100):aim?-90:w.bee?-20:Math.sin(P.walk)*20} 1 -58)`)}
- for(const e of G.en){if(e.st==='dead')continue;legs(e);const hid=e.st==='hide';place(e,hid?6-Math.max(0,Math.sin(G.t*1.4+e.ph))*26:e.st==='dazed'?0:-Math.abs(Math.sin(e.walk))*3);
+ for(const e of G.en){if(e.st==='dead')continue;if(e.tagN&&e.tf!==e.face){e.tf=e.face;e.tagN.setAttribute('transform',`scale(${e.face},1)`)}legs(e);const hid=e.st==='hide';place(e,hid?6-Math.max(0,Math.sin(G.t*1.4+e.ph))*26:e.st==='dazed'?0:-Math.abs(Math.sin(e.walk))*3);
   {const f=e.flash>0;if(f!==e.fl){e.fl=f;e.node.style.filter=f?'brightness(3)':''}}e.arm.setAttribute('transform',`rotate(${e.st==='wind'?-170:e.sw>0?-70:e.st==='aim'||e.T.ranged&&e.st==='chase'?-90:e.st==='dazed'?10:Math.sin(e.walk)*20} 1 -58)`);
   if(e.st==='dazed')e.node.setAttribute('transform',`translate(${e.x},${e.y}) rotate(${Math.sin(G.t*6)*7}) scale(${e.face*e.s},${e.s})`);
   if(e.laser){const on=e.st==='aim';e.laser.attr('opacity',on?.9:0);if(on)e.laser.attr('x1',e.x).attr('y1',e.y-45).attr('x2',e.x+e.ax*460).attr('y2',e.y-45+e.ay*460)}}
@@ -727,7 +736,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
 $('#start').onclick=()=>{actx();$('#title').classList.remove('on');$('#hud').classList.add('on');build()};
 const _b=build;build=function(){_b();document.body.classList.add('play');ann('MISSION '+mission,0);if(mission===1)setTimeout(()=>ann('EAT SHIT, POACHERS!',1),1500)};
 if(location.hash==='#test')window.T={get G(){return G},win,check,fmt,finish,damage,FIN,hud,setW,stampede,rageUI,enemy};
-$('#disc').textContent='Finishers discovered: '+nSeen();{const b=(times[1]||[])[0];$('#best').textContent=b?'Fastest Mission 1: '+b.n+' \u2014 '+fmt(b.t):''}
+$('#disc').textContent='Finishers discovered: '+nSeen();{const show=b=>{$('#best').textContent=b?'Fastest Mission 1: '+b.n+' \u2014 '+fmt(b.t):''};show((times[1]||[])[0]);dbReady.then(()=>shared(1)).then(r=>{if(r&&r.length)show(r[0])})}
 resize();requestAnimationFrame(frame);
 }
 </script>

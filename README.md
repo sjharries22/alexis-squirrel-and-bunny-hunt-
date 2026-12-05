@@ -16,5 +16,5 @@ A separate game for grown-ups (cartoon blood and gore). Open `ranger.html` in a 
 
 - You are ranger Harry Bones: free caged animals, wreck the trucks, beat the boss
 - Weapons from crates: shovel, chainsaw, shotgun, bee bombs
-- 12 animal finishers, a stampede move, and finisher streaks for bonus score
+- 16 animal finishers, a stampede move, and finisher streaks for bonus score
 - No animal is ever hurt

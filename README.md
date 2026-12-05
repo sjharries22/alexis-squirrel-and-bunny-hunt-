@@ -24,4 +24,5 @@ A separate game for grown-ups (cartoon blood and gore). Open `ranger.html` in a 
 - Combos: Roger leaps from one poacher to the next so a hit chain carries across a group (a swing that hits nothing ends the chain), with counters, power hits, a spin attack and a dash strike; a stampede move; finisher streaks for bonus score
 - Harry Bones, a bald, very muscular poacher in a blazer, takes far more hits, cannot be held still by punching, and is worth double points
 - Best times are kept on the device, and on a list shared by everyone who can post to the artifact
+- Three landscapes, each with its own light and weather: dry savanna at golden hour, jungle in the rain with lightning, swamp at dusk with fog and fireflies
 - No animal is ever hurt

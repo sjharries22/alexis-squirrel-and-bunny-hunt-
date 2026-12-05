@@ -16,6 +16,7 @@ A separate game for grown-ups (cartoon blood and gore). Open `ranger.html` in a 
 
 - You are ranger Roger Storm: free caged animals, wreck the trucks, kill every poacher and the boss
 - Race the clock: fastest time wins, with the five best times per mission saved on the device
+- Kill count mode: two minutes, poachers keep coming, most kills wins (Harry Bones counts as two)
 - Weapons from crates: shovel, chainsaw, shotgun, bee bombs
 - 15 animal finishers with a close-up camera and slow motion, a stampede move, and finisher streaks for bonus score
 - Harry Bones, a bald, very muscular poacher in a blazer, takes far more hits, cannot be held still by punching, and is worth double points

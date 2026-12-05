@@ -125,7 +125,7 @@ svg text{font-family:Bangers,Impact,sans-serif;paint-order:stroke;stroke:#000;st
 </symbol>
 </defs></svg>
 <svg id="g" aria-label="Game field"></svg>
-<div class="hud" id="hud"><div class="bar" aria-label="Health"><i id="hp"></i></div><span id="mis"></span><span id="score">0</span><div id="obj"></div><div id="boss"><span id="bossN"></span><div class="bar"><i id="bossHp"></i></div></div></div>
+<div class="hud" id="hud"><div class="bar" aria-label="Health"><i id="hp"></i></div><span>Harry Bones</span><span id="mis"></span><span id="score">0</span><div id="obj"></div><div id="boss"><span id="bossN"></span><div class="bar"><i id="bossHp"></i></div></div></div>
 <div id="ann"></div>
 <div id="stick"><i></i></div>
 <button class="btn" id="fin" aria-label="Finish">FINISH</button>
@@ -134,7 +134,7 @@ svg text{font-family:Bangers,Impact,sans-serif;paint-order:stroke;stroke:#000;st
 <div class="ov on" id="title"><div class="box">
  <h1>Ranger Rampage</h1>
  <p class="tag">The animals are safe. The poachers are not.</p>
- <p>You are the last ranger on the reserve. A trafficking gang has moved in. Free the caged animals, wreck the trucks, and deal with the boss.</p>
+ <p>You are Harry Bones, the last ranger on the reserve. A trafficking gang has moved in. Free the caged animals, wreck the trucks, and deal with the boss.</p>
  <ul>
   <li><b>Move:</b> drag anywhere (or WASD / arrow keys)</li>
   <li><b>Hit:</b> yellow button (or Space)</li>
@@ -229,7 +229,7 @@ function boom(x,y){noise(.7,260,1);G.shake=22;for(let i=0;i<12;i++)L.fx.append('
 
 /* ---------- combat ---------- */
 function hurt(d,dx,dy){const P=G.P;if(P.inv>0||P.hp<=0||G.cine>0)return;P.hp-=d;P.inv=.55;const m=Math.hypot(dx,dy)||1;P.kx=dx/m*300;P.ky=dy/m*300;blood(P.x,P.y,50,5,.7);G.shake=10;noise(.1,700,.6);hud();
- if(P.hp<=0){P.hp=0;hud();G.run=false;G.P.el.transition().duration(500).attr('transform',`translate(${P.x},${P.y}) rotate(90)`);pool(P.x,P.y+6,50);ann('RANGER DOWN',1);setTimeout(()=>over('Ranger down','The poachers got away. For now.','Try again',false),1700)}}
+ if(P.hp<=0){P.hp=0;hud();G.run=false;G.P.el.transition().duration(500).attr('transform',`translate(${P.x},${P.y}) rotate(90)`);pool(P.x,P.y+6,50);ann('HARRY DOWN',1);setTimeout(()=>over('Harry Bones is down','The poachers got away. For now.','Try again',false),1700)}}
 function damage(e,d,dir){if(e.st==='dead'||e.st==='dazed')return;if(e.st==='hide'||e.st==='idle'){e.st='chase'}
  e.hp-=d;e.kx=dir*(e.boss?120:260);blood(e.x,e.y,55*e.s,5,.8);e.flash=.12;if(e.boss)bossBar();
  if(e.hp<=0){e.hp=0;e.st='dazed';e.tt=e.boss?7:5;e.el.append('g').html(starsArt);if(e.laser)e.laser.attr('opacity',0);txt(e.x,e.y-130*e.s,'FINISH!','#d91e2e',52);beep(220,.3,.12,'sawtooth')}
@@ -269,7 +269,7 @@ const FIN=[
    .transition().delay(350).duration(800).attr('transform',`translate(${e.x+700},${e.y+30}) scale(4)`).remove()}]];
 function finish(){const P=G.P;let best=null,bd=140;for(const e of G.en)if(e.st==='dazed'){const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;best=e}}if(!best)return;
  const e=best,[name,fn]=pick(FIN);e.st='dead';G.cine=e.boss?2.6:2.1;G.fin++;G.score+=e.boss?2000:500;ann(name+'!',1);fn(e);hud();if(e.boss)setTimeout(win,2800)}
-function win(){if(!G.run)return;G.run=false;G.keep=true;over('Reserve secured',`${G.cages} animals freed · ${G.trucks} trucks wrecked · ${G.fin} finishers · score ${G.score}`,'Next mission',true)}
+function win(){if(!G.run)return;G.run=false;G.keep=true;over('Reserve secured','Harry Bones wins. '+`${G.cages} animals freed · ${G.trucks} trucks wrecked · ${G.fin} finishers · score ${G.score}`,'Next mission',true)}
 function over(t,s,b,next){$('#endT').textContent=t;$('#endS').textContent=s;$('#endB').textContent=b;$('#endB').onclick=()=>{$('#end').classList.remove('on');if(next)mission++;else if(G)G.keep=false;build()};$('#end').classList.add('on');document.body.classList.remove('play')}
 
 /* ---------- HUD ---------- */
@@ -336,7 +336,7 @@ addEventListener('keydown',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=
 addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=0});
 addEventListener('contextmenu',e=>e.preventDefault());
 $('#start').onclick=()=>{actx();$('#title').classList.remove('on');$('#hud').classList.add('on');build()};
-const _b=build;build=function(){_b();document.body.classList.add('play');ann('MISSION '+mission,0)};
+const _b=build;build=function(){_b();document.body.classList.add('play');ann('MISSION '+mission,0);if(mission===1)say('Harry Bones. Mission one.')};
 if(location.hash==='#test')window.T={get G(){return G},finish,damage,FIN,hud};
 resize();requestAnimationFrame(frame);
 }

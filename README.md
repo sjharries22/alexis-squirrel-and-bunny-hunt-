@@ -10,12 +10,13 @@ A seek-and-find game for phone and iPad, built with HTML and d3.js. Open `index.
 - Goofy extras: toots, silly speech bubbles, a mystery poop with real poop facts, and a sun that pulls faces
 - Two levels: Little explorer (easier) and Big explorer (harder)
 
-## Harry Bones: Eat Shit, Poachers
+## Roger Storm: Eat Shit Poachers
 
 A separate game for grown-ups (cartoon blood and gore). Open `ranger.html` in a browser.
 
-- You are ranger Harry Bones: free caged animals, wreck the trucks, kill every poacher and the boss
+- You are ranger Roger Storm: free caged animals, wreck the trucks, kill every poacher and the boss
 - Race the clock: fastest time wins, with the five best times per mission saved on the device
 - Weapons from crates: shovel, chainsaw, shotgun, bee bombs
 - 15 animal finishers with a close-up camera and slow motion, a stampede move, and finisher streaks for bonus score
+- A bald, very muscular poacher in a blazer is worth double points
 - No animal is ever hurt

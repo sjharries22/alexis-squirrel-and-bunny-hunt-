@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#14110f">
-<title>Harry Bones: Eat Shit, Poachers</title>
+<title>Roger Storm: Eat Shit Poachers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -277,10 +277,10 @@ svg text{font-family:Bangers,Impact,sans-serif;paint-order:stroke;stroke:#000;st
 <button class="btn" id="hit" aria-label="Hit">HIT</button>
 
 <div class="ov on" id="title"><div class="box">
- <h1>Harry Bones</h1>
- <p class="sub">Eat Shit, Poachers</p>
+ <h1>Roger Storm</h1>
+ <p class="sub">Eat Shit Poachers</p>
  <p class="tag">The animals are safe. The poachers are not.</p>
- <p>You are Harry Bones, the last ranger on the reserve. A trafficking gang has moved in. Free the caged animals, wreck the trucks, and kill every poacher, boss included. Fastest time wins.</p>
+ <p>You are Roger Storm, the last ranger on the reserve. A trafficking gang has moved in. Free the caged animals, wreck the trucks, and kill every poacher, boss included. Fastest time wins.</p>
  <ul>
   <li><b>Move:</b> drag anywhere (or WASD / arrow keys)</li>
   <li><b>Hit:</b> hold the yellow button (or Space)</li>
@@ -405,7 +405,7 @@ function boom(x,y){noise(.7,260,1);G.shake=22;for(let i=0;i<12;i++)L.fx.append('
 
 /* ---------- combat ---------- */
 function hurt(d,dx,dy){const P=G.P;if(P.inv>0||P.hp<=0||G.cine>0)return;P.hp-=d;P.inv=.55;G.streak=0;const m=Math.hypot(dx,dy)||1;P.kx=dx/m*300;P.ky=dy/m*300;blood(P.x,P.y,50,5,.7);G.shake=10;noise(.1,700,.6);hud();
- if(P.hp<=0){P.hp=0;hud();G.run=false;G.P.el.transition().duration(500).attr('transform',`translate(${P.x},${P.y}) rotate(90)`);pool(P.x,P.y+6,50);ann('HARRY DOWN',1);setTimeout(()=>over('Harry Bones is down','The poachers got away. For now.','Try again',false),1700)}}
+ if(P.hp<=0){P.hp=0;hud();G.run=false;G.P.el.transition().duration(500).attr('transform',`translate(${P.x},${P.y}) rotate(90)`);pool(P.x,P.y+6,50);ann('ROGER DOWN',1);setTimeout(()=>over('Roger Storm is down','The poachers got away. For now.','Try again',false),1700)}}
 function damage(e,d,dir){if(e.st==='dead'||e.st==='dazed')return;if(e.st==='hide'||e.st==='idle'){e.st='chase'}
  e.hp-=d;e.kx=dir*(e.boss?120:260);blood(e.x,e.y,55*e.s,5,.8);e.flash=.12;if(e.boss)bossBar();
  if(e.hp<=0){e.hp=0;e.st='dazed';e.tt=e.boss?7:5;e.el.append('g').html(starsArt);e.el.select('.head').append('path').attr('d','M2 -88 l10 10 M12 -88 l-10 10').attr('fill','none').attr('stroke','#111').attr('stroke-width',3.5);txt(e.x,e.y-175*e.s,pick(QUOTE),'#fff',26);if(!e.boss&&Math.random()<.18)dropW(e.x+R(-30,30),e.y+40);if(e.laser)e.laser.attr('opacity',0);txt(e.x,e.y-130*e.s,'FINISH!','#d91e2e',52);beep(220,.3,.12,'sawtooth')}
@@ -440,7 +440,7 @@ function free(o){o.open=1;o.el.html('<ellipse cy="-2" rx="50" ry="8" class="sh"/
  const a=mk('animal',o.x,o.y+4,useA(o.k),{k:o.k,s:.62,flee:1,hop:0});a.tx=o.x<WW/2?-200:WW+200;a.ty=o.y;G.ani.push(a);
  G.cages++;G.rage=Math.min(100,G.rage+25);rageUI();G.score+=200;txt(o.x,o.y-110,'FREE! +200','#7dff8a');beep(660,.12);setTimeout(()=>beep(990,.2),110);hud()}
 function reinforce(n){for(let i=0;i<n;i++){const side=Math.random()<.5,e=enemy(pick(['trapper','thug','hunter','muscle']),side?-60:WW+60,R(300,WH-200),'chase')}txt(G.P.x,G.P.y-170,'REINFORCEMENTS!','#ff7a1a',40)}
-function ko(e){e.st='dead';G.score+=100;e.el.selectAll('.stars').remove();e.el.transition().duration(400).attr('transform',`translate(${e.x},${e.y}) rotate(${90*e.face}) scale(${e.s})`).transition().delay(1500).duration(600).attr('opacity',0).remove();hud();if(allDead()){G.clear=1;check()}}
+function ko(e){e.st='dead';G.score+=e.type==='muscle'?200:100;e.el.selectAll('.stars').remove();e.el.transition().duration(400).attr('transform',`translate(${e.x},${e.y}) rotate(${90*e.face}) scale(${e.s})`).transition().delay(1500).duration(600).attr('opacity',0).remove();hud();if(allDead()){G.clear=1;check()}}
 function shoot(e){noise(.12,3500,.45);const el=L.fx.append('circle').attr('r',7).attr('fill','#ffe14a').attr('stroke','#000').attr('stroke-width',2).node();G.bul.push({x:e.x+e.ax*40,y:e.y,vx:e.ax*330,vy:e.ay*330,t:2.6,el})}
 
 /* ---------- finishers: the animals take it from here ---------- */
@@ -590,19 +590,19 @@ function splat(x,y){L.decal.append('path').attr('transform',`translate(${x},${y}
 let deck=[];
 function finish(){const P=G.P;let best=null,bd=140;for(const e of G.en)if(e.st==='dazed'){const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;best=e}}if(!best)return;
  if(!deck.length)deck=d3.shuffle(d3.range(FIN.length));const e=best,g0=G,[name,fn,dur]=FIN[G.force!=null?G.force:deck.pop()];e.st='dead';e.el.selectAll('.stars').remove();e.node.style.filter='';if(e.laser)e.laser.attr('opacity',0);
- G.focus={x:e.x,y:e.y};G.cine=Math.max(e.boss?2.8:2.3,dur||0);G.fin++;G.streak++;const pts=Math.round((e.boss?2000:500)*(1+.5*(G.streak-1)));G.score+=pts;ann(name+'!',1);flash();
+ G.focus={x:e.x,y:e.y};G.cine=Math.max(e.boss?2.8:2.3,dur||0);G.fin++;G.streak++;const dbl=e.type==='muscle',pts=Math.round((e.boss?2000:dbl?1000:500)*(1+.5*(G.streak-1)));G.score+=pts;if(dbl)txt(e.x,e.y-200,'DOUBLE POINTS +'+pts,'#ffcb1f',34);ann(name+'!',1);flash();
  if(G.streak>1)txt(P.x,P.y-170,`STREAK x${G.streak}  +${pts}`,'#ffcb1f',38);seen[name]=1;try{localStorage.setItem('hb-fin',JSON.stringify(seen))}catch(x){}
  G.rage=Math.min(100,G.rage+15);rageUI();if(Math.random()<.6)d3.timeout(()=>{if(G===g0)say(pick(LINES))},1400);fn(e);hud();if(allDead())G.clear=1;d3.timeout(()=>{if(G===g0)check()},G.cine*1000+150)}
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+Math.floor(s*10%10);
 const allDead=()=>!!G.boss&&G.boss.st==='dead'&&!G.en.some(e=>e.st!=='dead');
 function check(){if(G.run&&allDead())win()}
-let times={};try{times=JSON.parse(localStorage.getItem('hb-times'))||{}}catch(e){}
+let times={};try{localStorage.removeItem('hb-times');times=JSON.parse(localStorage.getItem('rs-times'))||{}}catch(e){}
 function showLb(m,hi){const l=times[m]||[],ol=$('#lb');ol.textContent='';l.forEach((r,i)=>{const li=document.createElement('li');li.textContent=r.n+' \u2014 '+fmt(r.t);if(i===hi)li.className='me';ol.appendChild(li)});$('#lbT').textContent=l.length?'Fastest on this device, Mission '+m:''}
 function board(m,s){const l=times[m]||[],rank=l.filter(r=>r.t<=s).length,ok=rank<5;$('#tm').style.display='block';$('#tmBig').textContent=fmt(s);
  $('#tmMsg').textContent=!ok?'Not in the top 5 this time.':rank?'Number '+(rank+1)+' on this device.':'Fastest time on this device!';$('#tmRow').style.display=ok?'flex':'none';showLb(m,-1);
  try{$('#nm').value=localStorage.getItem('hb-name')||''}catch(e){}let saved=!ok;
- const save=()=>{if(saved)return;saved=true;const n=($('#nm').value.trim()||'Harry').slice(0,12),e={n,t:s};times[m]=(times[m]||[]).concat(e).sort((a,b)=>a.t-b.t).slice(0,5);
-  try{localStorage.setItem('hb-name',n);localStorage.setItem('hb-times',JSON.stringify(times))}catch(x){}$('#tmRow').style.display='none';showLb(m,times[m].indexOf(e))};
+ const save=()=>{if(saved)return;saved=true;const n=($('#nm').value.trim()||'Roger').slice(0,12),e={n,t:s};times[m]=(times[m]||[]).concat(e).sort((a,b)=>a.t-b.t).slice(0,5);
+  try{localStorage.setItem('hb-name',n);localStorage.setItem('rs-times',JSON.stringify(times))}catch(x){}$('#tmRow').style.display='none';showLb(m,times[m].indexOf(e))};
  $('#nmB').onclick=save;$('#nm').onkeydown=e=>{if(e.key==='Enter')save()};G.save=save}
 function win(){if(!G.run)return;G.run=false;G.keep=true;board(mission,G.time);over('Every poacher dead',`${G.cages} animals freed · ${G.trucks} trucks wrecked · ${G.fin} finishers · score ${G.score}`,'Next mission',true)}
 function over(t,s,b,next){if(!next)$('#tm').style.display='none';$('#endT').textContent=t;$('#endS').textContent=s+' · Finishers discovered '+nSeen();$('#endB').textContent=b;$('#endB').onclick=()=>{if(G&&G.save)G.save();$('#end').classList.remove('on');if(next)mission++;else if(G)G.keep=false;build()};$('#end').classList.add('on');document.body.classList.remove('play')}

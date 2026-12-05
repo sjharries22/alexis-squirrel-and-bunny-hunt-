@@ -666,9 +666,32 @@ const FIN=[
    const g=big('turtle',e.x,e.y-1100,4);g.transition().delay(200).duration(450).ease(d3.easeCubicIn).attr('transform',`translate(${e.x},${e.y+30}) scale(4)`).on('end',()=>{slow();noise(.5,300,1);G.shake=28;e.el.remove();gibs(e.x,e.y,22);
     L.decal.append('path').attr('transform',`translate(${e.x},${e.y})`).attr('d',d3.range(16).map(i=>{const a=i/16*6.283,r=i%2?R(120,190):R(60,90);return (i?'L':'M')+(Math.cos(a)*r).toFixed(0)+' '+(Math.sin(a)*r*.5).toFixed(0)}).join('')+'Z').attr('fill','#a50f1b').attr('opacity',.9)})
    .transition().delay(350).duration(800).attr('transform',`translate(${e.x+700},${e.y+30}) scale(4)`).remove()}],
- ['SNAKE SQUEEZE',e=>{const g=big('snake',e.x-20,e.y+30,2.8).attr('opacity',0);g.transition().duration(250).attr('opacity',1);noise(.4,3000,.3);
-   e.el.transition().delay(250).duration(800).attr('transform',`translate(${e.x},${e.y}) scale(${.22*e.s},${1.5*e.s})`).on('end',()=>{slow();noise(.3,500,1);G.shake=22;e.el.remove();gibs(e.x,e.y,24);pool(e.x,e.y+8,80)});
-   g.transition('out').delay(1300).duration(700).attr('transform',`translate(${e.x+800},${e.y+30}) scale(2.8)`).remove()}],
+ ['SNAKE SQUEEZE',e=>{call('HEY, SNAKE!');const g0=G,d=G.P.x<e.x?1:-1,s=e.s,bw=e.T.o&&e.T.o.buff?32:19,ok=()=>G===g0,X0=e.x+d*(bw+62)*s,
+   sl=(x0,x1,f)=>()=>u=>`translate(${(x0+(x1-x0)*u).toFixed(1)},${(e.y+26+Math.sin(u*16)*7).toFixed(1)}) scale(${2.2*f},2.2)`,
+   sn=big('snake',e.x+d*640,e.y+26,2.2,-d);noise(.5,3200,.3);
+   sn.transition().duration(430).ease(d3.easeCubicOut).attrTween('transform',sl(e.x+d*640,X0,-d)).transition().duration(140).attr('opacity',0).remove();
+   const Wg=L.fx.append('g').attr('transform',`translate(${e.x},${e.y}) scale(${s})`),
+    arc=(w,y,r)=>`M${d*w} ${y} Q0 ${y+5} ${-d*w} ${y-r}`,nil=(w,y)=>`M${d*w} ${y} Q${d*w} ${y} ${d*w} ${y}`,
+    seg=(p,wd)=>{const g=p.append('g').attr('fill','none').attr('stroke-linecap','round');g.append('path').attr('stroke','#1a1410').attr('stroke-width',wd+5);g.append('path').attr('stroke','#3f5f3a').attr('stroke-width',wd);g.append('path').attr('stroke','#f0d34a').attr('stroke-width',2.4).attr('stroke-dasharray','3 8');return g},
+    tl=seg(Wg,9).attr('opacity',0);tl.selectAll('path').attr('d',`M${d*(bw+44)} 6 Q${d*(bw+18)} 5 ${d*15} -14`);tl.transition().delay(440).duration(80).attr('opacity',1);
+   const A=[[15,-14,7,10],[bw*.92,-30,7,10],[bw,-44,7,10],[bw,-57,6,10],[11,-63,3,8],[11,-68,3,8]].map(([w,y,r,wd],i)=>{const g=seg(Wg,wd);g.selectAll('path').attr('d',nil(w,y)).attr('opacity',0).transition().delay(480+i*75).duration(0).attr('opacity',1).transition().duration(110).attr('d',arc(w,y,r));return{g,w,y,r}}),
+    hd=Wg.append('g').attr('opacity',0);seg(hd,8).selectAll('path').attr('d',`M${-d*11} -71 Q${-d*27} -66 ${-d*31} -81`);
+   hd.append('g').attr('transform',`translate(${-d*32},-87) scale(${d},1) rotate(24)`).html('<path class="tg" d="M8 0 h7 l4 -3 m-4 3 l4 3" stroke="#e23b3b" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse rx="10" ry="7" fill="#3f5f3a" stroke="#1a1410" stroke-width="2.5"/><path d="M-6 3.5 q6 3 14 0" fill="none" stroke="#f0d34a" stroke-width="1.6" stroke-linecap="round"/><circle cx="3.5" cy="-2" r="2.5" fill="#f0d34a" stroke="#1a1410" stroke-width="1"/><rect x="3" y="-4" width="1" height="4" fill="#111"/><path d="M-1 -6.5 l8 2.5" stroke="#1a1410" stroke-width="1.8" stroke-linecap="round"/>');
+   hd.transition().delay(930).duration(120).attr('opacity',1);const tg=hd.select('.tg');
+   const hdE=e.el.select('.head'),red=hdE.append('circle').attr('class','ns').attr('cy',-80).attr('r',15).attr('fill','#c4121f').attr('opacity',0),
+    tight=k=>A.forEach((a,i)=>{const w=i>3?[11,9,7,5.5,3][k]:a.w*(1-.045*k);a.g.selectAll('path').transition().duration(130).ease(d3.easeBackOut).attr('d',arc(w,a.y,a.r))});
+   let n=0,iv=null;d3.timeout(()=>{if(!ok())return;iv=d3.interval(()=>{if(!ok()||!e.node.isConnected){iv.stop();return}n++;const j=R(-1,1)*(1.5+n*.12),x=(e.x+j).toFixed(1);tg.attr('opacity',n%6<3?1:0);
+     e.node.setAttribute('transform',`translate(${x},${e.y}) scale(${e.face*s},${s})`);Wg.attr('transform',`translate(${x},${e.y}) scale(${s})`);if(e.arm)limbs(e,n%2?-150:-118,n%2?-125:-155,0,0)},50)},1000);
+   [1050,1400,1750].forEach((t,i)=>d3.timeout(()=>{if(!ok())return;const k=i+1;tight(k);beep(150-i*25,.28,.13,'sawtooth');noise(.12,500,.5);G.shake=6+i*4;
+     hdE.transition().duration(160).ease(d3.easeBackOut).attr('transform',`translate(0,-66) scale(${1+.17*k}) translate(0,66)`);red.transition().duration(160).attr('opacity',.22*k);
+     if(i===1){hdE.append('circle').attr('cx',8).attr('cy',-82).attr('r',5.8).attr('fill','#fff').attr('stroke','#1a1410').attr('stroke-width',1.2);hdE.append('circle').attr('class','ns').attr('cx',9.5).attr('cy',-82).attr('r',1.8).attr('fill','#111')}
+     txt(e.x,e.y-(150+i*16)*s,['SQUEEZE...','SQUEEEZE...','SQUEEEEEZE!'][i],'#f0d34a',26+i*8)},t));
+   d3.timeout(()=>{if(iv)iv.stop();if(!ok())return;tight(4);slow(120,.2);noise(.15,900,1);beep(520,.09,.2);G.shake=20;txt(e.x,e.y-175*s,'POP!','#fff',56);
+     if(e.node.isConnected)place(e);Wg.attr('transform',`translate(${e.x},${e.y}) scale(${s})`);if(e.arm)limbs(e,8,-8,0,0);headFly(e,d,g0,'SPLAT!')},2100);
+   d3.timeout(()=>{if(!ok()){Wg.remove();return}hd.transition().duration(120).attr('opacity',0);tl.transition().delay(330).duration(80).attr('opacity',0);
+     A.slice().reverse().forEach((a,i)=>a.g.selectAll('path').transition().delay(i*55).duration(90).attr('d',nil(a.w,a.y)).transition().duration(0).attr('opacity',0));Wg.transition().delay(480).remove();noise(.4,3200,.25);
+     const s2=big('snake',X0,e.y+26,2.2,d).attr('opacity',0);s2.transition().delay(330).duration(120).attr('opacity',1).transition().duration(650).ease(d3.easeCubicIn).attrTween('transform',sl(X0,e.x+d*900,d)).remove()},2650);
+   d3.timeout(()=>{if(!ok()||!e.node.isConnected)return;e.el.transition().duration(300).attr('transform',`translate(${e.x},${e.y}) rotate(${90*d}) scale(${s})`);pool(e.x+d*40*s,e.y+8,60)},3200)},4.1],
  ['POISON FROG',e=>{call('HEY, FROG!');const g0=G,sd=G.P.x<e.x?1:-1,S=1.25,x0=e.x+sd*340,hy=s=>e.y-90*s+8,g=L.fx.append('g').html('<use href="#s-pfrog" x="-50" y="-95" width="100" height="100"/>'),
    hop=(xa,ya,xb,yb)=>()=>u=>`translate(${xa+(xb-xa)*u},${ya+(yb-ya)*u-170*Math.sin(Math.PI*u)}) scale(${S})`,
    sk=e.el.selectAll('rect,circle,path,ellipse').filter(function(){const f=this.getAttribute('fill');return f&&f!=='none'&&!this.classList.contains('sh')&&!this.classList.contains('ns')});

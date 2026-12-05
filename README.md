@@ -9,3 +9,12 @@ A seek-and-find game for phone and iPad, built with HTML and d3.js. Open `index.
 - Animals wiggle now and then, each level hides two bonus surprises, and finds are collected in a sticker book
 - Goofy extras: toots, silly speech bubbles, a mystery poop with real poop facts, and a sun that pulls faces
 - Two levels: Little explorer (easier) and Big explorer (harder)
+
+## Harry Bones: Eat Shit, Poachers
+
+A separate game for grown-ups (cartoon blood and gore). Open `ranger.html` in a browser.
+
+- You are ranger Harry Bones: free caged animals, wreck the trucks, beat the boss
+- Weapons from crates: shovel, chainsaw, shotgun, bee bombs
+- 12 animal finishers, a stampede move, and finisher streaks for bonus score
+- No animal is ever hurt

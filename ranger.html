@@ -311,8 +311,9 @@ const HAT={ranger:'<ellipse cy="-92" rx="23" ry="5.5" fill="#3f5f33"/><path d="M
  cap:'<path d="M-15 -86 A15 15 0 0 1 15 -86Z" fill="#7a2a22"/><rect x="8" y="-91" width="17" height="5" rx="2.5" fill="#7a2a22"/>',
  pith:'<path d="M-18 -89 Q0 -118 18 -89Z" fill="#d9cfa8"/><rect x="-21" y="-92" width="44" height="5.5" rx="2.5" fill="#c4b98e"/>',
  beanie:'<path d="M-15.5 -84 A15.5 17 0 0 1 15.5 -84Z" fill="#23232b"/><rect x="-1" y="-87" width="17" height="6.5" rx="2.5" fill="#0c0c0c"/>',
+ bald:'<path d="M-15 -80 A15 15 0 0 1 -10 -91 L-6 -85 Q-9 -79 -7 -70 Q-14 -72 -15 -80Z" fill="#b5b5b8"/><ellipse cx="-9" cy="-79" rx="3.5" ry="5" fill="#d39a72"/><ellipse class="ns" cx="1" cy="-90" rx="7" ry="3" fill="#fff" opacity=".35"/>',
  top:'<rect x="-13" y="-122" width="26" height="30" fill="#1b1b1b"/><rect x="-13" y="-101" width="26" height="5" fill="#d91e2e"/><rect x="-21" y="-94" width="42" height="5" rx="2.5" fill="#1b1b1b"/>'};
-const FACE={beard:'<path d="M-9 -76 Q4 -58 15 -78 L15 -72 Q5 -54 -11 -70Z" fill="#5a3a22"/>',stache:'<path d="M3 -74 q6 -5 12 1 q-6 4 -12 -1z" fill="#eee"/><circle cx="9" cy="-83" r="5" fill="none" stroke="#d9b13c" stroke-width="1.5"/>',scar:'<path d="M2 -90 L8 -72" stroke="#a33" stroke-width="2"/>'};
+const FACE={grin:'<path d="M2 -87 l10 1" stroke="#55504c" stroke-width="2.5" stroke-linecap="round"/><path d="M2 -75 Q9 -66 15 -77 Q9 -73 2 -75Z" fill="#fff" stroke="#111" stroke-width="1"/>',beard:'<path d="M-9 -76 Q4 -58 15 -78 L15 -72 Q5 -54 -11 -70Z" fill="#5a3a22"/>',stache:'<path d="M3 -74 q6 -5 12 1 q-6 4 -12 -1z" fill="#eee"/><circle cx="9" cy="-83" r="5" fill="none" stroke="#d9b13c" stroke-width="1.5"/>',scar:'<path d="M2 -90 L8 -72" stroke="#a33" stroke-width="2"/>'};
 const WPN={club:'<rect x="-3" y="-32" width="9" height="38" rx="4.5" fill="#7a4e2a"/><circle cx="1.5" cy="4" r="7" fill="#5f3a1d"/>',rifle:'<rect x="-2" y="-40" width="6" height="52" fill="#3b3b3b"/><rect x="-4" y="-44" width="10" height="16" rx="3" fill="#6b4421"/>',knife:'<path d="M-2 -30 L1 -2 L5 -30Z" fill="#cfd6dc"/>',cane:'<rect x="-2" y="-34" width="5" height="46" fill="#f4f1e6"/><circle cx=".5" cy="12" r="5" fill="#d9b13c"/>',
  shovel:'<rect x="-1.5" y="-34" width="5" height="50" fill="#8a5a32"/><path d="M-8 14 H10 V28 Q1 40 -8 28Z" fill="#9aa3ab"/>',
  saw:'<rect x="-3" y="-16" width="8" height="42" rx="3" fill="#cfd6dc"/><rect x="-8" y="-38" width="18" height="22" rx="4" fill="#ff7a1a"/>',
@@ -322,7 +323,13 @@ const W={fist:{n:'Fists',d:12,r:84,cd:.26},shovel:{n:'Shovel',d:24,r:120,cd:.36,
 const crateArt=k=>'<ellipse cy="-1" rx="28" ry="7" class="sh"/><rect x="-24" y="-36" width="48" height="34" rx="4" fill="#a8763e" stroke="#000" stroke-width="3"/><path d="M-24 -19 H24 M-10 -36 V-2 M10 -36 V-2" stroke="#6b4421" stroke-width="3"/><g class="ch" transform="translate(-12 -52) rotate(-90) scale(.95)">'+WPN[k]+'</g>';
 const QUOTE=["I have a permit!","It was just one tusk!","Do you know who I am?","I'll sue!","Mommy...","Not the face!","I love animals, really!","It's for a rug!","I was only looking!"];
 const LINES=["That's for the rhinos.","Nature always wins.","Circle of life, pal.","Leave only footprints.","Eat shit, poachers.","The animals send their regards.","Catch and release. Mostly release."];
-function person(o){const sk=o.skin||'#e2b48c';return `<ellipse rx="27" ry="8" class="sh"/><g class="legs"><rect x="-13" y="-30" width="11" height="30" rx="5" fill="${o.pants}"/><rect x="2" y="-30" width="11" height="30" rx="5" fill="${o.pants}"/></g>
+function person(o){const sk=o.skin||'#e2b48c';if(o.buff){const j=o.shirt;return `<ellipse rx="36" ry="9" class="sh"/><g class="legs"><rect x="-14" y="-30" width="12" height="30" rx="5" fill="${o.pants}"/><rect x="2" y="-30" width="12" height="30" rx="5" fill="${o.pants}"/></g>
+<g class="top"><ellipse cx="-31" cy="-51" rx="10.5" ry="16" fill="${j}"/><ellipse cx="-33" cy="-35" rx="8.5" ry="11" fill="${j}"/><circle cx="-34" cy="-23" r="9" fill="${sk}"/>
+<path d="M-35 -62 Q-35 -73 -22 -73 H22 Q35 -73 35 -62 L16 -27 Q15 -24 10 -24 H-10 Q-15 -24 -16 -27Z" fill="${j}"/>
+<path d="M-9 -73 L0 -40 L9 -73Z" fill="#f6f4ee"/><path d="M-9 -73 l-6 9 10 3zM9 -73 l6 9 -10 3z" fill="#f6f4ee"/>
+<path class="ns" d="M-27 -58 Q-15 -45 -4 -55M27 -58 Q15 -45 4 -55M-10 -38 h20M-8 -31 h16" fill="none" stroke="#fff" stroke-width="2" opacity=".22" stroke-linecap="round"/>${o.torso||''}
+<g class="head"><circle cy="-80" r="15" fill="${sk}"/><circle cx="7" cy="-82" r="2.3" fill="#111"/>${FACE[o.face]||''}${HAT[o.hat]||''}</g>
+<g transform="translate(30,-2)"><g class="arm"><ellipse cx="1" cy="-50" rx="11" ry="16.5" fill="${j}"/><ellipse cx="1" cy="-34" rx="9" ry="11" fill="${j}"/><circle cx="1" cy="-22" r="9.5" fill="${sk}"/><g class="wp">${WPN[o.wpn]||''}</g></g></g></g>`}return `<ellipse rx="27" ry="8" class="sh"/><g class="legs"><rect x="-13" y="-30" width="11" height="30" rx="5" fill="${o.pants}"/><rect x="2" y="-30" width="11" height="30" rx="5" fill="${o.pants}"/></g>
 <g class="top"><rect x="-18" y="-68" width="36" height="44" rx="12" fill="${o.shirt}"/><rect class="ns" x="-15" y="-65" width="11" height="38" rx="6" fill="#fff" opacity=".16"/><rect class="ns" x="-18" y="-36" width="36" height="12" rx="6" fill="#000" opacity=".15"/>${o.torso||''}<g class="head"><circle cy="-80" r="15" fill="${sk}"/><circle cx="7" cy="-82" r="2.3" fill="#111"/>${FACE[o.face]||''}${HAT[o.hat]}</g>
 <g class="arm"><rect x="-4" y="-62" width="10" height="30" rx="5" fill="${o.sleeve||o.shirt}"/><circle cx="1" cy="-30" r="6" fill="${sk}"/><g class="wp">${WPN[o.wpn]||''}</g></g></g>`}
 const SKEL='<g><path stroke="#f4f1e6" stroke-width="6" stroke-linecap="round" fill="none" d="M0 -66 V-34 M-14 -58 H14 M-12 -50 H12 M-10 -42 H10 M0 -34 L-9 0 M0 -34 L9 0 M-14 -58 L-20 -34 M14 -58 L20 -34"/></g><circle cy="-80" r="13" fill="#f4f1e6"/><circle cx="-5" cy="-82" r="3.5" fill="#111"/><circle cx="6" cy="-82" r="3.5" fill="#111"/><path d="M-5 -73 h11" stroke="#111" stroke-width="2"/>';
@@ -330,6 +337,7 @@ const TY={
  trapper:{hp:40,sp:105,dmg:8,r:64,cd:1.1,o:{shirt:'#b3312b',pants:'#3b4a6b',hat:'cap',face:'beard',wpn:'club'}},
  hunter:{hp:30,sp:90,ranged:1,o:{shirt:'#6b7a4a',pants:'#4a5a3a',hat:'pith',wpn:'rifle'}},
  thug:{hp:55,sp:150,dmg:10,r:60,cd:.9,o:{shirt:'#2b2b33',pants:'#1d1d22',hat:'beanie',face:'scar',wpn:'knife'}},
+ muscle:{hp:90,sp:100,dmg:15,r:68,cd:1.15,s:1.2,o:{buff:1,shirt:'#272730',pants:'#1b1b22',skin:'#dba77f',hat:'bald',face:'grin'}},
  boss:{hp:260,sp:85,dmg:16,r:86,cd:1.3,s:1.6,o:{shirt:'#f1ede2',pants:'#e4dfd0',hat:'top',face:'stache',wpn:'cane',torso:'<path d="M-12 -62 Q0 -46 12 -62" fill="none" stroke="#fff8dc" stroke-width="5" stroke-dasharray="3 5" stroke-linecap="round"/>'}}};
 const BOSS=['Baron Von Tusk','Madame Pelt','The Taxidermist'];
 const BIO=[{g:'#c9b26a',d:'#a8934f',bush:'#7d8f3a',tree:'#8fa043'},{g:'#6fae52',d:'#4f8d3c',bush:'#2f7d38',tree:'#2a6b33'},{g:'#5d7f4c',d:'#42623a',bush:'#3a6b44',tree:'#27533a',water:1}];
@@ -375,9 +383,9 @@ function build(){setRate(1);const mr=Math.random;let sd=mission*7919+13;Math.ran
  const pts=[{x:WW/2,y:WH/2,d:420}],spot=d=>{for(let t=0;t<400;t++){const x=R(120,WW-120),y=R(200,WH-80);if(pts.every(p=>Math.hypot(p.x-x,p.y-y)>=Math.max(d,p.d))){pts.push({x,y,d});return{x,y}}}return{x:R(200,WW-200),y:R(300,WH-200)}};
  G.P=mk('player',WW/2,WH/2,person({shirt:'#c9a86a',pants:'#5d6b45',hat:'ranger',torso:'<path d="M6 -58 l3 5 5 1 -4 4 1 5 -5 -3 -5 3 1 -5 -4 -4 5 -1z" fill="#ffcb1f"/>'}),{hp:100,atk:0,inv:0,kx:0,ky:0,combo:0,lastHit:-9,walk:0});G.P.arm=G.P.el.select('.arm').node();G.P.el.attr('class','ch');{const lr=G.P.el.selectAll('.legs rect').nodes();G.P.l1=lr[0];G.P.l2=lr[1]}G.P.wk='fist';G.P.uses=0;G.P.swing=0;G.fcx=G.P.x;G.fcy=G.P.y-60;
  const n=mission,nC=3+Math.min(n,3),nT=n>2?3:2;G.nC=nC;G.nT=nT;
- for(let i=0;i<nC;i++){const p=spot(320),k=pick(CRIT);mk('cage',p.x,p.y,cageArt(k),{k,hits:0});enemy(pick(['trapper','trapper','thug','hunter']),p.x+R(-90,90),p.y+R(40,90),'idle')}
- for(let i=0;i<nT;i++){const p=spot(360);mk('truck',p.x,p.y,truckArt,{hp:70,face:pick([1,-1])});enemy(pick(['trapper','hunter']),p.x+R(-120,120),p.y+R(50,100),'idle');if(n>1)enemy('thug',p.x+R(-120,120),p.y+R(50,100),'idle')}
- for(let i=0;i<Math.min(9,3+n);i++){const p=spot(240);mk('bush',p.x,p.y,bushArt(B.bush),{s:1.3});enemy(pick(['trapper','hunter','thug']),p.x,p.y-8,'hide')}
+ for(let i=0;i<nC;i++){const p=spot(320),k=pick(CRIT);mk('cage',p.x,p.y,cageArt(k),{k,hits:0});enemy(pick(['trapper','trapper','thug','hunter','muscle']),p.x+R(-90,90),p.y+R(40,90),'idle')}
+ for(let i=0;i<nT;i++){const p=spot(360);mk('truck',p.x,p.y,truckArt,{hp:70,face:pick([1,-1])});enemy(i?pick(['trapper','hunter']):'muscle',p.x+R(-120,120),p.y+R(50,100),'idle');if(n>1)enemy('thug',p.x+R(-120,120),p.y+R(50,100),'idle')}
+ for(let i=0;i<Math.min(9,3+n);i++){const p=spot(240);mk('bush',p.x,p.y,bushArt(B.bush),{s:1.3});enemy(pick(['trapper','hunter','thug','muscle']),p.x,p.y-8,'hide')}
  for(let i=0;i<34;i++){const p=spot(150);mk('bush',p.x,p.y,bushArt(B.bush),{s:R(.9,1.3)})}
  for(let i=0;i<12;i++){const p=spot(220);mk('tree',p.x,p.y,treeArt(B.tree),{s:R(.9,1.25)})}
  for(let i=0;i<16;i++){const p=spot(130);mk('rock',p.x,p.y,rockArt,{s:R(.6,1.1)})}
@@ -431,7 +439,7 @@ function free(o){o.open=1;o.el.html('<ellipse cy="-2" rx="50" ry="8" class="sh"/
  for(let i=0;i<6;i++)L.fx.append('rect').attr('x',o.x+R(-40,40)).attr('y',o.y-70).attr('width',5).attr('height',60).attr('fill','#2b2b2b').transition().duration(600).attr('x',o.x+R(-160,160)).attr('y',o.y+R(-160,20)).attr('transform',`rotate(${R(-80,80)} ${o.x} ${o.y})`).attr('opacity',0).remove();
  const a=mk('animal',o.x,o.y+4,useA(o.k),{k:o.k,s:.62,flee:1,hop:0});a.tx=o.x<WW/2?-200:WW+200;a.ty=o.y;G.ani.push(a);
  G.cages++;G.rage=Math.min(100,G.rage+25);rageUI();G.score+=200;txt(o.x,o.y-110,'FREE! +200','#7dff8a');beep(660,.12);setTimeout(()=>beep(990,.2),110);hud()}
-function reinforce(n){for(let i=0;i<n;i++){const side=Math.random()<.5,e=enemy(pick(['trapper','thug','hunter']),side?-60:WW+60,R(300,WH-200),'chase')}txt(G.P.x,G.P.y-170,'REINFORCEMENTS!','#ff7a1a',40)}
+function reinforce(n){for(let i=0;i<n;i++){const side=Math.random()<.5,e=enemy(pick(['trapper','thug','hunter','muscle']),side?-60:WW+60,R(300,WH-200),'chase')}txt(G.P.x,G.P.y-170,'REINFORCEMENTS!','#ff7a1a',40)}
 function ko(e){e.st='dead';G.score+=100;e.el.selectAll('.stars').remove();e.el.transition().duration(400).attr('transform',`translate(${e.x},${e.y}) rotate(${90*e.face}) scale(${e.s})`).transition().delay(1500).duration(600).attr('opacity',0).remove();hud();if(allDead()){G.clear=1;check()}}
 function shoot(e){noise(.12,3500,.45);const el=L.fx.append('circle').attr('r',7).attr('fill','#ffe14a').attr('stroke','#000').attr('stroke-width',2).node();G.bul.push({x:e.x+e.ax*40,y:e.y,vx:e.ax*330,vy:e.ay*330,t:2.6,el})}
 

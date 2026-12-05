@@ -306,7 +306,7 @@ svg text{font-family:Bangers,Impact,sans-serif;paint-order:stroke;stroke:#000;st
    <li><b>Spot:</b> tap a hat peeking over a bush before you walk into an ambush</li>
    <li><b>Finish:</b> when a poacher sees stars, get close and press the red button (or F). There are 15 different finishers</li>
    <li><b>Harry Bones:</b> the bald muscle-man. He takes far more hits and keeps swinging while you punch him. Double points</li>
-   <li><b>Kill count:</b> the other mode. Two minutes on the clock, poachers keep coming, most kills wins. Harry Bones counts as two</li>
+   <li><b>Kill count:</b> the other mode. Two minutes on the clock, poachers keep coming, most kills wins. Harry Bones counts as two, and every finisher gives a little health back</li>
    <li><b>Clock:</b> it stops when the last poacher dies, and pauses during finishers. A yellow arrow points to what is left</li>
    <li><b>Stampede:</b> when the orange meter fills, press the orange button (or R)</li>
   </ul>
@@ -410,6 +410,7 @@ function ann(t,speak){const a=$('#ann');a.textContent=t;a.classList.remove('on')
 /* ---------- world building ---------- */
 function mk(kind,x,y,html,p={}){const e={kind,x,y,s:1,face:1,...p};e.el=L.ent.append('g').html(html);e.node=e.el.node();place(e);G.E.push(e);return e}
 function place(e,dy=0){e.node.setAttribute('transform',`translate(${e.x.toFixed(1)},${(e.y+dy).toFixed(1)}) scale(${e.face*e.s},${e.s})`)}
+const pk=a=>{const k=pick(a);if(k!=='muscle')return k;let m=0,o=0;for(const e of G.en)e.type==='muscle'?m++:o++;return (m+1)*3<=o?k:'thug'};
 function enemy(type,x,y,st){const T=TY[type],boss=type==='boss',hp=boss?T.hp+60*mission:T.hp;
  const e=mk('enemy',x,y,person(T.o),{T,type,boss,hp,max:hp,st,tt:0,cd:R(.3,1),cc:3,kx:0,ky:0,walk:R(0,6),s:T.s||1,ang:R(0,6.28),ph:R(0,6)});
  e.arm=e.el.select('.arm').node();e.el.attr('class','ch');{const lr=e.el.selectAll('.legs rect').nodes();e.l1=lr[0];e.l2=lr[1]}if(T.tough){e.bar=e.el.append('g').html('<rect x="-23" y="-124" width="46" height="9" rx="3" fill="#111" stroke="none"/><rect class="hpf" x="-21" y="-122" width="42" height="5" fill="#d91e2e" stroke="none"/><g class="tag"><text y="-130" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="16" letter-spacing="1" fill="#fff" stroke="#111" stroke-width="3.5" paint-order="stroke">HARRY BONES</text></g>');e.tagN=e.bar.select('.tag').node()}if(T.ranged)e.laser=L.fx.append('line').attr('stroke','#ff2a2a').attr('stroke-width',3).attr('stroke-dasharray','8 6').attr('opacity',0);
@@ -427,9 +428,9 @@ function build(){setRate(1);const mr=Math.random;let sd=mode==='kills'?999331:mi
  const pts=[{x:WW/2,y:WH/2,d:420}],spot=d=>{for(let t=0;t<400;t++){const x=R(120,WW-120),y=R(200,WH-80);if(pts.every(p=>Math.hypot(p.x-x,p.y-y)>=Math.max(d,p.d))){pts.push({x,y,d});return{x,y}}}return{x:R(200,WW-200),y:R(300,WH-200)}};
  G.P=mk('player',WW/2,WH/2,person({shirt:'#c9a86a',pants:'#5d6b45',hat:'ranger',torso:'<path d="M6 -58 l3 5 5 1 -4 4 1 5 -5 -3 -5 3 1 -5 -4 -4 5 -1z" fill="#ffcb1f"/>'}),{hp:100,atk:0,inv:0,kx:0,ky:0,combo:0,lastHit:-9,walk:0});G.P.arm=G.P.el.select('.arm').node();G.P.el.attr('class','ch');{const lr=G.P.el.selectAll('.legs rect').nodes();G.P.l1=lr[0];G.P.l2=lr[1]}G.P.wk='fist';G.P.uses=0;G.P.swing=0;G.fcx=G.P.x;G.fcy=G.P.y-60;
  const n=mission,nC=km?0:3+Math.min(n,3),nT=km?0:n>2?3:2;G.nC=nC;G.nT=nT;
- for(let i=0;i<nC;i++){const p=spot(320),k=pick(CRIT);mk('cage',p.x,p.y,cageArt(k),{k,hits:0});enemy(pick(['trapper','trapper','thug','hunter','muscle']),p.x+R(-90,90),p.y+R(40,90),'idle')}
+ for(let i=0;i<nC;i++){const p=spot(320),k=pick(CRIT);mk('cage',p.x,p.y,cageArt(k),{k,hits:0});enemy(pk(['trapper','trapper','thug','hunter','muscle']),p.x+R(-90,90),p.y+R(40,90),'idle')}
  for(let i=0;i<nT;i++){const p=spot(360);mk('truck',p.x,p.y,truckArt,{hp:70,face:pick([1,-1])});enemy(i?pick(['trapper','hunter']):'muscle',p.x+R(-120,120),p.y+R(50,100),'idle');if(n>1)enemy('thug',p.x+R(-120,120),p.y+R(50,100),'idle')}
- for(let i=0;i<(km?0:Math.min(9,3+n));i++){const p=spot(240);mk('bush',p.x,p.y,bushArt(B.bush),{s:1.3});enemy(pick(['trapper','hunter','thug','muscle']),p.x,p.y-8,'hide')}
+ for(let i=0;i<(km?0:Math.min(9,3+n));i++){const p=spot(240);mk('bush',p.x,p.y,bushArt(B.bush),{s:1.3});enemy(pk(['trapper','hunter','thug','muscle']),p.x,p.y-8,'hide')}
  for(let i=0;i<34;i++){const p=spot(150);mk('bush',p.x,p.y,bushArt(B.bush),{s:R(.9,1.3)})}
  for(let i=0;i<12;i++){const p=spot(220);mk('tree',p.x,p.y,treeArt(B.tree),{s:R(.9,1.25)})}
  for(let i=0;i<16;i++){const p=spot(130);mk('rock',p.x,p.y,rockArt,{s:R(.6,1.1)})}
@@ -483,7 +484,7 @@ function free(o){o.open=1;o.el.html('<ellipse cy="-2" rx="50" ry="8" class="sh"/
  for(let i=0;i<6;i++)L.fx.append('rect').attr('x',o.x+R(-40,40)).attr('y',o.y-70).attr('width',5).attr('height',60).attr('fill','#2b2b2b').transition().duration(600).attr('x',o.x+R(-160,160)).attr('y',o.y+R(-160,20)).attr('transform',`rotate(${R(-80,80)} ${o.x} ${o.y})`).attr('opacity',0).remove();
  const a=mk('animal',o.x,o.y+4,useA(o.k),{k:o.k,s:.62,flee:1,hop:0});a.tx=o.x<WW/2?-200:WW+200;a.ty=o.y;G.ani.push(a);
  G.cages++;G.rage=Math.min(100,G.rage+25);rageUI();G.score+=200;txt(o.x,o.y-110,'FREE! +200','#7dff8a');beep(660,.12);setTimeout(()=>beep(990,.2),110);hud()}
-function reinforce(n){for(let i=0;i<n;i++){const side=Math.random()<.5,e=enemy(pick(['trapper','thug','hunter','muscle']),side?-60:WW+60,R(300,WH-200),'chase')}txt(G.P.x,G.P.y-170,'REINFORCEMENTS!','#ff7a1a',40)}
+function reinforce(n){for(let i=0;i<n;i++){const side=Math.random()<.5,e=enemy(pk(['trapper','thug','hunter','muscle']),side?-60:WW+60,R(300,WH-200),'chase')}txt(G.P.x,G.P.y-170,'REINFORCEMENTS!','#ff7a1a',40)}
 function ko(e){e.st='dead';G.kills+=e.type==='muscle'?2:1;G.score+=e.type==='muscle'?200:100;e.el.selectAll('.stars').remove();e.el.transition().duration(400).attr('transform',`translate(${e.x},${e.y}) rotate(${90*e.face}) scale(${e.s})`).transition().delay(1500).duration(600).attr('opacity',0).remove();hud();if(allDead()){G.clear=1;check()}}
 function shoot(e){noise(.12,3500,.45);const el=L.fx.append('circle').attr('r',7).attr('fill','#ffe14a').attr('stroke','#000').attr('stroke-width',2).node();G.bul.push({x:e.x+e.ax*40,y:e.y,vx:e.ax*330,vy:e.ay*330,t:2.6,el})}
 
@@ -634,7 +635,7 @@ function splat(x,y){L.decal.append('path').attr('transform',`translate(${x},${y}
 let deck=[];
 function finish(){const P=G.P;let best=null,bd=140;for(const e of G.en)if(e.st==='dazed'){const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;best=e}}if(!best)return;
  if(!deck.length)deck=d3.shuffle(d3.range(FIN.length));const e=best,g0=G,[name,fn,dur]=FIN[G.force!=null?G.force:deck.pop()];e.st='dead';e.el.selectAll('.stars').remove();e.node.style.filter='';if(e.laser)e.laser.attr('opacity',0);
- G.focus={x:e.x,y:e.y};G.cine=Math.max(e.boss?2.8:2.3,dur||0);G.fin++;G.streak++;G.kills+=e.type==='muscle'?2:1;const dbl=e.type==='muscle',pts=Math.round((e.boss?2000:dbl?1000:500)*(1+.5*(G.streak-1)));G.score+=pts;if(dbl)txt(e.x,e.y-200,'HARRY BONES! DOUBLE POINTS +'+pts,'#ffcb1f',34);ann(name+'!',1);flash();
+ G.focus={x:e.x,y:e.y};G.cine=Math.max(e.boss?2.8:2.3,dur||0);G.fin++;G.streak++;G.kills+=e.type==='muscle'?2:1;if(mode==='kills')P.hp=Math.min(100,P.hp+5);const dbl=e.type==='muscle',pts=Math.round((e.boss?2000:dbl?1000:500)*(1+.5*(G.streak-1)));G.score+=pts;if(dbl)txt(e.x,e.y-200,'HARRY BONES! DOUBLE POINTS +'+pts,'#ffcb1f',34);ann(name+'!',1);flash();
  if(G.streak>1)txt(P.x,P.y-170,`STREAK x${G.streak}  +${pts}`,'#ffcb1f',38);seen[name]=1;try{localStorage.setItem('hb-fin',JSON.stringify(seen))}catch(x){}
  G.rage=Math.min(100,G.rage+15);rageUI();if(Math.random()<.6)d3.timeout(()=>{if(G===g0)say(pick(LINES))},1400);fn(e);hud();if(allDead())G.clear=1;d3.timeout(()=>{if(G===g0)check()},G.cine*1000+150)}
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+Math.floor(s*10%10);
@@ -667,7 +668,7 @@ function killStep(dt){const P=G.P;if(G.time>=KT){G.time=KT;G.run=false;hold=fals
  G.sp-=dt;if(G.sp<=0){let alive=0;for(const e of G.en)if(e.st!=='dead')alive++;
   if(alive<Math.min(9,4+Math.floor(G.time/24))){G.sp=.6;const w=vw/zz,h=vh/zz;let x,y;
    for(let i=0;i<8;i++){const s=Math.random()*4|0;x=clamp(s===0?camX-90:s===1?camX+w+90:camX+R(0,w),60,WW-60);y=clamp(s===2?camY-40:s===3?camY+h+170:camY+R(0,h),200,WH-60);if(x<camX-40||x>camX+w+40||y<camY-20||y>camY+h+120)break}
-   enemy(Math.random()<.12?'muscle':pick(['trapper','trapper','thug','thug','hunter']),x,y,'chase')}else G.sp=.3}
+   enemy(pk(Math.random()<.12?['muscle']:['trapper','trapper','thug','thug','hunter']),x,y,'chase')}else G.sp=.3}
  if(G.time>=G.drop){G.drop+=20;G.nd++;const a=R(0,6.283),x=clamp(P.x+Math.cos(a)*220,80,WW-80),y=clamp(P.y+Math.sin(a)*160,220,WH-80);dropW(x,y);G.pick.push(mk('pickup',clamp(x+70,80,WW-80),y,medArt));txt(x,y-90,'SUPPLY DROP','#fff',30)}
  return false}
 function overK(t){over(t,`${G.fin} finishers · score ${G.score}`,'Play again',false);board('k',G.kills)}

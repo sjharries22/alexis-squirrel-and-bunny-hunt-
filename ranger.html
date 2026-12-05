@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#14110f">
 <title>Roger Storm: Eat Shit Poachers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: loud, pulpy, tongue-in-cheek; a grindhouse poster for animal lovers.
    IDEA: an arcade cabinet brawler where the wildlife gets even.
@@ -52,6 +52,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system
 .ov{position:fixed;inset:0;display:none;padding:18px;background:radial-gradient(circle at 50% 30%,#4a1016,#14110f 70%);overflow-y:auto}
 .ov.on{display:flex}
 .ov.dim{background:rgba(10,5,5,.78)}
+#title{background:#fff;color:#111;padding:0}#title.on{display:block}
+.cover{position:relative;flex:1 1 auto;min-width:0;min-height:100%;box-sizing:border-box;padding:calc(env(safe-area-inset-top) + 6vmin) 0 0 max(7vmin,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;text-transform:uppercase}
+.cover h1{font:700 clamp(84px,min(27vw,23vh),210px)/.84 'Barlow Condensed','Arial Narrow',Impact,sans-serif;color:#111;-webkit-text-stroke:0;text-shadow:none;transform:none;letter-spacing:0;margin:0}
+.cover .by{font-weight:700;font-size:clamp(27px,min(8.4vw,7vh),64px);line-height:1;margin:.3em 0 0;letter-spacing:.01em}
+.cover .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:max(22px,4vmin)}
+.cover .go{position:static;margin:0;border:0;border-radius:0;background:#111;color:#fff;font:700 clamp(26px,6.5vw,38px)/1 'Barlow Condensed','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:15px 26px 13px;min-height:60px;box-shadow:none}
+.cover .small{font-weight:600;font-size:clamp(15px,4vw,19px);line-height:1.25;letter-spacing:.04em;color:#555;margin:10px 7vmin 0 0}
+.cover .row .small{margin:0;color:#111}
+.cover details{margin:14px 7vmin 0 0;max-width:540px}
+.cover summary{font-weight:700;font-size:22px;letter-spacing:.03em;cursor:pointer;padding:6px 0}
+.cover details p,.cover details ul{font:500 15px/1.4 Fredoka,system-ui,sans-serif;text-transform:none;color:#222;margin:6px 0}
+.cover details ul{padding-left:20px}
+.cover .art{margin-top:auto;padding-top:14px;align-self:stretch;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.cover .a2{height:min(34vh,56vw);display:block}.cover .a1{height:min(17vh,28vw);display:block;margin-left:-4vmin}
+@media(min-aspect-ratio:1/1){.cover{padding-bottom:min(17vh,28vw)}.cover .art{position:absolute;left:0;right:0;bottom:0;padding-left:3vmin}.cover .a2{height:min(46vh,40vw)}.cover details,.cover .small{max-width:46vw}}
 .box{max-width:560px;text-align:center;margin:auto}
 @media(max-height:800px){.box ul,.box p{font-size:14px;margin:5px auto}.box .tag{font-size:19px;margin:8px 0 2px}}
 .go{position:sticky;bottom:6px}
@@ -276,22 +291,47 @@ svg text{font-family:Bangers,Impact,sans-serif;paint-order:stroke;stroke:#000;st
 <button class="btn" id="ram" aria-label="Stampede">STAM-<br>PEDE</button>
 <button class="btn" id="hit" aria-label="Hit">HIT</button>
 
-<div class="ov on" id="title"><div class="box">
- <h1>Roger Storm</h1>
- <p class="sub">Eat Shit Poachers</p>
- <p class="tag">The animals are safe. The poachers are not.</p>
- <p>You are Roger Storm, the last ranger on the reserve. A trafficking gang has moved in. Free the caged animals, wreck the trucks, and kill every poacher, boss included. Fastest time wins.</p>
- <ul>
-  <li><b>Move:</b> drag anywhere (or WASD / arrow keys)</li>
-  <li><b>Hit:</b> hold the yellow button (or Space)</li>
-  <li><b>Weapons:</b> walk over a crate: shovel, chainsaw, shotgun or bee bombs</li>
-  <li><b>Spot:</b> tap a hat peeking over a bush before you walk into an ambush</li>
-  <li><b>Finish:</b> when a poacher sees stars, get close and press the red button (or F). There are 15 different finishers</li>
-  <li><b>Clock:</b> it stops when the last poacher dies, and pauses during finishers. A yellow arrow points to what is left</li>
-  <li><b>Stampede:</b> when the orange meter fills, press the orange button (or R)</li>
- </ul>
- <span class="warn">Cartoon blood and gore. For grown-ups. No animal is ever hurt.</span><br>
- <p id="disc"></p><p class="best" id="best"></p><button class="go" id="start">Start mission</button>
+<div class="ov on" id="title"><div class="cover">
+ <h1>Roger<br>Storm</h1>
+ <p class="by">Eat Shit Poachers</p>
+ <div class="row"><button class="go" id="start">Start mission</button><span class="small" id="best"></span></div>
+ <details><summary>How to play</summary>
+  <p>You are Roger Storm, the last ranger on the reserve. Free the caged animals, wreck the trucks, and kill every poacher, boss included. Fastest time wins.</p>
+  <ul>
+   <li><b>Move:</b> drag anywhere (or WASD / arrow keys)</li>
+   <li><b>Hit:</b> hold the yellow button (or Space)</li>
+   <li><b>Weapons:</b> walk over a crate: shovel, chainsaw, shotgun or bee bombs</li>
+   <li><b>Spot:</b> tap a hat peeking over a bush before you walk into an ambush</li>
+   <li><b>Finish:</b> when a poacher sees stars, get close and press the red button (or F). There are 15 different finishers</li>
+   <li><b>Clock:</b> it stops when the last poacher dies, and pauses during finishers. A yellow arrow points to what is left</li>
+   <li><b>Stampede:</b> when the orange meter fills, press the orange button (or R)</li>
+  </ul>
+ </details>
+ <p class="small">Cartoon blood and gore. For grown-ups. No animal is ever hurt. <span id="disc"></span></p>
+ <div class="art" aria-hidden="true">
+  <svg class="a1" viewBox="0 0 260 150"><g stroke="#1a1410" stroke-width="4" stroke-linejoin="round">
+   <g transform="translate(74,20) rotate(-24)"><path d="M-15 0 A15 15 0 0 1 15 0Z" fill="#7a2a22"/><rect x="-25" y="-4" width="17" height="6" rx="3" fill="#7a2a22"/></g>
+   <rect x="168" y="126" width="66" height="18" rx="9" fill="#3b4a6b"/><rect x="224" y="116" width="20" height="30" rx="7" fill="#1d1d22"/><rect x="160" y="84" width="22" height="58" rx="10" fill="#3b4a6b"/>
+   <rect x="66" y="62" width="118" height="46" rx="21" fill="#b3312b" transform="rotate(-6 125 85)"/>
+   <rect x="74" y="86" width="17" height="54" rx="8" fill="#b3312b"/><circle cx="82" cy="138" r="9" fill="#e2b48c"/>
+   <circle cx="50" cy="62" r="25" fill="#e2b48c"/><path d="M29 74 Q46 97 71 78 L73 64 Q50 84 27 66Z" fill="#5a3a22"/>
+   <circle cx="38" cy="55" r="7.5" fill="#fff" stroke-width="2.5"/></g>
+   <circle cx="36" cy="55" r="3" fill="#111"/><ellipse cx="33" cy="72" rx="4.5" ry="5.5" fill="#4a1414"/><path d="M30 44 l14 -4" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+   <path d="M104 26 q7 11 0 16 q-7 -5 0 -16zM128 14 q6 9 0 13 q-6 -4 0 -13z" fill="#8fd0ee" stroke="#1a1410" stroke-width="2"/></svg>
+  <svg class="a2" viewBox="0 0 360 300"><g stroke="#1a1410" stroke-width="4" stroke-linejoin="round">
+   <path d="M190 150 C210 100 310 92 420 112 L420 320 L205 320 C182 268 178 200 190 150Z" fill="#6b6470"/>
+   <rect x="215" y="232" width="64" height="90" rx="22" fill="#5a5360"/>
+   <path d="M232 186 L32 156 L52 272Z" fill="#e98fa0"/><path d="M232 186 L150 174 L162 234Z" fill="#a9485c" stroke="none"/>
+   <path d="M40 158 L47 188 L58 161ZM70 163 L77 186 L87 165Z" fill="#f4f1e6"/>
+   <path d="M246 186 C205 232 152 262 112 268 C84 292 46 288 42 266 C40 248 70 244 96 240 C150 228 192 206 226 184Z" fill="#7b7381"/>
+   <path d="M52 258 L60 212 L75 252ZM84 248 L91 220 L103 244Z" fill="#f4f1e6"/>
+   <ellipse cx="230" cy="96" rx="10" ry="13" fill="#5a5360"/>
+   <path d="M256 122 C208 86 150 94 112 118 C72 96 22 108 18 140 C16 162 52 170 92 166 C140 172 190 180 240 194Z" fill="#6b6470"/>
+   <circle cx="196" cy="104" r="12" fill="#6b6470"/></g>
+   <circle cx="193" cy="105" r="4.5" fill="#111"/><path d="M182 96 l18 6" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+   <ellipse cx="42" cy="126" rx="9" ry="5" fill="#4d4753"/><path d="M130 124 Q160 110 190 122" stroke="#fff" stroke-width="4" fill="none" opacity=".22" stroke-linecap="round"/>
+   <path d="M300 140 Q340 130 380 140" stroke="#fff" stroke-width="5" fill="none" opacity=".18" stroke-linecap="round"/></svg>
+ </div>
 </div></div>
 <div class="ov dim" id="end"><div class="box"><h2 id="endT"></h2><div id="tm"><div id="tmBig"></div><p id="tmMsg"></p><div id="tmRow"><input id="nm" maxlength="12" placeholder="Your name" autocomplete="off" aria-label="Your name"><button id="nmB">Save time</button></div><div id="lbT"></div><ol id="lb"></ol></div><p id="endS"></p><button class="go" id="endB"></button></div></div>
 

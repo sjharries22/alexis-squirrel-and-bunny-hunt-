@@ -323,7 +323,7 @@ svg text{font-family:Bangers,Impact,sans-serif;paint-order:stroke;stroke:#000;st
    <li><b>Knockdowns:</b> power hits, spins, dashes and kicks send a poacher flying into his friends</li>
    <li><b>Lives:</b> three each run</li>
    <li><b>Bosses:</b> Chad Cashwell, the money man, throws cash and calls his interns. Brody Bytes, the app guy, sends drones and pivots behind you. Later missions bring beaten bosses back part-way through as sub-bosses</li>
-   <li><b>Combos:</b> keep hitting to build a hit chain. Every third hit is a power hit, every sixth a spin attack that hits all round. Double-tap the yellow button (or press E) to dash through them</li>
+   <li><b>Combos:</b> keep hitting to build a hit chain. Roger leaps to the next poacher within reach, the way you push the stick, and the longer the chain the further he leaps. Hit a poacher as he winds up and it is a counter. Every third hit is a power hit, every sixth a spin attack that hits all round. Double-tap the yellow button (or press E) to dash through them</li>
    <li><b>Harry Bones:</b> the bald muscle-man. He takes far more hits and keeps swinging while you punch him. Double points</li>
    <li><b>Kill count:</b> the other mode. Two minutes on the clock, poachers keep coming, most kills wins. Harry Bones counts as two, and every finisher gives a little health back</li>
    <li><b>Clock:</b> it stops when the last poacher dies, and pauses during finishers. A yellow arrow points to what is left</li>
@@ -519,6 +519,14 @@ function objHit(d,r){const P=G.P;let hit=0;for(const o of G.E){const dx=o.x-P.x,
   if(o.kind==='barrel'&&dx*P.face>-18&&Math.abs(dx)<r+10&&Math.abs(dy)<55){hit=1;roll(o,P.face)}
   if(o.kind==='cage'&&!o.open&&Math.abs(dx)<r+11&&Math.abs(dy)<60){o.hits+=d>20?2:1;hit=1;if(o.hits>=3)free(o);else txt(o.x,o.y-100,'CLANG!','#fff',32)}}return hit}
 function melee(d,r,kb,all,kd){const P=G.P,saw=W[P.wk].saw;let hit=0;for(const e of G.en){if(e.st==='dead'||e.st==='dazed')continue;const dx=e.x-P.x,dy=e.y-P.y;if((all||dx*P.face>-18)&&Math.abs(dx)<r+(e.boss?24:0)&&Math.abs(dy)<52){damage(e,d,(all?(dx>=0?1:-1):P.face)*kb,kd);hit=1;if(!saw){burst(e.x-P.face*8,e.y-62*e.s,d>30?1.15:.65,d>30?'#ffe14a':'#fff');chain()}else if(G.t-(G.sawT||0)>.3){G.sawT=G.t;chain()}}}return objHit(d,r)||hit}
+function flow(w){const P=G.P,ix=G.ix||0,iy=G.iy||0,im=Math.hypot(ix,iy),rng=260+Math.min(G.hits,20)*8;let best=null,bs=1e9;
+ for(const e of G.en){if(e.st==='dead'||e.st==='dazed'||e.st==='hide')continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy*1.2)||1;if(d>rng)continue;let s=d;
+  if(im>.3){const c=(dx*ix+dy*iy)/(Math.hypot(dx,dy)||1)/im;if(c<.2)continue;s*=1.7-c}else if(dx*P.face<0)s*=1.6;
+  if(e.st==='wind'||e.st==='aim')s*=.55;if(e.st==='down')s*=1.8;if(s<bs){bs=s;best=e}}
+ if(!best)return null;const dx=best.x-P.x,dy=best.y-P.y,sd=dx>0?1:dx<0?-1:P.face;
+ if(Math.abs(dx)>w.r-14||Math.abs(dy)>40){const x0=P.x,y0=P.y;P.x=clamp(best.x-sd*Math.min(w.r*.6,72),40,WW-40);P.y=clamp(best.y,130,WH-30);
+  if(Math.hypot(P.x-x0,P.y-y0)>60){for(let i=0;i<3;i++)L.fx.append('line').attr('x1',x0).attr('y1',y0-25-i*22).attr('x2',P.x).attr('y2',P.y-25-i*22).attr('stroke','#fff').attr('stroke-width',5).attr('stroke-linecap','round').attr('opacity',.6).transition().duration(200).attr('opacity',0).remove();noise(.05,3200,.25);dust(x0,y0,4);P.inv=Math.max(P.inv,.12);G.leaps=(G.leaps||0)+1}}
+ P.face=sd;return best}
 function attack(){const P=G.P,w=W[P.wk];if(P.atk>0||P.hp<=0)return;P.atk=w.cd;P.swing=.14;
  if(P.z>12){if(P.kicked)return;P.kicked=1;P.kickT=.3;P.dashT=.2;P.atk=.3;let hit=0;for(const e of G.en){if(e.st==='dead'||e.st==='dazed')continue;const dx=(e.x-P.x)*P.face,dy=Math.abs(e.y-P.y);if(dx>-20&&dx<230&&dy<60){damage(e,22,P.face*2,1);burst(e.x,e.y-70*e.s,1.2);chain();hit=1}}
   noise(.08,hit?600:2400,hit?.8:.2);if(hit){G.shake=10;G.freeze=.05;txt(P.x+P.face*100,P.y-150,'FLYING KICK!','#fff',40)}return}
@@ -531,7 +539,9 @@ function attack(){const P=G.P,w=W[P.wk];if(P.atk>0||P.hp<=0)return;P.atk=w.cd;P.
  if(w.bee){const tx=clamp(P.x+P.face*270,60,WW-60),ty=P.y,x0=P.x,y0=P.y-60,j=L.fx.append('g').html('<rect x="-9" y="-12" width="18" height="22" rx="5" fill="#ffcb1f" stroke="#000" stroke-width="2.5"/><path d="M-9 -4 h18 M-9 3 h18" stroke="#111" stroke-width="3"/>');noise(.06,2500,.2);
   j.transition().duration(480).ease(d3.easeLinear).attrTween('transform',()=>u=>`translate(${x0+(tx-x0)*u},${y0+(ty-y0)*u-170*Math.sin(Math.PI*u)}) rotate(${u*540})`).on('end',()=>{j.remove();noise(.15,2500,.5);const g=L.fx.append('g'),dots=d3.range(18).map(()=>g.append('circle').attr('r',5).attr('fill','#ffcb1f').attr('stroke','#111').attr('stroke-width',2).node());G.zones.push({x:tx,y:ty,t:4.5,tick:0,g,dots})});
   useUp();return}
- P.combo=G.t-P.lastHit<.7?P.combo+1:1;P.lastHit=G.t;const spin=!w.saw&&P.combo%6===0,big=!w.saw&&!spin&&P.combo%3===0,hit=melee(w.d+(spin?14:big?10:0),w.r+(spin?26:0),(w.kb||1)*(spin?1.5:1),spin,spin||big);
+ const tg=w.saw?null:flow(w),ctr=!!tg&&(tg.st==='wind'||tg.st==='aim')&&!tg.boss&&!tg.T.tough;
+ P.combo=G.t-P.lastHit<.7?P.combo+1:1;P.lastHit=G.t;const spin=!w.saw&&P.combo%6===0,big=!w.saw&&!spin&&P.combo%3===0,hit=melee(w.d+(spin?14:big?10:0)+(ctr?8:0),w.r+(spin?26:0),(w.kb||1)*(spin?1.5:1),spin,spin||big||ctr);
+ if(ctr&&hit){txt(tg.x,tg.y-150,'COUNTER!','#7dd3fc',44);G.freeze=.06;G.shake=Math.max(G.shake,8);chain()}
  if(!w.saw)arc(P,w.r,spin||big?'#ffe14a':'#fff');if(spin){ring(P.x,P.y,w.r+70);if(hit){G.shake=10;txt(P.x,P.y-150,'SPIN ATTACK!','#ffe14a',40)}}
  if(hit){if(w.saw){noise(.07,400,.5);G.shake=Math.max(G.shake,4)}else{noise(.09,big?500:1000,.7);if(big){G.shake=8;G.freeze=.05;txt(P.x+P.face*60,P.y-110,pick(['POW!','WHAM!','CRUNCH!','BONK!']),'#fff',48)}}
   G.rage=Math.min(100,G.rage+(w.saw?1:4));rageUI();useUp()}else noise(.05,w.saw?500:2500,.15)}
@@ -855,7 +865,7 @@ function step(dt){if(G.freeze>0){G.freeze-=dt;return}G.t+=dt;
  for(let i=G.parts.length-1;i>=0;i--){const p=G.parts[i];p.vz-=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.z<=0){decal(p.x,p.y,p.r*1.7,p.r*.8);p.el.remove();G.parts.splice(i,1)}else{p.el.setAttribute('cx',p.x);p.el.setAttribute('cy',p.y-p.z)}}
  G.shake*=.88;if(G.cine>0){G.cine-=dt;return}if(!G.run)return;if(!G.clear)G.time+=dt;if(G.hits&&(G.ht-=dt)<=0)unchain();if(mode==='kills'&&killStep(dt))return;
  const P=G.P;let mx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),my=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
- if(joy&&joy.moved){mx=clamp((joy.x-joy.x0)/50,-1,1);my=clamp((joy.y-joy.y0)/50,-1,1)}const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}
+ if(joy&&joy.moved){mx=clamp((joy.x-joy.x0)/50,-1,1);my=clamp((joy.y-joy.y0)/50,-1,1)}const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}G.ix=mx;G.iy=my;
  P.x=clamp(P.x+(mx*240+P.kx)*dt,40,WW-40);P.y=clamp(P.y+(my*200+P.ky)*dt,130,WH-30);P.kx*=.86;P.ky*=.86;if(Math.abs(mx)>.15)P.face=mx>0?1:-1;P.walk+=m>.1?dt*12:0;P.atk-=dt;P.inv-=dt;P.swing-=dt;if(want.jmp){want.jmp=0;if(!(P.z>0)&&P.hp>0){P.vz=640;P.z=.1;P.kicked=0;noise(.05,900,.2);dust(P.x,P.y,3)}}if(P.z>0){P.z+=P.vz*dt;P.vz-=1900*dt;if(P.z<=0){P.z=0;P.vz=0;dust(P.x,P.y,4)}}P.kickT=(P.kickT||0)-dt;P.dcd=(P.dcd||0)-dt;if(P.dashT>0){P.dashT-=dt;P.x=clamp(P.x+P.face*1300*dt,40,WW-40)}
  if(want.dash){want.dash=0;dash()}if(want.hit||hold||keys[' ']){want.hit=0;attack()}if(want.ram){want.ram=0;stampede()}if(want.fin){want.fin=0;finish();if(G.cine>0)return}
  for(let i=G.zones.length-1;i>=0;i--){const zn=G.zones[i];zn.t-=dt;zn.tick-=dt;zn.dots.forEach((n,j)=>{const a=G.t*(5+j%4)+j*2,r=40+((j*37)%110);n.setAttribute('cx',zn.x+Math.cos(a)*r);n.setAttribute('cy',zn.y-40+Math.sin(a*1.3)*r*.5)});
@@ -930,7 +940,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
 const go=m=>{mode=m;actx();$('#title').classList.remove('on');$('#hud').classList.add('on');build()};$('#start').onclick=()=>go('mission');$('#startK').onclick=()=>go('kills');
 $('#endM').onclick=()=>{if(G&&G.save)G.save();if(G)G.keep=false;mission=1;$('#end').classList.remove('on');$('#hud').classList.remove('on');document.body.classList.remove('play');$('#title').classList.add('on');bests()};
 const _b=build;build=function(){_b();document.body.classList.add('play');ann(mode==='kills'?'KILL COUNT':'MISSION '+mission,0);if(mission===1||mode==='kills')setTimeout(()=>ann('EAT SHIT, POACHERS!',1),1500)};
-if(location.hash==='#test')window.T={get G(){return G},bossIn,cash,drone,pivot,interns,TY,roll,explode,blow,fire,lob,FINR,dash,chain,attack,get mode(){return mode},overK,KT,hurt,win,check,fmt,finish,damage,FIN,hud,setW,stampede,rageUI,enemy};
+if(location.hash==='#test')window.T={get G(){return G},flow,bossIn,cash,drone,pivot,interns,TY,roll,explode,blow,fire,lob,FINR,dash,chain,attack,get mode(){return mode},overK,KT,hurt,win,check,fmt,finish,damage,FIN,hud,setW,stampede,rageUI,enemy};
 $('#disc').textContent='Finishers discovered: '+nSeen();bests();
 resize();requestAnimationFrame(frame);
 }

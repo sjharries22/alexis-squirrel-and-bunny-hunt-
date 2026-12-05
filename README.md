@@ -10,7 +10,7 @@ A seek-and-find game for phone and iPad, built with HTML and d3.js. Open `index.
 - Goofy extras: toots, silly speech bubbles, a mystery poop with real poop facts, and a sun that pulls faces
 - Two levels: Little explorer (easier) and Big explorer (harder)
 
-## Roger Storm: Eat Shit Poachers
+## Roger Storm: Eat Shit, Poachers
 
 A separate game for grown-ups (cartoon blood and gore). Open `ranger.html` in a browser.
 
@@ -18,5 +18,5 @@ A separate game for grown-ups (cartoon blood and gore). Open `ranger.html` in a 
 - Race the clock: fastest time wins, with the five best times per mission saved on the device
 - Weapons from crates: shovel, chainsaw, shotgun, bee bombs
 - 15 animal finishers with a close-up camera and slow motion, a stampede move, and finisher streaks for bonus score
-- A bald, very muscular poacher in a blazer is worth double points
+- A bald, very muscular poacher in a blazer takes far more hits, cannot be held still by punching, and is worth double points
 - No animal is ever hurt

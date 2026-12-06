@@ -21,7 +21,7 @@ Eight scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `spear`, `sta
 
 | Script | Covers |
 |---|---|
-| `call-ins.js` | Every animal call-in finisher runs to the end |
+| `call-ins.js` | Every animal call-in finisher runs to the end, including the two-grizzly finisher (GRIZZLY CATCH) |
 | `roger-finishers.js` | Roger's own finishers for fists, shovel, guns, chainsaw |
 | `hand-weapons.js` | Bat, pickaxe, machete, whip: damage, reach, and their finishers |
 | `whip.js` | Whip finisher (head hits the screen), from both sides |
@@ -40,7 +40,7 @@ Eight scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `spear`, `sta
 | `daily.js` | Daily hunt: today's twist on the title and in the run, two-minute clock, day streak |
 | `bounty.js` | Bounties: progress, unlocks, starting weapon and outfit |
 | `env-odds.js` | How often a finisher uses nearby scenery (30%, or 15% if the same kind as last time) |
-| `chain.js` | Finisher chains: Roger goes straight from one finisher into the next dizzy poacher in reach; a dizzy poacher too far away is left alone |
+| `chain.js` | Finisher chains: Roger goes straight from one finisher into the next dizzy poacher in reach (also when the chain starts with the grizzly finisher); a dizzy poacher too far away is left alone |
 | `combos.js` | Smoother movement (speeding up and slowing down), the glide on leaps, counters (perfect, double), hits on the beat versus mashing, style, a press during the cooldown still landing |
 | `camera.js` | Close-up frames of long finishers: `node camera.js <device> <tag>` |
 

@@ -1,0 +1,44 @@
+# Tests for ranger.html
+
+These scripts open `ranger.html` in a headless browser (a browser with no window), play parts of the game through its test mode (`ranger.html#test`), print what happened, and save screenshots to `tests/out/`.
+
+They do not touch `index.html`.
+
+## Running
+
+```sh
+cd tests
+npm install        # fetches d3, the one library the game loads
+sh run-all.sh      # runs everything; each line should end "errors: []"
+node whip.js       # or run one on its own to see its full output
+```
+
+Playwright (the tool that drives the browser) must already be installed. It is in Claude Code cloud sessions. Elsewhere: `npm install playwright && npx playwright install chromium`.
+
+Seven scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `stampede`, `tree`, `whip`) take an optional device name as the first argument, for example `node tree.js "iPad Pro 11 landscape"`. Their default is `iPhone 13 landscape`.
+
+## What each one covers
+
+| Script | Covers |
+|---|---|
+| `call-ins.js` | Every animal call-in finisher runs to the end |
+| `roger-finishers.js` | Roger's own finishers for fists, shovel, guns, chainsaw |
+| `hand-weapons.js` | Bat, pickaxe, machete, whip: damage, reach, and their finishers |
+| `whip.js` | Whip finisher (head hits the screen), from both sides |
+| `tree.js` | Tree finisher (impaled on a branch); second argument `K` uses kill-count mode's trees |
+| `fire-ants.js` | Fire ant finisher on three poacher types |
+| `scenery-kills.js` | All six scenery kills; first argument can be a list such as `tree,rock` |
+| `quick-finishes.js` | Quick finishes during a hit chain, and when they apply |
+| `razor-hat.js` | Razor hat super move |
+| `stampede.js` | Stampede super move, including an empty screen |
+| `harder-rules.js` | The 6-hits-in-a-row rule, meter fill rate, gun drop rate |
+| `combat.js` | Jumping, knockdowns, barrels, guns, dynamite, losing a life |
+| `flow.js` | Hit chains: Roger leaping from one poacher to the next |
+| `gangs.js` | Poacher gangs taking turns, free finish every 20 hits |
+| `camera.js` | Close-up frames of long finishers: `node camera.js <device> <tag>` |
+
+`sheet.py`, `sheet2.py` and `sheet3.py` join screenshots into one picture for a quick look. Run them from `tests/out/`; they need the Python library Pillow.
+
+## Limits
+
+These catch page errors and wrong game state. They do not check sound, a real phone, or whether something looks right: that still needs a person, or someone reading the screenshots.

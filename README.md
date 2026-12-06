@@ -18,7 +18,7 @@ A separate game for grown-ups (cartoon blood and gore). Open `ranger.html` in a 
 - Race the clock: fastest time wins, with the five best times per mission saved on the device
 - Kill count mode: two minutes, poachers keep coming, most kills wins (Harry Bones counts as two)
 - Weapons from crates: shovel, chainsaw, shotgun, machine gun
-- 26 finishers with a close-up camera and slow motion: 16 animal call-ins plus 10 of Roger's own, chosen by the weapon in his hand
+- 29 finishers with a close-up camera and slow motion: 15 animal call-ins, a mob of hungry diners with forks and cleavers, plus 13 of Roger's own (four for the machine gun alone), chosen by the weapon in his hand
 - Brawler and run-and-gun moves: three lives, a jump that clears bullets and blasts, a flying kick, knockdowns that send a poacher flying into his friends, red barrels that roll and blow up, and a poacher who throws dynamite
 - The trafficking side of the trade: a black-market dealer who throws crates, a crooked customs officer who hits with a clipboard, and a smuggler captain who swings an anchor
 - Bosses and sub-bosses: Chad Cashwell, a finance bro who throws cash and calls his interns, and Brody Bytes, a tech bro who sends drones and pivots behind you; bosses already beaten come back part-way through later missions as sub-bosses

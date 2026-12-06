@@ -39,6 +39,7 @@ Eight scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `spear`, `sta
 | `waves.js` | Waves mode: waves growing, health back, upgrade pick every 3rd wave, boss on wave 5, end screen |
 | `daily.js` | Daily hunt: today's twist on the title and in the run, two-minute clock, day streak |
 | `bounty.js` | Bounties: progress, unlocks, starting weapon and outfit |
+| `env-odds.js` | How often a finisher uses nearby scenery (30%, or 15% if the same kind as last time) |
 | `combos.js` | Smoother movement (speeding up and slowing down), the glide on leaps, counters (perfect, double), hits on the beat versus mashing, style, a press during the cooldown still landing |
 | `camera.js` | Close-up frames of long finishers: `node camera.js <device> <tag>` |
 

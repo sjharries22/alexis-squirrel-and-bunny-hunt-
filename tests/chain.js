@@ -10,7 +10,8 @@ const fails=[];
 // three close: all finished in one chain (a finisher can also take out a dizzy bystander), none left to wake up
 // one too far: no chain, the far one's dizzy time runs out
 // 'grizzly first': the chain starts with the two-grizzly finisher, whose bears walk across the next poachers
-for(const [label,offs,want,fn] of [['three close',[[70,0],[-120,30],[180,-30]],3],['one too far',[[70,0],[700,0]],1],['grizzly first',[[70,0],[-120,30],[180,-30]],3,'GRIZZLY CATCH']]){
+// 'selfie first': the chain starts with the gorilla selfie finisher, whose camera view covers the screen for a few seconds
+for(const [label,offs,want,fn] of [['three close',[[70,0],[-120,30],[180,-30]],3],['one too far',[[70,0],[700,0]],1],['grizzly first',[[70,0],[-120,30],[180,-30]],3,'GRIZZLY CATCH'],['selfie first',[[70,0],[-120,30],[180,-30]],3,'TROPHY SELFIE']]){
  await p.evaluate(([offs,fn])=>{const G=T.G,P=G.P;P.hp=100;P.inv=0;for(const o of G.en)if(o.st!=='dead'){o.x=150;o.y=1850;o.st='idle'}
   P.x=1200;P.y=900;P.face=1;T.setW('fist');window._es=offs.map(([dx,dy])=>{const e=T.enemy('trapper',P.x+dx,P.y+dy,'chase');T.damage(e,99999,1);e.kx=0;return e});G.hits=0;G.fin0=G.fin;if(fn)G.force=T.FIN.findIndex(f=>f[0]===fn);T.finish();G.force=null},[offs,fn]);
  let shot=0;const t0=Date.now();while(Date.now()-t0<20000){await p.waitForTimeout(500);if(shot<24)await p.screenshot({path:D+'chain-'+label.replace(/ /g,'-')+'-'+(shot++)+'.png'})}

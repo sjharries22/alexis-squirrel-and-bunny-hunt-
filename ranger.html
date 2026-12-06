@@ -424,7 +424,7 @@ svg text{font-family:Bangers,Impact,sans-serif;paint-order:stroke;stroke:#000;st
    <li><b>Hit:</b> hold the yellow button (or Space)</li>
    <li><b>Weapons:</b> walk over a crate: shovel, bat, pickaxe, machete, whip, spear, chainsaw, shotgun or machine gun</li>
    <li><b>Spot:</b> tap a hat peeking over a bush before you walk into an ambush</li>
-   <li><b>Finish:</b> when a poacher sees stars, get close and press the red button (or F). Roger has his own finishers for fists and for each weapon, and calls in animals for the rest: 36 in all, plus 6 <b>scenery kills</b> when a tree, rock, bush, barrel, truck or locked cage is close by. The camera moves in close for each one. <b>Finishers have to be earned:</b> an ordinary poacher only sees stars if the blow that drops him is at least your 6th hit in a row (the hit counter turns red); otherwise he just dies. Bosses and Harry Bones always see stars. While a hit chain is running and other poachers are still fighting, the red button does a <b>quick finish</b> instead (about a second, the fight does not stop); the long ones are kept for the last poacher standing, for Harry Bones and for bosses. <b>Finisher chains:</b> when a finisher ends and another poacher close by is still seeing stars, Roger leaps straight into a finisher on him, with no extra press. Line up several dizzy poachers to chain them all</li>
+   <li><b>Finish:</b> when a poacher sees stars, get close and press the red button (or F). Roger has his own finishers for fists and for each weapon, and calls in animals for the rest: 37 in all, plus 6 <b>scenery kills</b> when a tree, rock, bush, barrel, truck or locked cage is close by. The camera moves in close for each one. <b>Finishers have to be earned:</b> an ordinary poacher only sees stars if the blow that drops him is at least your 6th hit in a row (the hit counter turns red); otherwise he just dies. Bosses and Harry Bones always see stars. While a hit chain is running and other poachers are still fighting, the red button does a <b>quick finish</b> instead (about a second, the fight does not stop); the long ones are kept for the last poacher standing, for Harry Bones and for bosses. <b>Finisher chains:</b> when a finisher ends and another poacher close by is still seeing stars, Roger leaps straight into a finisher on him, with no extra press. Line up several dizzy poachers to chain them all</li>
    <li><b>Jump:</b> the blue button (or C). A jump clears bullets, blades and blasts; hit while in the air for a flying kick</li>
    <li><b>Guns and barrels:</b> crates can hold a machine gun. Red barrels blow up when hit or shot, and take poachers with them</li>
    <li><b>Knockdowns:</b> power hits, spins, dashes and kicks send a poacher flying into his friends</li>
@@ -1198,7 +1198,38 @@ const FIN=[
       for(let i=0;i<3;i++){const bx=mx+R(-160,160),by=C.y+R(-30,50),r0=R(0,180);L.fx.append('path').attr('d','M-9 0H9').attr('stroke','#f4f1e6').attr('stroke-width',5).attr('stroke-linecap','round')
         .transition().duration(460).ease(d3.easeLinear).attrTween('transform',()=>u=>`translate(${mx+(bx-mx)*u},${my+(by-my)*u-110*Math.sin(Math.PI*u)}) rotate(${r0+u*600})`).on('end',function(){d3.select(this).remove();if(ok())bone(bx,by)})}
       d3.timeout(()=>{if(!ok())return;burp();txt(C.cx,C.y-170,'BUUURP!','#fff',42);const O=B[(NT+1)%2];txt(O.cx,O.y-165,pick(['HEY! MY TURN!','GRRR...','SHARE!']),'#ffe14a',26)},450)})},TC);
-  d3.timeout(()=>{if(!ok()){B.forEach(o=>o.g.remove());if(H)H.remove();return}B.forEach((o,i)=>{o.f=d;arms(o,-15,-5,200);const xa=o.cx;o.g.transition().delay(i*90).duration(950).ease(d3.easeQuadIn).attrTween('transform',()=>u=>{o.cx=xa+d*900*u;o.hop=Math.abs(Math.sin(u*12))*9;return tf(o)}).remove()})},TC+1000)},6.6]];
+  d3.timeout(()=>{if(!ok()){B.forEach(o=>o.g.remove());if(H)H.remove();return}B.forEach((o,i)=>{o.f=d;arms(o,-15,-5,200);const xa=o.cx;o.g.transition().delay(i*90).duration(950).ease(d3.easeQuadIn).attrTween('transform',()=>u=>{o.cx=xa+d*900*u;o.hop=Math.abs(Math.sin(u*12))*9;return tf(o)}).remove()})},TC+1000)},6.6],
+ ['TROPHY SELFIE',e=>{call('HEY, GORILLA!');const g0=G,ok=()=>G===g0,d=G.P.x<e.x?1:-1,s=e.s,f0=e.face,S=1.05,gy=e.y+6,fx=-d,
+   g=L.fx.append('g').attr('class','ch'),gb=g.append('g').attr('transform','translate(-50,-95)').node();
+   for(const c of document.querySelector('#s-gorilla').children)gb.appendChild(c.cloneNode(true));
+   d3.select(gb).selectAll('path').filter(function(){return(this.getAttribute('d')||'').startsWith('M80 40')}).remove();
+   const Hg=L.fx.append('g'),arm=L.fx.append('g').html(`<line stroke="#0c0c0e" stroke-width="${(36*S/2.3+4).toFixed(1)}" stroke-linecap="round"/><line stroke="#26262b" stroke-width="${(30*S/2.3+3).toFixed(1)}" stroke-linecap="round"/><circle r="${(21*S/2.3+3).toFixed(1)}" fill="#33333a" stroke="#0c0c0e" stroke-width="3"/>`),ln=arm.selectAll('line').nodes(),hc=arm.select('circle').node(),
+    st={cx:e.x+d*(62+800),hop:0,hx:0,hy:0,hr:0,reach:0},gx=e.x+d*62;let H=null,HH='';const tw=(ms,ea,fn,end)=>{const t0=performance.now(),tm=d3.timer(()=>{if(!ok()){tm.stop();return}const u=Math.min(1,(performance.now()-t0)/ms);fn(ea(u));if(u>=1){tm.stop();if(end)end()}})};
+   const draw=()=>{const y=gy-st.hop,sx=st.cx+fx*26*S,sy=y-49*S;let ax=st.cx+fx*34*S,ay=y-6;if(st.reach){ax+=(st.hx-ax)*st.reach;ay+=(st.hy-ay)*st.reach}
+     g.attr('transform',`translate(${st.cx.toFixed(1)},${y.toFixed(1)}) scale(${fx*S},${S})`);ln.forEach(l=>{l.setAttribute('x1',sx.toFixed(1));l.setAttribute('y1',sy.toFixed(1));l.setAttribute('x2',ax.toFixed(1));l.setAttribute('y2',ay.toFixed(1))});hc.setAttribute('cx',ax.toFixed(1));hc.setAttribute('cy',ay.toFixed(1));
+     if(H)H.attr('transform',`translate(${ax.toFixed(1)},${(ay+12*s).toFixed(1)}) rotate(${st.hr.toFixed(1)}) scale(${(f0*s).toFixed(3)},${s.toFixed(3)}) translate(0,80)`)},
+    bye=()=>{g.remove();arm.remove();Hg.remove()};
+  if(G.focus){G.focus.x=e.x+d*40;G.focus.y=e.y-90}draw();noise(.3,300,.6);beep(110,.4,.2,'sawtooth');
+  tw(650,d3.easeQuadOut,u=>{st.cx=gx+d*800*(1-u);st.hop=Math.abs(Math.sin(u*10))*10*(1-u);draw()},()=>dust(st.cx,gy,4));
+  d3.timeout(()=>{if(!ok())return;if(e.arm)limbs(e,-150,150,0,0);txt(e.x,e.y-160*s,pick(['...HI, BIG FELLA?','IS THAT MY PHONE?','NICE MONKEY...']),'#fff',26)},700);
+  d3.timeout(()=>{if(!ok())return;st.hx=e.x;st.hy=e.y-92*s;tw(180,d3.easeCubicOut,u=>{st.reach=u;draw()});noise(.1,900,.6);txt(st.cx,gy-140,'HOO HOO!','#fff',36)},900);
+  let n=0;d3.timeout(()=>{if(!ok())return;const iv=d3.interval(()=>{if(!ok()||n>=6){iv.stop();return}n++;const j=n%2?5:-5;st.hx=e.x+j;draw();
+    if(e.node.isConnected)e.node.setAttribute('transform',`translate(${(e.x+j).toFixed(1)},${(e.y-(n%2?6:0)).toFixed(1)}) rotate(${(j*.9).toFixed(1)}) scale(${f0*s},${s})`);
+    noise(.05,R(400,800),.4);G.shake=Math.max(G.shake,3+n);if(n===3)txt(e.x,e.y-150*s,'MY NECK!','#fff',28)},90)},1120);
+  d3.timeout(()=>{if(!ok())return;slow(170,.2);noise(.35,350,1);beep(180,.14,.22,'square');G.shake=28;flash();txt(e.x,e.y-185*s,'SHHHLORRP!','#fff',52);gore(8,1.2);
+    const h=e.el.select('.head'),hh=h.empty()?'<circle cy="-80" r="15" fill="#e2b48c"/>':h.html();h.remove();e.el.selectAll('.stars').remove();e.el.select('.top').append('circle').attr('cy',-67).attr('r',7).attr('fill','#c4121f');
+    blood(e.x,e.y,70*s,20,1.5);fountain(e.x,e.y,68*s,1500);if(e.node.isConnected)place(e);
+    H=Hg.append('g').attr('class','ch').html(SPINE+hh);HH=hh;
+    const x0=st.hx,y0=st.hy,x1=gx+fx*36,y1=gy-128,t0=performance.now();
+    const tm=d3.timer(()=>{if(!ok()){tm.stop();return}const t=performance.now()-t0,u=Math.min(1,t/320);st.hx=x0+(x1-x0)*d3.easeCubicOut(u);st.hy=y0+(y1-y0)*d3.easeCubicOut(u);st.hr=-fx*28*Math.sin(t/110)*Math.exp(-t/500);draw();
+      if(Math.random()<.4)blood(st.hx,gy,Math.max(0,gy-st.hy-60*s),1,.35);if(t>900){tm.stop();st.hr=0;draw()}})},1700);
+  e.el.transition().delay(1950).duration(320).ease(d3.easeCubicIn).attr('transform',`translate(${e.x},${e.y}) rotate(${-90*d}) scale(${f0*s},${s})`);d3.timeout(()=>{if(ok())pool(e.x-d*40*s,e.y+8,70)},2250);
+  d3.timeout(()=>{if(!ok())return;const ph=L.fx.append('g').html('<rect x="-5" y="-9" width="10" height="18" rx="2" fill="#1d1d22" stroke="#f4f1e6" stroke-width="1.2"/><rect x="-3.5" y="-7" width="7" height="12" fill="#6fb6e8"/>'),
+    x0=e.x,y0=e.y-30*s,x1=st.cx-fx*18,y1=gy-96;beep(1400,.05,.1,'square');
+    ph.transition().duration(380).ease(d3.easeLinear).attrTween('transform',()=>u=>`translate(${(x0+(x1-x0)*u).toFixed(1)},${(y0+(y1-y0)*u-60*Math.sin(Math.PI*u)).toFixed(1)}) rotate(${(u*540).toFixed(0)})`).on('end',()=>{if(ok())txt(st.cx,gy-150,'SELFIE TIME!','#ffe14a',34)}).transition().delay(260).remove()},2100);
+  d3.timeout(()=>{if(ok())selfieCam(HH,g0)},2850);
+  d3.timeout(()=>{if(!ok()){bye();return}const xa=st.cx;tw(1000,d3.easeQuadIn,u=>{st.cx=xa+d*900*u;st.hop=Math.abs(Math.sin(u*12))*8;draw()},bye);txt(xa,gy-150,'#BLESSED','#fff',30)},6350);
+  d3.timeout(()=>{if(!ok())bye()},7600)},6.7]];
 const mat=g=>g.node().transform.baseVal.getItem(0).matrix;
 function rain(x,y,n){for(let i=0;i<n;i++){const r=R(4,10),el=L.fx.append('circle').attr('r',r).attr('fill',pick(['#f29c9c','#f4f1e6','#c4121f','#8f0d17'])).node();G.parts.push({x:x+R(-170,170),y:y+R(-70,70),z:R(500,1100),vx:0,vy:0,vz:0,r,el})}}
 function splat(x,y){L.decal.append('path').attr('transform',`translate(${x},${y})`).attr('d',d3.range(16).map(i=>{const a=i/16*6.283,r=i%2?R(120,190):R(60,90);return (i?'L':'M')+(Math.cos(a)*r).toFixed(0)+' '+(Math.sin(a)*r*.5).toFixed(0)}).join('')+'Z').attr('fill','#a50f1b').attr('opacity',.9)}
@@ -1213,6 +1244,61 @@ function whipHead(e,hh,d,g0){const ok=()=>G===g0,P=G.P,s=e.s,f=e.face,x0=e.x,y0=
   const dp=`M${hx.toFixed(1)} ${hy.toFixed(1)} Q${((hx+x)/2).toFixed(1)} ${((hy+y)/2-16).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;rp.forEach(p=>p.attr('d',dp));
   const w=Math.floor(u*2.5+.3);if(w!==lw){lw=w;noise(.07,2600+w*900,.35)}
   if(u>=1){tm.stop();const r=H.node().getBoundingClientRect();H.remove();rope.remove();screenSmash(hh+band,r.left+r.width/2,r.top+r.height/2,zz*s*1.17,f,d,g0)}})}
+// the spine that stays on the head in TROPHY SELFIE, in head coordinates (head centre 0,-80, neck at -66)
+const SPINE=(()=>{let v='';for(let i=8;i>=0;i--){const y=-62+i*5.2,x=2.6*Math.sin(i*.7);v+=`<ellipse cx="${(x+.4).toFixed(1)}" cy="${(y+2.6).toFixed(1)}" rx="3.2" ry="1.3" fill="#d9707a"/><rect x="${(x-3.8).toFixed(1)}" y="${(y-1.8).toFixed(1)}" width="7.6" height="3.8" rx="1.5" fill="#efe6d2" stroke="#120d09" stroke-width=".9"/><path d="M${(x-3.4).toFixed(1)} ${y.toFixed(1)} l-2.6 1.2" stroke="#120d09" stroke-width="1.6" stroke-linecap="round"/><path d="M${(x-3.4).toFixed(1)} ${y.toFixed(1)} l-2.6 1.2" stroke="#efe6d2" stroke-width=".7" stroke-linecap="round"/>`}
+ return `<path d="M-2 -64 q-4 18 1 40 M3 -64 q5 16 0 36" fill="none" stroke="#a50f1b" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>${v}<path d="M0 -18.6 l-1.8 3.4 1.6 -.8 .6 3 1 -3.2 1.6 1z" fill="#c4121f"/><ellipse cx="0" cy="-66" rx="8.5" ry="3.4" fill="#c4121f" stroke="#120d09" stroke-width="1"/>`})();
+// TROPHY SELFIE: cut to the phone's camera, the gorilla hugging the head and grinning, then the post and its likes
+function selfieCam(hh,g0){d3.select('#selfie').remove();const ok=()=>G===g0,
+  O=d3.select('body').append('svg').attr('id','selfie').attr('viewBox','0 0 800 450').attr('preserveAspectRatio','xMidYMid meet').attr('style','position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:hidden;background:#000'),
+  hd=`<g transform="translate(486,${(214+80*5.2).toFixed(0)}) scale(-5.2,5.2)">${SPINE}${hh}</g>`,
+  st=O.append('style').text('#selfie text{font-family:Arial,Helvetica,sans-serif;stroke:none;paint-order:normal}'),V=O.append('g'),VI=V.append('g').html(`<defs><linearGradient id="sfsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcbe6"/><stop offset="1" stop-color="#e8efc8"/></linearGradient><clipPath id="sfclip"><rect width="800" height="450"/></clipPath></defs>
+ <g clip-path="url(#sfclip)"><rect width="800" height="450" fill="url(#sfsky)"/>
+ <path d="M0 260 Q60 190 130 230 Q190 160 270 215 Q350 170 420 210 Q500 150 580 205 Q660 160 730 210 Q770 190 800 205 V450 H0Z" fill="#5d8a45"/><path d="M0 300 Q90 250 180 290 Q300 250 420 290 Q560 250 680 290 Q750 270 800 280 V450 H0Z" fill="#3f6b33"/>
+ <path d="M800 0 C730 30 700 90 720 150 C750 100 780 80 800 80Z M0 0 C60 20 90 70 70 130 C40 80 20 70 0 70Z" fill="#2f5a28"/>
+ <path d="M60 450 C70 370 160 318 330 310 C500 318 600 370 610 450Z" fill="#2b2b31" stroke="#0c0c0e" stroke-width="4"/>
+ <path d="M150 450 C130 395 70 372 -10 380 L-10 450Z" fill="#26262b" stroke="#0c0c0e" stroke-width="4"/><path d="M60 392 q30 -6 52 6" fill="none" stroke="#5a5a63" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+ <circle cx="224" cy="200" r="20" fill="#3d3d45" stroke="#0c0c0e" stroke-width="4"/><circle cx="436" cy="200" r="20" fill="#3d3d45" stroke="#0c0c0e" stroke-width="4"/>
+ <path d="M228 160 C224 72 296 36 340 42 C396 48 440 96 432 166 C440 250 400 306 330 308 C258 306 220 250 228 160Z" fill="#33333a" stroke="#0c0c0e" stroke-width="4"/>
+ <path d="M300 56 Q330 40 362 54" fill="none" stroke="#9a9aa6" stroke-width="4" opacity=".45" stroke-linecap="round"/>
+ <path d="M252 178 C250 132 298 120 330 126 C362 120 410 132 408 178 C414 246 384 296 330 296 C276 296 246 246 252 178Z" fill="#5a5a63"/>
+ <path d="M258 150 Q294 126 330 146 Q366 126 402 150 L400 168 Q364 150 330 164 Q296 150 260 168Z" fill="#26262b"/>
+ <g class="gface"><path d="M280 184 q16 -14 32 0 M348 184 q16 -14 32 0" fill="none" stroke="#0c0c0e" stroke-width="6" stroke-linecap="round"/><path d="M276 194 q4 4 10 4 M374 198 q6 0 10 -4" fill="none" stroke="#0c0c0e" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+ <path d="M306 204 Q330 190 354 204 Q358 222 330 224 Q302 222 306 204Z" fill="#2a2a30" stroke="#0c0c0e" stroke-width="2.5"/><ellipse cx="319" cy="214" rx="6" ry="4.5" fill="#0c0c0e"/><ellipse cx="341" cy="214" rx="6" ry="4.5" fill="#0c0c0e"/>
+ <path d="M236 220 Q330 252 424 220 Q412 306 330 314 Q248 306 236 220Z" fill="#5e141b" stroke="#0c0c0e" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M246 226 Q330 256 414 226 L408 242 Q330 270 252 242Z" fill="#f4f1e6"/><path d="M262 234 l2 14 M282 240 l1 15 M304 244 v16 M330 246 v16 M356 244 v16 M378 240 l-1 15 M398 234 l-2 14" stroke="#b9b2a0" stroke-width="2"/>
+ <path d="M266 242 l7 22 5 -20Z M394 242 l-7 22 -5 -20Z" fill="#f4f1e6" stroke="#b9b2a0" stroke-width="1.5"/>
+ <ellipse cx="330" cy="292" rx="34" ry="12" fill="#d4626e"/><path d="M286 284 Q330 304 374 284 L370 276 Q330 294 290 276Z" fill="#f4f1e6"/>
+ <path d="M232 210 q-10 14 2 26 M428 210 q10 14 -2 26" fill="none" stroke="#0c0c0e" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="270" cy="208" rx="16" ry="9" fill="#6a6a74" opacity=".55"/><ellipse cx="390" cy="208" rx="16" ry="9" fill="#6a6a74" opacity=".55"/></g>
+ ${hd}
+ <g transform="translate(24,-2)"><path d="M560 450 C590 400 640 360 636 290 C632 250 610 224 584 214 L566 232 C590 250 600 282 588 318 C578 350 540 380 500 450Z" fill="#26262b" stroke="#0c0c0e" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M590 210 C570 172 530 150 500 156 C488 160 494 172 506 172 C482 172 478 188 492 190 C474 194 478 210 494 208 C482 216 490 230 504 224 C530 230 566 236 590 230Z" fill="#33333a" stroke="#0c0c0e" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M500 172 q12 0 18 4 M496 190 q12 -2 20 2 M498 208 q10 -2 18 2" fill="none" stroke="#0c0c0e" stroke-width="2" stroke-linecap="round" opacity=".6"/></g></g>`),
+  UI=O.append('g').html(`<rect width="800" height="40" fill="rgba(0,0,0,.5)"/><text x="400" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="17" fill="#ffd84a">SELFIE</text>
+ <path d="M34 12 l-8 12 h7 l-4 10 12 -15 h-7 l5 -7z" fill="#fff"/><text x="770" y="27" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#fff">1x</text>
+ <g fill="none" stroke="#ffd84a" stroke-width="3" class="fbox"><path d="M250 110 v-20 h20 M410 90 h20 v20 M430 290 v20 h-20 M270 310 h-20 v-20"/></g>
+ <rect y="392" width="800" height="58" fill="rgba(0,0,0,.5)"/><rect x="120" y="402" width="38" height="38" rx="6" fill="#4a4a52" stroke="#fff" stroke-width="2"/>
+ <circle cx="400" cy="421" r="24" fill="none" stroke="#fff" stroke-width="4"/><circle class="shut" cx="400" cy="421" r="18" fill="#fff"/>
+ <path d="M640 410 a12 12 0 1 1 -4 -9 M636 396 v6 h6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`),
+  FL=O.append('rect').attr('x',-2000).attr('y',-2000).attr('width',4800).attr('height',4400).attr('fill','#fff').attr('opacity',0),t0=performance.now();
+ O.attr('opacity',0).transition().duration(90).attr('opacity',1);noise(.05,4000,.3);
+ const wob=d3.timer(()=>{if(!ok()){wob.stop();O.remove();return}const t=performance.now()-t0;V.attr('transform',`translate(${(4*Math.sin(t/170)).toFixed(1)},${(3*Math.sin(t/230+1)).toFixed(1)}) rotate(${(.8*Math.sin(t/300)).toFixed(2)} 400 225)`);UI.select('.fbox').attr('opacity',.6+.4*Math.sin(t/90))});
+ const at=(ms,fn)=>d3.timeout(()=>{if(!ok()){O.remove();return}fn()},ms);
+ at(950,()=>{wob.stop();UI.select('.shut').transition().duration(90).attr('r',12).transition().duration(120).attr('r',18);V.attr('transform',null);FL.attr('opacity',1).transition().duration(320).attr('opacity',0);noise(.04,6000,.6);beep(2800,.03,.12,'square');d3.timeout(()=>{if(ok())noise(.03,3000,.4)},70)});
+ at(1250,()=>{UI.transition().duration(200).attr('opacity',0).remove();
+   const C=O.insert('g','g').attr('opacity',0).html(`<rect x="40" y="6" width="560" height="438" rx="14" fill="#fff"/><circle cx="72" cy="30" r="15" fill="#33333a" stroke="#ffd84a" stroke-width="3"/><path d="M64 30 q8 7 16 0" fill="none" stroke="#f4f1e6" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="96" y="36" font-family="Arial,sans-serif" font-weight="bold" font-size="17" fill="#111">silverback_official</text><text x="580" y="36" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#111">...</text>
+    <path transform="translate(70,372) scale(1.5)" d="M0 4 C-6 -4 -14 2 -8 9 L0 16 L8 9 C14 2 6 -4 0 4Z" fill="#e0202e" class="hrt"/>
+    <text class="lk" x="100" y="392" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#111">0 likes</text>
+    <text x="60" y="424" font-family="Arial,sans-serif" font-size="16" fill="#111"><tspan font-weight="bold">silverback_official</tspan> my trophy. so proud #biggame #oneshot #blessed</text>`);
+   C.transition().duration(260).attr('opacity',1);V.transition().duration(380).ease(d3.easeCubicOut).attr('transform','translate(60,56) scale(.65)');
+   const lk=C.select('.lk'),N=2481903,t1=performance.now(),cnt=d3.timer(()=>{if(!ok()){cnt.stop();return}const u=Math.min(1,(performance.now()-t1)/1900),k=Math.round(N*Math.pow(u,3));lk.text(d3.format(',')(k)+' likes');if(u>=1)cnt.stop()});
+   C.select('.hrt').transition().delay(150).duration(140).attr('transform','translate(70,372) scale(2.1)').transition().duration(160).attr('transform','translate(70,372) scale(1.5)');
+   ['WHAT A BEAST','so brave','GOALS!!','link to the trip?','respect the hunt'].forEach((m,i)=>at(450+i*330,()=>{beep(1300+i*120,.04,.07,'sine');
+     const y=60+i*72,b=O.append('g').attr('transform',`translate(612,${y}) scale(.3)`).attr('opacity',0).html(`<rect width="180" height="52" rx="12" fill="#fff" stroke="#d0d0d6" stroke-width="2"/><circle cx="20" cy="26" r="10" fill="${['#8a5d36','#6b7a4d','#c9a6a6','#4a6fa5','#a8794c'][i]}"/><text x="38" y="32" font-family="Arial,sans-serif" font-size="15" fill="#111">${m}</text>`);
+     b.transition().duration(200).ease(d3.easeBackOut).attr('transform',`translate(612,${y}) scale(1)`).attr('opacity',1)}))});
+ at(3500,()=>{O.transition().duration(260).attr('opacity',0).remove()});
+ d3.timeout(()=>O.remove(),4200)}
 function screenSmash(html,sx,sy,sc0,f,d,g0){d3.select('#smash').remove();const ok=()=>G===g0,P=G.P,m=Math.min(vw,vh),q=m/342,ix=vw*(.5+R(-.05,.05)),iy=vh*.47,S1=m*.31/15,
   O=d3.select('body').append('svg').attr('id','smash').attr('style','position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:hidden'),
   CR=O.append('g'),SP=O.append('g'),rope=O.append('g').attr('fill','none').attr('stroke-linecap','round'),rp=[['#120d09',6],['#7a4e2a',3.2]].map(([c,w])=>rope.append('path').attr('stroke',c).attr('stroke-width',w*zz)),

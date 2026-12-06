@@ -15,7 +15,7 @@ node whip.js       # or run one on its own to see its full output
 
 Playwright (the tool that drives the browser) must already be installed. It is in Claude Code cloud sessions. Elsewhere: `npm install playwright && npx playwright install chromium`.
 
-Eight scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `spear`, `stampede`, `tree`, `whip`) take an optional device name as the first argument, for example `node tree.js "iPad Pro 11 landscape"`. Their default is `iPhone 13 landscape`.
+Nine scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `selfie`, `spear`, `stampede`, `tree`, `whip`) take an optional device name as the first argument, for example `node tree.js "iPad Pro 11 landscape"`. Their default is `iPhone 13 landscape`.
 
 ## What each one covers
 
@@ -40,7 +40,8 @@ Eight scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `spear`, `sta
 | `daily.js` | Daily hunt: today's twist on the title and in the run, two-minute clock, day streak |
 | `bounty.js` | Bounties: progress, unlocks, starting weapon and outfit |
 | `env-odds.js` | How often a finisher uses nearby scenery (30%, or 15% if the same kind as last time) |
-| `chain.js` | Finisher chains: Roger goes straight from one finisher into the next dizzy poacher in reach (also when the chain starts with the grizzly finisher); a dizzy poacher too far away is left alone |
+| `selfie.js` | Gorilla selfie finisher (TROPHY SELFIE): head pulled off with the spine, the cut to the phone camera, the post with likes, and the camera view cleaned up afterwards, from both sides |
+| `chain.js` | Finisher chains: Roger goes straight from one finisher into the next dizzy poacher in reach (also when the chain starts with the grizzly or the gorilla selfie finisher); a dizzy poacher too far away is left alone |
 | `combos.js` | Smoother movement (speeding up and slowing down), the glide on leaps, counters (perfect, double), hits on the beat versus mashing, style, a press during the cooldown still landing |
 | `camera.js` | Close-up frames of long finishers: `node camera.js <device> <tag>` |
 

@@ -40,6 +40,7 @@ Eight scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `spear`, `sta
 | `daily.js` | Daily hunt: today's twist on the title and in the run, two-minute clock, day streak |
 | `bounty.js` | Bounties: progress, unlocks, starting weapon and outfit |
 | `env-odds.js` | How often a finisher uses nearby scenery (30%, or 15% if the same kind as last time) |
+| `chain.js` | Finisher chains: Roger goes straight from one finisher into the next dizzy poacher in reach; a dizzy poacher too far away is left alone |
 | `combos.js` | Smoother movement (speeding up and slowing down), the glide on leaps, counters (perfect, double), hits on the beat versus mashing, style, a press during the cooldown still landing |
 | `camera.js` | Close-up frames of long finishers: `node camera.js <device> <tag>` |
 

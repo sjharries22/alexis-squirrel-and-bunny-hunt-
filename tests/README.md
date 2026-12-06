@@ -15,7 +15,7 @@ node whip.js       # or run one on its own to see its full output
 
 Playwright (the tool that drives the browser) must already be installed. It is in Claude Code cloud sessions. Elsewhere: `npm install playwright && npx playwright install chromium`.
 
-Seven scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `stampede`, `tree`, `whip`) take an optional device name as the first argument, for example `node tree.js "iPad Pro 11 landscape"`. Their default is `iPhone 13 landscape`.
+Eight scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `spear`, `stampede`, `tree`, `whip`) take an optional device name as the first argument, for example `node tree.js "iPad Pro 11 landscape"`. Their default is `iPhone 13 landscape`.
 
 ## What each one covers
 
@@ -25,6 +25,7 @@ Seven scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `stampede`, `
 | `roger-finishers.js` | Roger's own finishers for fists, shovel, guns, chainsaw |
 | `hand-weapons.js` | Bat, pickaxe, machete, whip: damage, reach, and their finishers |
 | `whip.js` | Whip finisher (head hits the screen), from both sides |
+| `spear.js` | Spear reach and damage, and its finisher (impaled, spear planted upright, body left standing on it), from both sides |
 | `tree.js` | Tree finisher (impaled on a branch); second argument `K` uses kill-count mode's trees |
 | `fire-ants.js` | Fire ant finisher on three poacher types |
 | `scenery-kills.js` | All six scenery kills; first argument can be a list such as `tree,rock` |

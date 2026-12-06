@@ -436,9 +436,9 @@ svg text{font-family:Bangers,Impact,sans-serif;paint-order:stroke;stroke:#000;st
   <ul>
    <li><b>Move:</b> drag anywhere (or WASD / arrow keys)</li>
    <li><b>Hit:</b> hold the yellow button (or Space)</li>
-   <li><b>Weapons:</b> walk over a crate: shovel, chainsaw, shotgun or machine gun</li>
+   <li><b>Weapons:</b> walk over a crate: shovel, bat, pickaxe, machete, whip, spear, chainsaw, shotgun or machine gun</li>
    <li><b>Spot:</b> tap a hat peeking over a bush before you walk into an ambush</li>
-   <li><b>Finish:</b> when a poacher sees stars, get close and press the red button (or F). Roger has his own finishers for fists and for each weapon, and calls in animals for the rest: 37 in all, plus 6 <b>scenery kills</b> when a tree, rock, bush, barrel, truck or locked cage is close by. The camera moves in close for each one. <b>Finishers have to be earned:</b> an ordinary poacher only sees stars if the blow that drops him is at least your 6th hit in a row (the hit counter turns red); otherwise he just dies. Bosses and Harry Bones always see stars. While a hit chain is running and other poachers are still fighting, the red button does a <b>quick finish</b> instead (about a second, the fight does not stop); the long ones are kept for the last poacher standing, for Harry Bones and for bosses</li>
+   <li><b>Finish:</b> when a poacher sees stars, get close and press the red button (or F). Roger has his own finishers for fists and for each weapon, and calls in animals for the rest: 38 in all, plus 6 <b>scenery kills</b> when a tree, rock, bush, barrel, truck or locked cage is close by. The camera moves in close for each one. <b>Finishers have to be earned:</b> an ordinary poacher only sees stars if the blow that drops him is at least your 6th hit in a row (the hit counter turns red); otherwise he just dies. Bosses and Harry Bones always see stars. While a hit chain is running and other poachers are still fighting, the red button does a <b>quick finish</b> instead (about a second, the fight does not stop); the long ones are kept for the last poacher standing, for Harry Bones and for bosses</li>
    <li><b>Jump:</b> the blue button (or C). A jump clears bullets, blades and blasts; hit while in the air for a flying kick</li>
    <li><b>Guns and barrels:</b> crates can hold a machine gun. Red barrels blow up when hit or shot, and take poachers with them</li>
    <li><b>Knockdowns:</b> power hits, spins, dashes and kicks send a poacher flying into his friends</li>
@@ -513,6 +513,7 @@ const WPN={fork:'<rect x="-.9" y="-36" width="3.8" height="32" rx="1.7" fill="#c
  bat:'<rect x="-2.6" y="-39.6" width="7.2" height="4.8" rx="2.2" fill="#8a5e2a"/><path d="M-1.4 -35 h4.8 l3.2 54 q.6 17 -5.6 17 q-6.2 0 -5.6 -17z" fill="#d2a063"/><path d="M-.4 -28 L-2 24" fill="none" stroke="#fff" stroke-width="1.6" opacity=".4" stroke-linecap="round"/><path d="M-1.6 -24 h5.4 M-1.7 -20 h5.7 M-1.9 -16 h6" fill="none" stroke="#120d09" stroke-width="1.1" opacity=".6"/>',
  pick:'<rect x="-1.8" y="-38" width="5.6" height="66" rx="2" fill="#a06a36"/><rect class="ns" x="-.7" y="-34" width="1.4" height="56" fill="#fff" opacity=".3"/><path d="M-22 31 Q1 9 24 31 L21.5 35 Q1 19 -19.5 35Z" fill="#aeb6bf"/><rect x="-3.6" y="17" width="9.2" height="9" rx="1.5" fill="#6f7780"/>',
  mach:'<rect x="-2.4" y="-38" width="6.8" height="20" rx="2.4" fill="#2b2b2b"/><path d="M-2.4 -32 h6.8 M-2.4 -26 h6.8" fill="none" stroke="#666" stroke-width="1.2"/><rect x="-4.4" y="-19" width="10.8" height="3.6" rx="1.2" fill="#d9b13c"/><path d="M-2.2 -15.4 h5.4 L9 22 Q8.6 34 -1.6 38 Q-3.4 10 -2.2 -15.4Z" fill="#d5dce2"/><path d="M-.6 -12 Q-1.6 12 -.4 33" fill="none" stroke="#fff" stroke-width="1.5" opacity=".75" stroke-linecap="round"/>',
+ spear:'<rect x="-1.6" y="-84" width="5.2" height="146" rx="2.4" fill="#a06a36" stroke="#120d09" stroke-width="1.3"/><rect class="ns" x="-.4" y="-80" width="1.3" height="136" fill="#fff" opacity=".28"/><path d="M-1.8 50 h5.6 M-1.8 54 h5.6 M-1.8 58 h5.6" fill="none" stroke="#5a3a22" stroke-width="2.4"/><path d="M1 60 Q-6.4 70 1 90 Q8.4 70 1 60Z" fill="#cfd6dc" stroke="#120d09" stroke-width="1.4" stroke-linejoin="round"/><path d="M1 63 V87" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7"/>',
  whip:'<rect x="-2" y="-38" width="6" height="20" rx="2.6" fill="#5a3a22"/><rect x="-2.8" y="-20" width="7.6" height="3.4" rx="1.4" fill="#d9b13c"/><path d="M1 -16 q9 8 -1 15 q-11 7 -1 14 q10 6 1 13 q-6 5 -1 9" fill="none" stroke="#120d09" stroke-width="5.4" stroke-linecap="round"/><path d="M1 -16 q9 8 -1 15 q-11 7 -1 14 q10 6 1 13 q-6 5 -1 9" fill="none" stroke="#7a4e2a" stroke-width="2.8" stroke-linecap="round"/>',
  shovel:'<rect x="-5" y="-39" width="12" height="6" rx="2.5" fill="#6b4421"/><rect x="-1.8" y="-34" width="5.6" height="50" rx="2" fill="#a06a36"/><rect class="ns" x="-.7" y="-32" width="1.4" height="44" fill="#fff" opacity=".3"/><rect x="-3.4" y="9" width="8.8" height="7" rx="1.5" fill="#6f7780"/><path d="M-8 15 H10 V28 Q1 41 -8 28Z" fill="#b4bdc5"/><path d="M-4.6 18.5 V27.5" fill="none" stroke="#fff" stroke-width="1.7" opacity=".7" stroke-linecap="round"/><path d="M1 16 V33" fill="none" stroke="#6f7780" stroke-width="1.2" opacity=".8"/>',
  saw:'<rect x="-3" y="-16" width="8" height="42" rx="3" fill="#d5dce2"/><path d="M-3.4 -11 h-2 m2 5 h-2 m2 5 h-2 m2 5 h-2 m2 5 h-2 m2 5 h-2 m2 5 h-2 M5.4 -11 h2 m-2 5 h2 m-2 5 h2 m-2 5 h2 m-2 5 h2 m-2 5 h2 m-2 5 h2" fill="none" stroke="#120d09" stroke-width="1.5"/><rect class="ns" x="-.4" y="-13" width="2.8" height="35" rx="1.4" fill="#8d949e"/><rect x="-8" y="-38" width="18" height="22" rx="4" fill="#ff7a1a"/><rect class="ns" x="-5.4" y="-35" width="3.6" height="15" rx="1.8" fill="#fff" opacity=".35"/><rect class="ns" x="1" y="-33" width="6.5" height="5" rx="1.5" fill="#120d09"/><rect x="-10.5" y="-43" width="23" height="6" rx="3" fill="#2b2b2b"/>',
@@ -520,7 +521,7 @@ const WPN={fork:'<rect x="-.9" y="-36" width="3.8" height="32" rx="1.7" fill="#c
  mg:'<rect x="-3" y="-36" width="8" height="52" rx="1.5" fill="#33373c"/><rect class="ns" x="-3" y="12.5" width="8" height="2.2" fill="#120d09"/><rect x="-4.6" y="-8" width="11.2" height="17" rx="2" fill="#555b62"/><path d="M-1.6 -5 v11 M1 -5 v11 M3.6 -5 v11" fill="none" stroke="#120d09" stroke-width="1.1"/><rect x="5" y="-23" width="8" height="17" rx="2" fill="#33373c"/><rect x="-6" y="-44" width="14" height="16" rx="3" fill="#4b6e3c"/><rect class="ns" x="-3.6" y="-41.5" width="3" height="10" rx="1.5" fill="#fff" opacity=".28"/>',
  rkt:'<rect x="-6" y="-44" width="14" height="60" rx="5" fill="#4f5d3a"/><path d="M-6 16 h14 l-7 12z" fill="#c4121f"/>',
  bee:'<rect x="-6" y="-30" width="14" height="17" rx="4" fill="#ffcb1f"/><rect x="-6" y="-25" width="14" height="3" fill="#111" class="ns"/><rect x="-6" y="-19" width="14" height="3" fill="#111" class="ns"/>'};
-const W={fist:{n:'Fists',d:12,r:84,cd:.26},shovel:{n:'Shovel',d:24,r:120,cd:.36,uses:25,kb:1.7},bat:{n:'Bat',d:22,r:112,cd:.32,uses:28,kb:2},pick:{n:'Pickaxe',d:32,r:108,cd:.5,uses:18,kb:1.4},mach:{n:'Machete',d:20,r:104,cd:.24,uses:30,kb:1.1},whip:{n:'Whip',d:14,r:210,cd:.36,uses:35,kb:.8,whip:1},saw:{n:'Chainsaw',d:8,r:100,cd:.09,uses:110,saw:1},gun:{n:'Shotgun',cd:.65,uses:8,gun:1},bee:{n:'Bee bombs',cd:.8,uses:3,bee:1},mg:{n:'Machine gun',cd:.085,uses:90,mg:1},rkt:{n:'Rocket launcher',cd:.85,uses:5,rkt:1}};
+const W={fist:{n:'Fists',d:12,r:84,cd:.26},shovel:{n:'Shovel',d:24,r:120,cd:.36,uses:25,kb:1.7},bat:{n:'Bat',d:22,r:112,cd:.32,uses:28,kb:2},pick:{n:'Pickaxe',d:32,r:108,cd:.5,uses:18,kb:1.4},mach:{n:'Machete',d:20,r:104,cd:.24,uses:30,kb:1.1},whip:{n:'Whip',d:14,r:210,cd:.36,uses:35,kb:.8,whip:1},spear:{n:'Spear',d:20,r:172,cd:.34,uses:28,kb:1.3,spear:1},saw:{n:'Chainsaw',d:8,r:100,cd:.09,uses:110,saw:1},gun:{n:'Shotgun',cd:.65,uses:8,gun:1},bee:{n:'Bee bombs',cd:.8,uses:3,bee:1},mg:{n:'Machine gun',cd:.085,uses:90,mg:1},rkt:{n:'Rocket launcher',cd:.85,uses:5,rkt:1}};
 const crateArt=k=>'<ellipse cy="-1" rx="31" ry="8" class="sh"/><rect x="-25" y="-38" width="50" height="37" rx="3" fill="#c08a45" stroke="#120d09" stroke-width="3"/><path d="M-16 -25 H16 M-16 -13 H16" fill="none" stroke="#7a5226" stroke-width="2"/><rect x="-16" y="-12" width="32" height="10" fill="#000" opacity=".13"/><rect x="-25" y="-38" width="9" height="37" rx="2" fill="#9c6c31" stroke="#120d09" stroke-width="2.2"/><rect x="16" y="-38" width="9" height="37" rx="2" fill="#8a5e2a" stroke="#120d09" stroke-width="2.2"/><rect x="-25" y="-38" width="50" height="8" rx="2" fill="#a97738" stroke="#120d09" stroke-width="2.2"/><path d="M-21 -35.5 H20" fill="none" stroke="#fff" stroke-width="1.8" opacity=".35" stroke-linecap="round"/><path d="M-20.5 -34 v.2 M20.5 -34 v.2 M-20.5 -6 v.2 M20.5 -6 v.2" fill="none" stroke="#2a1c10" stroke-width="2.8" stroke-linecap="round"/><g class="ch" transform="translate(-12 -54) rotate(-90) scale(.95)">'+WPN[k]+'</g>';
 const QUOTE=["I have a permit!","It was just one tusk!","Do you know who I am?","I'll sue!","Mommy...","Not the face!","I love animals, really!","It's for a rug!","I was only looking!"];
 const LINES=["That's for the rhinos.","Nature always wins.","Circle of life, pal.","Leave only footprints.","Eat shit, poachers.","The animals send their regards.","Catch and release. Mostly release."];
@@ -729,7 +730,7 @@ function damage(e,d,dir,kd){if(e.st==='dead'||e.st==='dazed')return;if(e.st==='h
  else if(kd&&!tough){e.st='down';e.tt=1.15;e.kx=0;e.fv=(dir<0?-1:1)*520;e.fly=.35;if(e.laser)e.laser.attr('opacity',0)}
  else if(!tough||Math.random()<.25){if(e.st!=='charge'&&!(e.T.tough&&e.st==='wind')){e.st='stun';e.tt=.28}}}
 let FT=location.hash==='#test'?0:5;const ft=()=>FT>0?Math.max(1,FT-(G&&G.ftd||0)):0;const RK=.5;
-function dropW(x,y,k){k=(G.tw&&G.tw.w)||k||pick(['shovel','bat','pick','mach','whip','saw','gun','mg']);G.pick.push(mk('pickup',x,y,crateArt(k),{wk:k}))}
+function dropW(x,y,k){k=(G.tw&&G.tw.w)||k||pick(['shovel','bat','pick','mach','whip','spear','saw','gun','mg']);G.pick.push(mk('pickup',x,y,crateArt(k),{wk:k}))}
 function setW(k){const P=G.P;P.wk=k;P.uses=Math.round((W[k].uses||0)*(G.um||1));P.el.select('.wp').html(WPN[k]||'');hud()}
 function useUp(){const P=G.P;if(P.wk==='fist')return;if(--P.uses<=0){txt(P.x,P.y-135,W[P.wk].n+' is spent!','#fff',30);setW('fist')}else hud()}
 function rageUI(){if(G.rm&&G.rage>(G.rl||0))G.rage=Math.min(100,(G.rl||0)+(G.rage-(G.rl||0))*G.rm);G.rl=G.rage;$('#rage').style.width=G.rage+'%';$('#ram').classList.toggle('on',G.rage>=100);$('#hat').classList.toggle('on',G.rage>=100)}
@@ -771,9 +772,11 @@ function attack(fresh){const P=G.P,w=W[P.wk];if(P.atk>0||P.hp<=0)return false;P.
    d3.timeout(()=>{if(G!==g0||!G.run||G.cine>0||t0.st==='dead'||t0.st==='dazed')return;P.combo++;P.swing=.12;damage(t0,Math.ceil(w.d*.5),P.face*.6,0);burst(t0.x-P.face*8,t0.y-62*t0.s,.55,'#7dd3fc');chain();beep(520+Math.min(G.rs,12)*70,.07,.1,'triangle');G.freeze=Math.max(G.freeze,.03)},85)}
   else if(fresh)G.rs=0;G.freeze=Math.max(G.freeze,.022)}
  if(!w.saw&&!hit&&G.hits){unchain();txt(P.x,P.y-150,'CHAIN BROKEN','#ff5a4a',30)}
- if(w.whip)lash(P,w.r);else if(!w.saw)arc(P,w.r,spin||big?'#ffe14a':'#fff');if(spin){ring(P.x,P.y,w.r+70);if(hit){G.shake=10;txt(P.x,P.y-150,'SPIN ATTACK!','#ffe14a',40)}}
+ if(w.whip)lash(P,w.r);else if(w.spear)poke(P,w.r,spin||big);else if(!w.saw)arc(P,w.r,spin||big?'#ffe14a':'#fff');if(spin){ring(P.x,P.y,w.r+70);if(hit){G.shake=10;txt(P.x,P.y-150,'SPIN ATTACK!','#ffe14a',40)}}
  if(hit){if(w.saw){noise(.07,400,.5);G.shake=Math.max(G.shake,4)}else{noise(.09,big?500:1000,.7);if(big){G.shake=8;G.freeze=.05;txt(P.x+P.face*60,P.y-110,pick(['POW!','WHAM!','CRUNCH!','BONK!']),'#fff',48)}}
   G.rage=Math.min(100,G.rage+RK*(w.saw?1:4)*(1+((G.sty||1)-1)*.25));rageUI();useUp()}else noise(.05,w.saw?500:2500,.15)}
+// spear jab: a straight streak out to the reach
+function poke(P,r,big){const f=P.face,x0=P.x+f*40,y=P.y-60,x1=P.x+f*r;L.fx.append('path').attr('d',`M${x0} ${y-5} L${x1} ${y} L${x0} ${y+5}Z`).attr('fill',big?'#ffe14a':'#fff').attr('opacity',.75).transition().duration(120).attr('opacity',0).remove();burst(x1,y,.4,'#fff');noise(.03,4200,.4)}
 function lash(P,r){const f=P.face,x0=P.x+f*26,y0=P.y-62,x1=P.x+f*r,y1=P.y-52,d=`M${x0} ${y0} Q${x0+f*r*.45} ${y0-64} ${x1} ${y1}`;[['#120d09',6],['#7a4e2a',3.2]].forEach(([c,w])=>L.fx.append('path').attr('d',d).attr('fill','none').attr('stroke',c).attr('stroke-width',w).attr('stroke-linecap','round').transition().duration(130).attr('opacity',0).remove());burst(x1,y1,.45,'#fff');noise(.03,6000,.5)}
 // parts that fly at the screen and stick to it
 const SPART={brain:'<path d="M-10 0 Q-11 -8 -3 -9 Q4 -12 9 -5 Q13 2 6 7 Q-2 11 -8 6 Q-11 4 -10 0Z" fill="#f2a0a8" stroke="#120d09" stroke-width="1.7"/><path d="M-6 -2 q3 -4 6 0 t6 0 M-5 3 q3 -3 6 0 t5 0" fill="none" stroke="#c76a78" stroke-width="1.5" stroke-linecap="round"/>',
@@ -1359,6 +1362,49 @@ whip:[
       whipHead(e,hh,d,g0);
       e.el.transition().duration(160).attr('transform',`translate(${e.x},${e.y}) scale(${f*s},${s})`)},720)},330);
    pose(null,4000);d3.timeout(()=>{if(ok())topple(e,d,0)},1950);d3.timeout(()=>{if(ok())pool(e.x+d*40,e.y+8,60)},2050)},4.2]],
+spear:[
+ ['THE IMPALER',e=>{const g0=G,ok=()=>G===g0,s=e.s,P=G.P,f=e.face,d=rg(e,128),k=d*f,wp=P.el.select('.wp'),gy=e.y,ex=e.x,
+   C=L.fx.append('g'),SP=C.append('g').attr('opacity',0).html('<rect x="0" y="-2.6" width="178" height="5.2" rx="2.4" fill="#a06a36" stroke="#120d09" stroke-width="1.4"/><rect class="ns" x="4" y="-1.4" width="168" height="1.3" fill="#fff" opacity=".28"/><path d="M164 -3 v6 M168 -3 v6 M172 -3 v6" fill="none" stroke="#5a3a22" stroke-width="2.4"/><path d="M176 0 Q186 -7.4 206 0 Q186 7.4 176 0Z" fill="#cfd6dc" stroke="#120d09" stroke-width="1.5" stroke-linejoin="round"/><path d="M179 0 H203" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7"/><g class="bl" opacity="0"><path d="M96 -2.6 H176 V2.6 H96Z M176 0 Q186 -7.4 206 0 Q186 7.4 176 0Z" fill="#a50f1b" opacity=".85"/><path d="M118 2 q1 6 0 9 M140 2 q1 4 0 6 M190 3 q1 6 0 9" fill="none" stroke="#a50f1b" stroke-width="2.6" stroke-linecap="round"/></g>'),
+   sp=(bx,by,a)=>SP.attr('transform',`translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${d},1) rotate(${a.toFixed(1)})`),
+   at=(bx,by,a,r)=>[bx+d*r*Math.cos(a*Math.PI/180),by+r*Math.sin(a*Math.PI/180)],
+   body=(x,y,rot=0)=>e.node.setAttribute('transform',`translate(${x.toFixed(1)},${(y+36*s).toFixed(1)}) rotate(${rot.toFixed(1)} 0 ${-36*s}) scale(${f*s},${s})`),
+   lg=e.el.select('.legs').node(),
+   fold=u=>{if(e.top)e.top.setAttribute('transform',`rotate(${(k*118*u).toFixed(1)} 0 -34)`);if(lg)lg.setAttribute('transform',`rotate(${(k*40*u).toFixed(1)} 0 -34)`);
+    if(e.arm)e.arm.setAttribute('transform',`rotate(${(-k*100*u).toFixed(1)} 1 -58)`);if(e.arm2)e.arm2.setAttribute('transform',`rotate(${(-k*84*u).toFixed(1)} 1 -58)`)},
+   kick=(a,b)=>{if(e.l1)e.l1.setAttribute('transform',`rotate(${a.toFixed(1)} 0 -30)`);if(e.l2)e.l2.setAttribute('transform',`rotate(${b.toFixed(1)} 0 -30)`)};
+   let hx=ex-d*84,hy=gy-61,a0=0,r0=86,X=ex-d*30,RF=100;
+   pose(-205,40);d3.timeout(()=>{if(ok())txt(ex,gy-175*s,'NOT THE POINTY END!','#fff',26)},120);
+   // the thrust: straight through the belly
+   d3.timeout(()=>{if(!ok())return;hx=P.x+d*44;hy=P.y-62;const py=gy-36*s;a0=Math.atan2(py-hy,Math.abs(ex-hx))*180/Math.PI;r0=Math.hypot(ex-hx,py-hy);
+    wp.style('display','none');P.pose=-90;C.node().appendChild(e.node);e.el.classed('ch',true);e.el.select('.sh').attr('display','none');e.nos=1;SP.attr('opacity',1);
+    const t0=performance.now(),tm=d3.timer(()=>{if(!ok()){tm.stop();return}const u=Math.min(1,(performance.now()-t0)/80),b=70*(1-u);sp(hx-d*b*Math.cos(a0*Math.PI/180),hy-b*Math.sin(a0*Math.PI/180),a0);if(u<1)return;tm.stop();
+     slow(150,.16);noise(.18,260,1);beep(140,.14,.3,'square');G.shake=22;gore(6,.9);burst(ex,py,1.3);txt(ex,gy-150*s,'SHUNK!','#fff',54);d3.timeout(()=>{if(ok())txt(ex+d*40,gy-185*s,'URK!','#ffb4a8',30)},260);
+     SP.select('.bl').transition().duration(300).attr('opacity',1);if(e.top)d3.select(e.top).append('ellipse').attr('cx',0).attr('cy',-36).attr('rx',6.5).attr('ry',5).attr('fill','#7d0b14').attr('stroke','#c4121f').attr('stroke-width',1.6);
+     blood(ex+d*22,gy,36*s,18,1.4);fountain(ex+d*16,gy,36*s,900);
+     let n=0;const iv=d3.interval(()=>{if(!ok()||++n>7){iv.stop();if(ok())body(ex,py);return}body(ex+R(-2,2),py,R(-3,3));kick(R(-25,25),R(-25,25))},70)});body(ex,gy-36*s)},340);
+   // the lift: the spear swings upright and the body folds over it
+   d3.timeout(()=>{if(!ok())return;txt(P.x,P.y-170,'UP YOU GET!','#fff',34);noise(.25,320,.5);const t0=performance.now(),tm=d3.timer(()=>{if(!ok()){tm.stop();return}
+     const u=Math.min(1,(performance.now()-t0)/650),v=d3.easeCubicInOut(u),a=a0+(-90-a0)*v,bx=hx,by=hy-30*v,[x,y]=at(bx,by,a,r0-16*v);P.pose=-90-85*v;sp(bx,by,a);body(x,y);fold(v);kick(26*Math.sin(u*17),-26*Math.sin(u*17+1));
+     if(u>=1)tm.stop()})},960);
+   // the plant: butt down into the dirt, spear standing on its own
+   d3.timeout(()=>{if(!ok())return;rto(X-d*42,gy+2,d,240);if(G.focus){G.focus.x=X;G.focus.y=gy-60}const t0=performance.now(),b0x=hx,b0y=hy-30,r1=r0-16;
+    const tm=d3.timer(()=>{if(!ok()){tm.stop();return}const t=performance.now()-t0;
+     if(t<240){const v=d3.easeCubicIn(t/240),bx=b0x+(X-b0x)*v,by=b0y+(gy+10-b0y)*v;P.pose=-175+140*v;sp(bx,by,-90);body(bx,by-r1);return}
+     if(!tm.hit){tm.hit=1;P.pose=-35;G.shake=28;slow(160,.2);noise(.3,140,1);beep(70,.25,.35,'square');dust(X,gy+8,6);decal(X,gy+10,20,6,'#3d2914');txt(X,gy-RF-150,'THUNK!','#fff',50);d3.timeout(()=>{if(ok())txt(X+d*60,gy-RF-60,'GURK!','#ffb4a8',30)},200)}
+     const w=t-240,v=d3.easeBounceOut(Math.min(1,w/420)),wob=5*Math.sin(w*.045)*Math.exp(-w/320);sp(X,gy+10,-90+wob);const [x,y]=at(X,gy+10,-90+wob,r1+(RF-r1)*v);body(x,y,wob*.6);
+     if(w>1100){tm.stop();sp(X,gy+10,-90);body(X,gy+10-RF)}})},1660);
+   // let go, step back, admire
+   d3.timeout(()=>{if(!ok())return;P.pose=null;rto(X-d*150,gy+4,d,380)},2150);
+   d3.timeout(()=>{if(ok())txt(X-d*150,gy-170,'LET THAT BE A WARNING.','#ffcb1f',34)},2400);
+   d3.timeout(()=>{if(!ok())return;const y0=gy+10-RF+6,dr=d3.select(C.node().insertBefore(document.createElementNS('http://www.w3.org/2000/svg','path'),e.node.parentNode===C.node()?e.node:null)).attr('d',`M${X} ${y0} V${gy+8}`).attr('fill','none').attr('stroke','#a50f1b').attr('stroke-width',3.4).attr('stroke-linecap','round'),len=gy+8-y0;
+    dr.attr('stroke-dasharray',len).attr('stroke-dashoffset',len).transition().duration(1100).ease(d3.easeQuadIn).attr('stroke-dashoffset',0);
+    const iv=d3.interval(el=>{if(!ok()||el>1300){iv.stop();return}blood(X+R(-6,6),gy+6,RF*.8,1,.3)},160);d3.timeout(()=>{if(ok())pool(X,gy+14,50)},900)},2300);
+   [2600,2950,3300].forEach((t,i)=>d3.timeout(()=>{if(!ok())return;kick(i%2?-18:22,i%2?14:-20);d3.timeout(()=>{if(ok())kick(0,0)},140)},t));
+   d3.timeout(()=>{if(ok())wp.style('display',null)},3000);
+   // the spear and the body stay standing as scenery
+   d3.timeout(()=>{if(!ok())return;kick(6,-6);const dk=mk('deco',X,gy+10,'',{tall:1}),inner=dk.el.append('g').attr('transform',`translate(${-X},${-(gy+10)})`).node();
+    while(C.node().firstChild)inner.appendChild(C.node().firstChild);C.remove();e.x=X;e.y=gy+10},3600)},4.2]]
+,
 shovel:[
  ['HOME RUN',e=>{const g0=G,d=rg(e,78);pose(-205,150);d3.timeout(()=>{if(G!==g0)return;G.P.pose=-35;slow(120,.18);noise(.12,1400,1);beep(140,.12,.3,'square');G.shake=18;burst(e.x,e.y-80*e.s,1.5);arc(G.P,120,'#ffe14a');headFly(e,d,g0,'HOME RUN!')},620);
    pose(-90,1300);topple(e,d,1500);d3.timeout(()=>{if(G===g0)pool(e.x+d*40,e.y+8,60)},1500)},3],
@@ -1618,9 +1664,10 @@ const BTY=[
  {id:'boss',d:'Finish a boss',n:1,ev:'fin',v:x=>x.boss},
  {id:'wave6',d:'Clear wave 6 in Waves',n:1,ev:'run',v:x=>x.wd>=6},
  {id:'saw',d:'Finish 3 poachers with the chainsaw',n:3,ev:'fin',v:x=>x.w==='saw'},
- {id:'day3',d:'Play the daily hunt 3 days in a row',n:1,ev:'run',v:x=>x.daily&&dstreak()>=3}];
+ {id:'day3',d:'Play the daily hunt 3 days in a row',n:1,ev:'run',v:x=>x.daily&&dstreak()>=3},
+ {id:'spear',d:'Finish 3 poachers with the spear',n:3,ev:'fin',v:x=>x.w==='spear'}];
 const OUT=[{n:'Ranger',s:'#c9a86a',p:'#5d6b45',at:0},{n:'Camo',s:'#5f6b3a',p:'#3e4a2a',at:2},{n:'Night ops',s:'#2f3238',p:'#1b1d22',at:5},{n:'Gold',s:'#e0b23a',p:'#7a5a18',at:15}];
-const GW=[{k:'fist',at:0},{k:'bat',at:1},{k:'mach',at:3},{k:'whip',at:7},{k:'pick',at:9},{k:'saw',at:12}];
+const GW=[{k:'fist',at:0},{k:'bat',at:1},{k:'mach',at:3},{k:'whip',at:7},{k:'pick',at:9},{k:'saw',at:12},{k:'spear',at:14}];
 let BS={};try{BS=JSON.parse(localStorage.getItem('rs-bounty'))||{}}catch(e){BS={}}
 function bsave(){try{localStorage.setItem('rs-bounty',JSON.stringify(BS))}catch(e){}}
 function bfill(){BS.a=BS.a||[];BS.p=BS.p||{};BS.d=BS.d||[];BS.pts=BS.pts||0;BS.eq=BS.eq||{w:'fist',o:0};
@@ -1761,8 +1808,8 @@ function draw(rd=1/60){const P=G.P,fo=G.cine>0&&G.focus?G.focus:P;if(G.B.k===1&&
  G.shx=R(-1,1)*G.shake;G.shy=R(-1,1)*G.shake;L.root.attr('transform',`scale(${zz}) translate(${(-camX+G.shx).toFixed(1)},${(-camY+G.shy).toFixed(1)})`);{const k=(camX|0)+','+(camY|0);if(k!==G.plk){G.plk=k;L.far.node().setAttribute('transform',`translate(${(camX*.16).toFixed(1)},${(camY*.16).toFixed(1)})`);L.over.node().setAttribute('transform',`translate(${(-camX*.12).toFixed(1)},${(-camY*.12).toFixed(1)})`)}}
  if(G.run){{const u=P.ot>0?Math.pow(P.ot/P.oT,3):0;P.node.setAttribute('transform',`translate(${(P.x+(P.ox||0)*u).toFixed(1)},${(P.y+(P.oy||0)*u-(P.z||0)-Math.abs(Math.sin(P.walk))*3).toFixed(1)}) scale(${P.face*P.s},${P.s})`+(P.tl>.3?` rotate(${P.tl.toFixed(1)})`:''))}if(P.z>0||P.zs){P.zs=P.z>0;P.shN.setAttribute('transform',`translate(0,${(P.z||0).toFixed(1)})`)}if(P.kickT>0)P.node.setAttribute('transform',P.node.getAttribute('transform')+' rotate(-28 0 -40)');if(P.z>0)legs(P,P.kickT>0?20:-28,P.kickT>0?-72:24);else legs(P);P.node.setAttribute('opacity',P.inv>0&&Math.floor(G.t*20)%2?.4:1);const w=W[P.wk],aim=w.gun||w.saw||w.mg||w.rkt,sw=P.swing>0,la=P.la||0;
   if(P.pose!=null)limbs(P,P.pose,24,0,0);else if(aim)limbs(P,sw?(w.gun?-112:-90+R(-8,8)):-90,-62,sw?-4:0,0);
-  else if(sw){if(P.wk==='fist'){const pw=P.combo%3===0;if(P.combo%2)limbs(P,-92,46,pw?16:9,7);else limbs(P,38,-94,pw?16:9,-7)}else{const k=1-P.swing/.14;limbs(P,-168+k*140,34,4+k*12,0)}}
-  else limbs(P,la*.85,-la*.85,0,0)}
+  else if(sw){if(P.wk==='fist'){const pw=P.combo%3===0;if(P.combo%2)limbs(P,-92,46,pw?16:9,7);else limbs(P,38,-94,pw?16:9,-7)}else if(w.spear){const k=1-P.swing/.14;limbs(P,-90,34,2+k*12,-12+k*30)}else{const k=1-P.swing/.14;limbs(P,-168+k*140,34,4+k*12,0)}}
+  else if(w.spear)limbs(P,-80+la*.15,-la*.85,0,-4);else limbs(P,la*.85,-la*.85,0,0)}
  if(G.hits&&G.ctEl){G.ctEl.style.transform=`scaleX(${Math.max(0,G.ht/1.8).toFixed(3)})`;const gp=G.t-P.lastHit,cd=W[P.wk].cd*(G.cdm||1),bt=!!P.lh&&!W[P.wk].saw&&gp>cd+.06&&gp<cd+.34;if(bt!==G.bt){G.bt=bt;$('#combo').classList.toggle('beat',bt)}}
  for(const e of G.en){if(e.st==='dead')continue;if(e.wm){const pf=e.tt<.18;if(pf!==e.wpf){e.wpf=pf;e.wm.select('circle').attr('fill',pf?'#ffe14a':'#ff3b30').attr('r',pf?13:10)}}if(e.tagN&&e.tf!==e.face){e.tf=e.face;e.tagN.setAttribute('transform',`scale(${e.face},1)`)}legs(e);const hid=e.st==='hide';if(e.st==='dazed'||e.st==='down')e.ptk=null;else{const dy=hid?6-Math.max(0,Math.sin(G.t*1.4+e.ph))*26:-Math.abs(Math.sin(e.walk))*3,k=e.x.toFixed(1)+','+(e.y+dy).toFixed(1)+','+e.face;if(k!==e.ptk){e.ptk=k;place(e,dy)}}
   {const f=e.flash>0;if(f!==e.fl){e.fl=f;e.node.style.filter=f?'brightness(3)':''}const w=e.st==='wind'&&!e.boss;if(w!==!!e.wm){if(w)e.wm=e.el.append('g').attr('class','wm').html('<circle cy="-120" r="10" fill="#ff3b30"/><path class="ns" d="M-2 -127 h4 l-1 8 h-2z M-1.6 -117 h3.2 v3 h-3.2z" fill="#fff"/>');else{e.wm.remove();e.wm=null}}}{const la=e.la||0;if(e.st==='wind')limbs(e,-170,38,-9,0);else if(e.sw>0)limbs(e,-66,42,13,0);else if(e.st==='aim'||e.T.ranged&&e.st==='chase')limbs(e,-90,-50,0,0);else if(e.st==='dazed')limbs(e,12,-10,0,0);else limbs(e,la*.85,-la*.85,0,0)}

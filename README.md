@@ -23,6 +23,7 @@ A separate game for grown-ups (cartoon blood and gore). Open `ranger.html` in a 
 - The trafficking side of the trade: a black-market dealer who throws crates, a crooked customs officer who hits with a clipboard, and a smuggler captain who swings an anchor
 - Bosses and sub-bosses: Chad Cashwell, a finance bro who throws cash and calls his interns, and Brody Bytes, a tech bro who sends drones and pivots behind you; bosses already beaten come back part-way through later missions as sub-bosses
 - Crowds: about 24 poachers on the first mission, in gangs that come together; they take turns swinging, a red mark shows who is about to hit, and every 10 hits in a row earns a free finish on any ordinary poacher in reach
+- Quick finishes: while a hit chain of 4 or more is running and other poachers are still fighting, the finish button does a one-second kill (neck crack, head pop, stomp, punt, head-first planting, point-blank shot) without stopping the fight; the long finishers are kept for the last poacher standing, Harry Bones and bosses
 - Combos: Roger leaps from one poacher to the next so a hit chain carries across a group (a swing that hits nothing ends the chain), with counters, power hits, a spin attack and a dash strike; a stampede move; finisher streaks for bonus score
 - Harry Bones, a bald, very muscular poacher in a blazer, takes far more hits, cannot be held still by punching, and is worth double points
 - Best times are kept on the device, and on a list shared by everyone who can post to the artifact

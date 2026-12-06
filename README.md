@@ -20,6 +20,7 @@ A separate game for grown-ups (cartoon blood and gore). Open `ranger.html` in a 
 - Weapons from crates: shovel, chainsaw, shotgun, machine gun
 - 26 finishers with a close-up camera and slow motion: 16 animal call-ins plus 10 of Roger's own, chosen by the weapon in his hand
 - Brawler and run-and-gun moves: three lives, a jump that clears bullets and blasts, a flying kick, knockdowns that send a poacher flying into his friends, red barrels that roll and blow up, and a poacher who throws dynamite
+- The trafficking side of the trade: a black-market dealer who throws crates, a crooked customs officer who hits with a clipboard, and a smuggler captain who swings an anchor
 - Bosses and sub-bosses: Chad Cashwell, a finance bro who throws cash and calls his interns, and Brody Bytes, a tech bro who sends drones and pivots behind you; bosses already beaten come back part-way through later missions as sub-bosses
 - Combos: Roger leaps from one poacher to the next so a hit chain carries across a group (a swing that hits nothing ends the chain), with counters, power hits, a spin attack and a dash strike; a stampede move; finisher streaks for bonus score
 - Harry Bones, a bald, very muscular poacher in a blazer, takes far more hits, cannot be held still by punching, and is worth double points

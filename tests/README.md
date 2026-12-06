@@ -35,6 +35,7 @@ Seven scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `stampede`, `
 | `combat.js` | Jumping, knockdowns, barrels, guns, dynamite, losing a life |
 | `flow.js` | Hit chains: Roger leaping from one poacher to the next |
 | `gangs.js` | Poacher gangs taking turns, free finish every 20 hits |
+| `waves.js` | Waves mode: waves growing, health back, upgrade pick every 3rd wave, boss on wave 5, end screen |
 | `camera.js` | Close-up frames of long finishers: `node camera.js <device> <tag>` |
 
 `sheet.py`, `sheet2.py` and `sheet3.py` join screenshots into one picture for a quick look. Run them from `tests/out/`; they need the Python library Pillow.

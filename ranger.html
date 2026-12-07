@@ -1717,7 +1717,7 @@ function killStep(dt){const P=G.P;if(G.time>=KT){G.time=KT;G.run=false;hold=fals
  return false}
 function overK(t){if(mode==='daily'){const st=dailyEnd();over(t,`${G.tw.n} · ${G.fin} finishers · best chain ${G.bestc} · score ${G.score} · Day streak ${st}`,'Play again',false);board('d'+dayN(),G.kills);return}over(t,`${G.fin} finishers · best chain ${G.bestc} · score ${G.score}`,'Play again',false);board('k',G.kills)}
 function win(){if(!G.run)return;G.run=false;G.keep=true;board(mission,G.time);over('Every poacher dead',`${G.cages} animals freed · ${G.trucks} trucks wrecked · ${G.fin} finishers · best chain ${G.bestc} · score ${G.score}`,'Next mission',true)}
-function over(t,s,b,next){const bd=bountyRun();if(bd)s+=' · Bounty done: '+bd;if(!next)$('#tm').style.display='none';$('#endT').textContent=t;$('#endS').textContent=s+' · Finishers discovered '+nSeen();$('#endB').textContent=b;$('#endB').onclick=()=>{if(G&&G.save)G.save();$('#end').classList.remove('on');if(next)mission++;else if(G)G.keep=false;build()};$('#end').classList.add('on');document.body.classList.remove('play')}
+function over(t,s,b,next){const bd=bountyRun();if(bd)s+=' · Bounty done: '+bd;if(!next)$('#tm').style.display='none';$('#endT').textContent=t;$('#endS').textContent=s+' · Finishers discovered '+nSeen();$('#endB').textContent=b;$('#endB').onclick=()=>{if(G&&G.save)G.save();$('#end').classList.remove('on');if(next)mission++;else if(G)G.keep=false;build()};$('#end').classList.add('on');document.body.classList.remove('play');joyOff()}
 
 /* ---------- bounties and gear ---------- */
 const BTY=[
@@ -1903,19 +1903,24 @@ function spotAt(cx,cy){if(!G||!G.run)return;const wx=cx/zz+camX,wy=cy/zz+camY;
  for(const e of G.en)if(e.st==='hide'&&Math.abs(wx-e.x)<85&&wy>e.y-150&&wy<e.y+30){e.st='stun';e.tt=1.7;G.score+=100;txt(e.x,e.y-140,'SPOTTED! +100','#7dff8a',40);beep(1200,.08);setTimeout(()=>beep(1600,.12),80);hud();return}
  for(const a of G.ani)if(Math.abs(wx-a.x)<45&&wy>a.y-70&&wy<a.y+15){txt(a.x,a.y-60,'♥','#ff6fa3',44);beep(1320,.1,.08,'sine');return}}
 const gEl=$('#g'),stick=$('#stick');
-gEl.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){spotAt(e.clientX,e.clientY);return}if(joy)return;joy={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t:performance.now(),moved:false};gEl.setPointerCapture(e.pointerId)});
+gEl.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){spotAt(e.clientX,e.clientY);return}stick.style.display='none';joy={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t:performance.now(),moved:false};gEl.setPointerCapture(e.pointerId)});
 gEl.addEventListener('pointermove',e=>{if(!joy||e.pointerId!==joy.id)return;joy.x=e.clientX;joy.y=e.clientY;if(Math.hypot(joy.x-joy.x0,joy.y-joy.y0)>10&&!joy.moved){joy.moved=true;stick.style.display='block';stick.style.left=joy.x0+'px';stick.style.top=joy.y0+'px'}
  if(joy.moved){const dx=clamp(joy.x-joy.x0,-50,50),dy=clamp(joy.y-joy.y0,-50,50);stick.firstElementChild.style.transform=`translate(${dx*.7}px,${dy*.7}px)`}});
-const up=e=>{if(!joy||e.pointerId!==joy.id)return;if(!joy.moved&&performance.now()-joy.t<350)spotAt(joy.x,joy.y);joy=null;stick.style.display='none'};
-gEl.addEventListener('pointerup',up);gEl.addEventListener('pointercancel',up);
+const joyOff=()=>{joy=null;stick.style.display='none'};
+const up=e=>{if(!joy||e.pointerId!==joy.id)return;if(!joy.moved&&performance.now()-joy.t<350)spotAt(joy.x,joy.y);joyOff()};
+/* a lost finger-up (phone browsers can drop it when the screen changes under the finger) used to leave the stick stuck off for good:
+   a new touch on the field now always takes the stick, finger-ups are caught anywhere, and the stick resets on every new run, end screen and app switch */
+gEl.addEventListener('pointerup',up);gEl.addEventListener('pointercancel',up);gEl.addEventListener('lostpointercapture',up);
+document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
+addEventListener('blur',()=>{joyOff();hold=false});document.addEventListener('visibilitychange',()=>{if(document.hidden){joyOff();hold=false}});
 let tapT=0;$('#hit').addEventListener('pointerdown',e=>{e.preventDefault();const n=rnow();if(n-tapT<300)want.dash=1;tapT=n;want.hit=1;hold=true});['pointerup','pointercancel','pointerleave'].forEach(n=>$('#hit').addEventListener(n,()=>{hold=false}));$('#jmp').addEventListener('pointerdown',e=>{e.preventDefault();want.jmp=1});$('#ram').addEventListener('pointerdown',e=>{e.preventDefault();want.ram=1});$('#hat').addEventListener('pointerdown',e=>{e.preventDefault();want.hat=1});$('#fin').addEventListener('pointerdown',e=>{e.preventDefault();want.fin=1});
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;keys[e.key.length===1?e.key.toLowerCase():e.key]=1;if(e.key===' '||e.key==='j'){if(!e.repeat)want.hit=1;e.preventDefault()}if(e.key==='f'||e.key==='k')want.fin=1;if(e.key==='e'||e.key==='E'||e.key==='Shift')want.dash=1;if(e.key==='c'||e.key==='C'||e.key==='x')want.jmp=1;if(e.key==='r'||e.key==='l')want.ram=1;if(e.key==='h'||e.key==='H'||e.key==='q')want.hat=1});
 addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=0});
 addEventListener('contextmenu',e=>e.preventDefault());
 const go=m=>{mode=m;actx();$('#title').classList.remove('on');$('#hud').classList.add('on');build()};$('#start').onclick=()=>go('mission');$('#startK').onclick=()=>go('kills');$('#startW').onclick=()=>go('waves');$('#startD').onclick=()=>go('daily');
 $('#endM').onclick=()=>{if(G&&G.save)G.save();if(G)G.keep=false;mission=1;$('#end').classList.remove('on');$('#hud').classList.remove('on');document.body.classList.remove('play');$('#title').classList.add('on');bests()};
-const _b=build;build=function(){_b();document.body.classList.add('play');ann(mode==='kills'?'KILL COUNT':mode==='waves'?'WAVES':mode==='daily'?'DAILY HUNT: '+G.tw.n.toUpperCase():'MISSION '+mission,0);if(mission===1||mode!=='mission')setTimeout(()=>ann('EAT SHIT, POACHERS!',1),1500)};
-if(location.hash==='#test')window.T={gore,AN,ZEB,person,get G(){return G},flow,bossIn,cash,drone,pivot,interns,TY,roll,explode,blow,fire,lob,FINR,dash,chain,attack,get mode(){return mode},overK,KT,hurt,win,check,fmt,finish,damage,FIN,hud,setW,stampede,rageUI,enemy,FINS,nearS,free,hatTrick,dropW,get FT(){return FT},set FT(v){FT=v},RK,BTY,bounty,bountyRun,bfill,get BS(){return BS},set BS(v){BS=v},gearW,gearO,TW,twist,dayN,dailyEnd,dget,waveGo,waveDone,perkPick,takePerk,PERKS,overW};
+const _b=build;build=function(){joyOff();_b();document.body.classList.add('play');ann(mode==='kills'?'KILL COUNT':mode==='waves'?'WAVES':mode==='daily'?'DAILY HUNT: '+G.tw.n.toUpperCase():'MISSION '+mission,0);if(mission===1||mode!=='mission')setTimeout(()=>ann('EAT SHIT, POACHERS!',1),1500)};
+if(location.hash==='#test')window.T={gore,AN,ZEB,person,get G(){return G},get joy(){return joy},set joy(v){joy=v},flow,bossIn,cash,drone,pivot,interns,TY,roll,explode,blow,fire,lob,FINR,dash,chain,attack,get mode(){return mode},overK,KT,hurt,win,check,fmt,finish,damage,FIN,hud,setW,stampede,rageUI,enemy,FINS,nearS,free,hatTrick,dropW,get FT(){return FT},set FT(v){FT=v},RK,BTY,bounty,bountyRun,bfill,get BS(){return BS},set BS(v){BS=v},gearW,gearO,TW,twist,dayN,dailyEnd,dget,waveGo,waveDone,perkPick,takePerk,PERKS,overW};
 $('#disc').textContent='Finishers discovered: '+nSeen();bests();
 resize();requestAnimationFrame(frame);
 }

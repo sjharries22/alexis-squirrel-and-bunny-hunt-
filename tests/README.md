@@ -42,6 +42,7 @@ Nine scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `selfie`, `spe
 | `env-odds.js` | How often a finisher uses nearby scenery (30%, or 15% if the same kind as last time) |
 | `selfie.js` | Gorilla selfie finisher (TROPHY SELFIE): head pulled off with the spine, the cut to the phone camera, the post with likes, and the camera view cleaned up afterwards, from both sides |
 | `chain.js` | Finisher chains: Roger goes straight from one finisher into the next dizzy poacher in reach (also when the chain starts with the grizzly or the gorilla selfie finisher); a dizzy poacher too far away is left alone |
+| `joystick.js` | Touch stick shows and moves Roger in every mode, and comes back after a lost finger-up, after the round ends with a finger down, and after play again |
 | `combos.js` | Smoother movement (speeding up and slowing down), the glide on leaps, counters (perfect, double), hits on the beat versus mashing, style, a press during the cooldown still landing |
 | `camera.js` | Close-up frames of long finishers: `node camera.js <device> <tag>` |
 

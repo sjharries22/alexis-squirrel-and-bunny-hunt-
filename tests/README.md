@@ -51,3 +51,4 @@ Nine scripts (`camera`, `fire-ants`, `hand-weapons`, `razor-hat`, `selfie`, `spe
 ## Limits
 
 These catch page errors and wrong game state. They do not check sound, a real phone, or whether something looks right: that still needs a person, or someone reading the screenshots.
+- block.js: block button stops hits; a blocked swing auto-counters (+3 chain hits); jump button removed

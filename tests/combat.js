@@ -6,18 +6,22 @@ const c=await b.newContext({...dev,deviceScaleFactor:1});await c.route(/cdnjs.*d
 const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push('console: '+m.text())});
 await p.goto('file://'+require('path').resolve(__dirname,'..','ranger.html')+'#test');await p.waitForTimeout(1500);
 await p.tap('#start');await p.waitForTimeout(2300);
-const boxes=await p.evaluate(()=>['hit','jmp','fin','ram'].map(i=>{const r=document.querySelector('#'+i).getBoundingClientRect();return[i,Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom),getComputedStyle(document.querySelector('#'+i)).display]}));
+const boxes=await p.evaluate(()=>['hit','fin','ram'].map(i=>{const r=document.querySelector('#'+i).getBoundingClientRect();return[i,Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom),getComputedStyle(document.querySelector('#'+i)).display]}));
 const res=await p.evaluate(async()=>{const G=T.G,P=G.P,w=ms=>new Promise(r=>setTimeout(r,ms)),o={};
  const park=()=>{for(const e of G.en)if(e.st!=='dead'){e.x=200;e.y=1800;e.st='idle'}};park();P.x=1300;P.y=900;P.face=1;P.hp=100;P.inv=0;
  o.barrels=G.E.filter(x=>x.kind==='barrel').length;o.lives0=document.querySelector('#lives').textContent.length;
  // jump
- document.querySelector('#jmp').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));let mz=0;for(let i=0;i<14;i++){await w(60);mz=Math.max(mz,P.z||0);if(i===3){const h=P.hp;P.inv=0;T.hurt(10,1,0);o.airHurt=h-P.hp}}o.jumpPeak=Math.round(mz);o.landed=P.z;
+ o.noJumpBtn=!document.querySelector('#jmp');P.vz=640;P.z=.1;let mz=0;for(let i=0;i<14;i++){await w(60);mz=Math.max(mz,P.z||0);if(i===3){const h=P.hp;P.inv=0;T.hurt(10,1,0);o.airHurt=h-P.hp}}o.jumpPeak=Math.round(mz);o.landed=P.z;
  // ground hurt + lives
  P.inv=0;T.hurt(10,1,0);o.groundHurt=100-P.hp;P.inv=0;const near=T.enemy('trapper',P.x+90,P.y,'chase');T.hurt(999,1,0);o.afterDeath={lives:G.lives,hp:P.hp,run:G.run,nearSt:near.st};await w(1400);
  // knockdown and bowling
  park();P.inv=9;const a=T.enemy('trapper',P.x+80,P.y,'chase'),b2=T.enemy('thug',P.x+200,P.y,'idle');b2.st='stun';b2.tt=5;T.damage(a,5,1,1);o.kd=a.st;await w(500);o.bowled={b:b2.st,hp:b2.hp};await w(1300);o.upAgain=a.st;
- // flying kick
- park();const k=T.enemy('trapper',P.x+150,P.y,'idle');k.st='stun';k.tt=5;P.vz=640;P.z=.1;P.kicked=0;await w(150);P.atk=0;T.attack();await w(60);o.kick={st:k.st,hp:k.hp,z:Math.round(P.z)};await w(900);
+ // jump kick: the combo leaps to a far poacher
+ park();P.x=1300;P.y=900;P.face=1;P.combo=0;const k=T.enemy('trapper',P.x+240,P.y,'idle');k.st='stun';k.tt=5;const kh=k.hp;P.atk=0;T.attack();await w(80);o.jumpKick={st:k.st,dmg:kh-k.hp,z:Math.round(P.z),moved:Math.round(P.x-1300)};await w(900);
+ // uppercut: every third hit, Roger leaves the ground
+ park();P.x=1300;P.y=900;P.face=1;const u=T.enemy('thug',P.x+60,P.y,'idle');u.st='stun';u.tt=5;u.hp=999;P.combo=2;P.lastHit=G.t;P.atk=0;T.attack();await w(80);o.uppercut={st:u.st,z:Math.round(P.z)};
+ // a plain hit stays on the ground
+ await w(900);u.st='stun';u.tt=5;u.x=P.x+60;u.y=P.y;P.combo=0;P.atk=0;T.attack();await w(80);o.plain={z:Math.round(P.z)};await w(400);
  // machine gun
  park();P.x=1300;P.y=900;P.face=1;T.setW('mg');const m=T.enemy('muscle',P.x+300,P.y+40,'idle');m.st='stun';m.tt=9;for(let i=0;i<10;i++){P.atk=0;T.attack();await w(60)}await w(500);o.mg={hp:m.hp,left:P.uses,pb:G.pb.length,foe:document.querySelector('#foeN').textContent,foeVis:document.querySelector('#foe').style.visibility};
  // rocket + barrel chain

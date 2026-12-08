@@ -671,7 +671,7 @@ function build(){setRate(1);const mr=Math.random;let sd=mode==='daily'?dayN()*79
  for(let i=0;i<12;i++){const p=spot(220);mk('tree',p.x,p.y,treeArt(B.tree,B.k),{s:R(.9,1.25)})}
  for(let i=0;i<16;i++){const p=spot(130);mk('rock',p.x,p.y,rockArt(B.k),{s:R(.6,1.1)})}
  for(let i=0;i<10;i++){const p=spot(100),k=pick(CRIT);G.ani.push(mk('animal',p.x,p.y,useA(k),{k,s:.6,tx:p.x,ty:p.y,hop:R(0,6)}))}
- dropW(WW/2+140,WH/2+12,'shovel');for(let i=0;i<(km?6:3);i++){const p=spot(200);dropW(p.x,p.y)}for(let i=0;i<(km?5:7);i++){const p=spot(170);mk('barrel',p.x,p.y,barrelArt)}
+ dropW(WW/2+140,WH/2+12,'shovel');for(let i=0;i<(km?WR.start[1]:WR.start[0]);i++){const p=spot(200);dropW(p.x,p.y)}for(let i=0;i<(km?5:7);i++){const p=spot(170);mk('barrel',p.x,p.y,barrelArt)}
  {const k=km&&mode!=='daily'?1:B.k,ks=k===0?['mound','mound','tuft','tuft','tuft','log','stump','rocks','rocks']:['fern','fern','fern','bloom','bloom','log','stump','rocks','rocks'];for(let i=0;i<30;i++){const p=spot(110),t=ks[i%ks.length];mk('deco',p.x,p.y,decoArt[t](t==='rocks'?(k===0?'#8a8f4a':k===1?'#5fa04a':'#56806a'):t==='log'?B.bush:B.bush),{s:R(.8,1.15),face:pick([1,-1]),tall:t==='mound'})}}
  Math.random=mr;setW('fist');rageUI();$('#mis').textContent=km?(mode==='waves'?'Waves':mode==='daily'?'Daily hunt':'Kill count'):'Mission '+mission;if(mode==='waves')wavesInit();if(G.tw&&G.tw.f)G.tw.f();if(G.tw&&G.tw.w)setW(G.tw.w);else if(mode!=='daily'&&gearW()!=='fist')setW(gearW());$('#boss').style.display='none';hud();resize()}
 
@@ -712,11 +712,13 @@ const FN={trapper:'TRAPPER',hunter:'HUNTER',thug:'KNIFE THUG',muscle:'HARRY BONE
 function foe(e){const el=$('#foe');$('#foeN').textContent=FN[e.type]||'POACHER';$('#foeHp').style.width=Math.max(0,100*e.hp/e.max)+'%';el.style.visibility='visible';if(foeT)foeT.stop();foeT=d3.timeout(()=>{el.style.visibility='hidden'},1800)}
 function damage(e,d,dir,kd){if(e.st==='dead'||e.st==='dazed')return;if(e.st==='hide'||e.st==='idle'){e.st='chase'}
  const tough=e.boss||e.T.tough;e.hp-=d*(G.dm||1);if(!e.boss)foe(e);e.kx=dir*(tough?120:260);if(e.bar){if(e.hp>0)e.bar.select('.hpf').attr('width',42*e.hp/e.max);else e.bar.remove()}blood(e.x,e.y,55*e.s,5,.8);e.flash=.12;if(e.boss){if(G.bb!==e){G.bb=e;$('#bossN').textContent=bName(e)}bossBar()}
- if(e.hp<=0&&!tough&&G.hits<ft()&&G.cine<=0){e.hp=0;e.kx=0;if(Math.random()<.18)dropW(e.x+R(-30,30),e.y+40);e.el.selectAll('.wm').remove();e.wm=null;e.node.style.filter='';if(e.laser)e.laser.attr('opacity',0);ko(e);return}
- if(e.hp<=0){e.hp=0;e.st='dazed';e.tt=e.boss?7:3.5;e.el.append('g').html(starsArt);e.el.select('.head').append('path').attr('d','M2 -88 l10 10 M12 -88 l-10 10').attr('fill','none').attr('stroke','#111').attr('stroke-width',3.5);txt(e.x,e.y-175*e.s,pick(e.T.q||QUOTE),'#fff',26);if(!e.boss&&Math.random()<.18)dropW(e.x+R(-30,30),e.y+40);if(e.laser)e.laser.attr('opacity',0);txt(e.x,e.y-130*e.s,'FINISH!','#d91e2e',52);beep(220,.3,.12,'sawtooth')}
+ if(e.hp<=0&&!tough&&G.hits<ft()&&G.cine<=0){e.hp=0;e.kx=0;if(Math.random()<WR.ko)dropW(e.x+R(-30,30),e.y+40);e.el.selectAll('.wm').remove();e.wm=null;e.node.style.filter='';if(e.laser)e.laser.attr('opacity',0);ko(e);return}
+ if(e.hp<=0){e.hp=0;e.st='dazed';e.tt=e.boss?7:3.5;e.el.append('g').html(starsArt);e.el.select('.head').append('path').attr('d','M2 -88 l10 10 M12 -88 l-10 10').attr('fill','none').attr('stroke','#111').attr('stroke-width',3.5);txt(e.x,e.y-175*e.s,pick(e.T.q||QUOTE),'#fff',26);if(!e.boss&&Math.random()<WR.ko)dropW(e.x+R(-30,30),e.y+40);if(e.laser)e.laser.attr('opacity',0);txt(e.x,e.y-130*e.s,'FINISH!','#d91e2e',52);beep(220,.3,.12,'sawtooth')}
  else if(kd&&!tough){e.st='down';e.tt=1.15;e.kx=0;e.fv=(dir<0?-1:1)*520;e.fly=.35;if(e.laser)e.laser.attr('opacity',0)}
  else if(!tough||Math.random()<.25){if(e.st!=='charge'&&!(e.T.tough&&e.st==='wind')){e.st='stun';e.tt=.28}}}
 let FT=location.hash==='#test'?0:5;const ft=()=>FT>0?Math.max(1,FT-(G&&G.ftd||0)):0;const RK=.5;
+// Weapon rarity (Steve 2026-12-08: too many weapons). ko = chance a downed poacher drops a crate; start = crates at the start [mission, other modes]; sup = a supply drop brings a crate only every sup-th time (medkit every time)
+const WR={ko:.06,start:[1,2],sup:2};
 function dropW(x,y,k){k=(G.tw&&G.tw.w)||k||pick(['shovel','bat','pick','mach','whip','spear','saw','gun','mg']);G.pick.push(mk('pickup',x,y,crateArt(k),{wk:k}))}
 function setW(k){const P=G.P;P.wk=k;P.uses=Math.round((W[k].uses||0)*(G.um||1));P.el.select('.wp').html(WPN[k]||'');hud()}
 function useUp(){const P=G.P;if(P.wk==='fist')return;if(--P.uses<=0){txt(P.x,P.y-135,W[P.wk].n+' is spent!','#fff',30);setW('fist')}else hud()}
@@ -1720,7 +1722,7 @@ function killStep(dt){const P=G.P;if(G.time>=KT){G.time=KT;G.run=false;hold=fals
   if(alive<Math.min(14,6+Math.floor(G.time/12))){G.sp=.45;const w=vw/zz,h=vh/zz;let x,y;
    for(let i=0;i<8;i++){const s=Math.random()*4|0;x=clamp(s===0?camX-90:s===1?camX+w+90:camX+R(0,w),60,WW-60);y=clamp(s===2?camY-40:s===3?camY+h+170:camY+R(0,h),200,WH-60);if(x<camX-40||x>camX+w+40||y<camY-20||y>camY+h+120)break}
    enemy(pk(Math.random()<(G.tw&&G.tw.hb||.12)?['muscle']:['trapper','trapper','thug','hunter','bomber','officer','captain','dealer']),x,y,'chase')}else G.sp=.3}
- if(G.time>=G.drop){G.drop+=20;G.nd++;const a=R(0,6.283),x=clamp(P.x+Math.cos(a)*220,80,WW-80),y=clamp(P.y+Math.sin(a)*160,220,WH-80);dropW(x,y);G.pick.push(mk('pickup',clamp(x+70,80,WW-80),y,medArt));txt(x,y-90,'SUPPLY DROP','#fff',30)}
+ if(G.time>=G.drop){G.drop+=20;G.nd++;const a=R(0,6.283),x=clamp(P.x+Math.cos(a)*220,80,WW-80),y=clamp(P.y+Math.sin(a)*160,220,WH-80);G.pick.push(mk('pickup',clamp(x+70,80,WW-80),y,medArt));if(G.nd%WR.sup===0)dropW(x,y);txt(x,y-90,'SUPPLY DROP','#fff',30)}
  return false}
 function overK(t){if(mode==='daily'){const st=dailyEnd();over(t,`${G.tw.n} · ${G.fin} finishers · best chain ${G.bestc} · score ${G.score} · Day streak ${st}`,'Play again',false);board('d'+dayN(),G.kills);return}over(t,`${G.fin} finishers · best chain ${G.bestc} · score ${G.score}`,'Play again',false);board('k',G.kills)}
 function win(){if(!G.run)return;G.run=false;G.keep=true;board(mission,G.time);over('Every poacher dead',`${G.cages} animals freed · ${G.trucks} trucks wrecked · ${G.fin} finishers · best chain ${G.bestc} · score ${G.score}`,'Next mission',true)}
@@ -1933,7 +1935,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
 const go=m=>{mode=m;actx();$('#title').classList.remove('on');$('#hud').classList.add('on');build()};$('#start').onclick=()=>go('mission');$('#startK').onclick=()=>go('kills');$('#startW').onclick=()=>go('waves');$('#startD').onclick=()=>go('daily');
 $('#endM').onclick=()=>{if(G&&G.save)G.save();if(G)G.keep=false;mission=1;$('#end').classList.remove('on');$('#hud').classList.remove('on');document.body.classList.remove('play');$('#title').classList.add('on');bests()};
 const _b=build;build=function(){joyOff();_b();document.body.classList.add('play');ann(mode==='kills'?'KILL COUNT':mode==='waves'?'WAVES':mode==='daily'?'DAILY HUNT: '+G.tw.n.toUpperCase():'MISSION '+mission,0);if(mission===1||mode!=='mission')setTimeout(()=>ann('EAT SHIT, POACHERS!',1),1500)};
-if(location.hash==='#test')window.T={rogerLook,OUT,gore,AN,ZEB,person,get G(){return G},get joy(){return joy},set joy(v){joy=v},flow,bossIn,cash,drone,pivot,interns,TY,roll,explode,blow,fire,lob,FINR,dash,chain,attack,get mode(){return mode},overK,KT,hurt,win,check,fmt,finish,damage,FIN,hud,setW,stampede,rageUI,enemy,FINS,nearS,free,hatTrick,dropW,get FT(){return FT},set FT(v){FT=v},RK,BTY,bounty,bountyRun,bfill,get BS(){return BS},set BS(v){BS=v},gearW,gearO,TW,twist,dayN,dailyEnd,dget,waveGo,waveDone,perkPick,takePerk,PERKS,overW};
+if(location.hash==='#test')window.T={rogerLook,OUT,gore,AN,ZEB,person,get G(){return G},get joy(){return joy},set joy(v){joy=v},flow,bossIn,cash,drone,pivot,interns,TY,roll,explode,blow,fire,lob,FINR,dash,chain,attack,get mode(){return mode},overK,KT,hurt,win,check,fmt,finish,damage,FIN,hud,setW,stampede,rageUI,enemy,FINS,nearS,free,hatTrick,dropW,WR,get FT(){return FT},set FT(v){FT=v},RK,BTY,bounty,bountyRun,bfill,get BS(){return BS},set BS(v){BS=v},gearW,gearO,TW,twist,dayN,dailyEnd,dget,waveGo,waveDone,perkPick,takePerk,PERKS,overW};
 $('#disc').textContent='Finishers discovered: '+nSeen();bests();
 resize();requestAnimationFrame(frame);
 }
